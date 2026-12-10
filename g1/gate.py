@@ -290,6 +290,27 @@ def parse_drc_floating(path):
     return found, True
 
 
+
+def load_pin_manifest(path):
+    """读取 pin_manifest，返回 ({(ref, pin)} , ok)。文件缺失/坏掉 -> ok=False。"""
+    if not path or not os.path.exists(path):
+        return set(), False
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception:
+        return set(), False
+    pins = set()
+    for part in data.get("parts") or []:
+        ref = str(part.get("ref") or "")
+        if not ref:
+            continue
+        for pin in part.get("pins") or []:
+            num = pin.get("num")
+            if num is not None:
+                pins.add((ref, str(num)))
+    return pins, bool(pins)
+
 def result(rule, level, status, human, basis, fix, details=None, reason_kind=None):
     return {
         "rule": rule,
@@ -319,55 +340,115 @@ def _valid_exempt(ic):
     return ok
 
 
-def rule_R2(spec, ctx, drc_floating, drc_ok):
-    """v0.3: DRC CHECKFLOATPIN ∩ required_pins，扣除带 reason+ref_doc 的 exempt_pins。
+def rule_R2(spec, ctx, drc_floating, drc_ok, manifest_pins, manifest_ok):
+    """R2 双通道（pin_manifest 为第五件输入）
 
-    原生 NC 状态（ISCH_PrimitiveComponentPin.noConnected）只存在于画布层，
-    需要活会话，离线闸门取不到 —— 详见 out 报告里的 native_nc 说明。
+        悬空 = 引脚全集(manifest) − 网表成员 − 生效的 NC(exempt_pins)
+        DRC CHECKFLOATPIN 降为交叉校验：
+          manifest 有 / DRC 无 → warn「DRC 未报，可能漏检」
+          DRC 有 / manifest 无 → warn「证据不一致」+ details 差集
+        manifest 缺失 → 回落 DRC 单通道，channel="drc_only"
+
+    返回 (results, channel)；results 里 level="warn" 的条目由 main 分拣到 warn 数组。
     """
-    checked = 0
-    hits = []
+    exempt_map = {ic.get("ref"): _valid_exempt(ic) for ic in (spec.get("ics") or [])}
+
+    if not manifest_ok and not drc_ok:
+        return ([result(
+            "R2", "fail", "fail",
+            "数据缺失：pin_manifest 与 DRC 两条通道都不可用，无法判定引脚悬空。",
+            "R2 需要 pin_manifest 或 DRC CHECKFLOATPIN 至少一条",
+            "补导 pin_manifest 或补跑 DRC",
+            reason_kind="missing_data")], "unavailable")
+
+    if not manifest_ok:
+        # ---- 回落：DRC 单通道 ----
+        checked, hits = 0, []
+        for ic in spec.get("ics") or []:
+            ref = ic.get("ref")
+            need = [str(p) for p in (ic.get("required_pins") or [])]
+            checked += len(need)
+            exempt = exempt_map.get(ref, {})
+            for p in need:
+                if p in exempt:
+                    continue
+                if (str(ref), p) in drc_floating:
+                    hits.append({"ref": ref, "pin": p})
+        if hits:
+            desc = "；".join("%s 的 %s" % (h["ref"], h["pin"]) for h in hits)
+            return ([result(
+                "R2", "fail", "fail",
+                "有 %d 个 IC 引脚悬空：%s。（DRC 单通道：报了 %d 个悬空脚）"
+                % (len(hits), desc, len(drc_floating)),
+                "spec.ics[*].required_pins ∩ DRC CHECKFLOATPIN，扣除有效 exempt_pins（共检查 %d 脚）" % checked,
+                "把这些脚接到对应网络，或在原理图里显式标 No-Connect",
+                details=hits, reason_kind="violation")], "drc_only")
+        return ([result(
+            "R2", "fail", "pass",
+            "DRC 单通道：spec 列出的 %d 个 IC 引脚都不在悬空列表里（DRC 悬空脚 %d 个）。"
+            % (checked, len(drc_floating)),
+            "spec.ics[*].required_pins ∩ DRC CHECKFLOATPIN", "")], "drc_only")
+
+    # ---- 双通道 ----
+    all_pins = set(manifest_pins)
+    floating = set()
     exempted = []
+    for ref, pin in all_pins:
+        if (ref, pin) in ctx["pin_net"]:
+            continue
+        if pin in exempt_map.get(ref, {}):
+            exempted.append({"ref": ref, "pin": pin})
+            continue
+        floating.add((ref, pin))
+
+    results = []
+    only_manifest = sorted(floating - drc_floating)
+    only_drc = sorted(drc_floating - floating)
+    if only_manifest:
+        results.append(result(
+            "R2", "warn", "warn",
+            "manifest 判为悬空、DRC 未报（可能漏检）：%s"
+            % "、".join("%s-%s" % (r, p) for r, p in only_manifest),
+            "双通道交叉校验：pin_manifest − 网表 − NC 与 DRC CHECKFLOATPIN 应对齐",
+            "复核这些脚是否真悬空；如属显式 NC，应在 spec.exempt_pins 里登记",
+            details=[{"ref": r, "pin": p, "side": "manifest_only"} for r, p in only_manifest],
+            reason_kind=None))
+    if only_drc:
+        results.append(result(
+            "R2", "warn", "warn",
+            "证据不一致：DRC 报悬空、manifest 未列：%s"
+            % "、".join("%s-%s" % (r, p) for r, p in only_drc),
+            "双通道交叉校验：DRC CHECKFLOATPIN 应落在 manifest 引脚全集内",
+            "检查 pin_manifest 是否导全（器件/页缺失会漏脚）",
+            details=[{"ref": r, "pin": p, "side": "drc_only"} for r, p in only_drc],
+            reason_kind=None))
+
+    checked, hits = 0, []
     for ic in spec.get("ics") or []:
         ref = ic.get("ref")
         need = [str(p) for p in (ic.get("required_pins") or [])]
-        exempt = _valid_exempt(ic)
         checked += len(need)
         for p in need:
-            if p not in exempt:
-                continue
-            if (str(ref), p) in drc_floating:
-                exempted.append({"ref": ref, "pin": p, **exempt[p]})
-            continue
-        if not drc_ok:
-            continue
-        for p in need:
-            if p in exempt:
-                continue
-            if (str(ref), p) in drc_floating:
+            if (str(ref), p) in floating:
                 hits.append({"ref": ref, "pin": p})
-    if not drc_ok:
-        return [result(
-            "R2", "fail", "fail",
-            "数据缺失：没有可用的 DRC CHECKFLOATPIN 结果，无法判定引脚悬空。",
-            "v0.2 §2 / v0.3 §1 规定悬空引脚的主源是 DRC 原始 JSON",
-            "补跑 DRC 并把原始 JSON 写进输入（work/drc/）",
-            reason_kind="missing_data")]
+
     if hits:
         desc = "；".join("%s 的 %s" % (h["ref"], h["pin"]) for h in hits)
-        return [result(
+        results.append(result(
             "R2", "fail", "fail",
-            "有 %d 个 IC 引脚悬空：%s。（DRC 报了 %d 个悬空脚，与 spec 要求的引脚取交集后剩 %d 个%s）"
-            % (len(hits), desc, len(drc_floating), len(hits),
-               "，另有 %d 个带 reason+ref_doc 的豁免已扣除" % len(exempted) if exempted else ""),
-            "spec.ics[*].required_pins ∩ DRC CHECKFLOATPIN，扣除有效 exempt_pins（共检查 %d 脚）" % checked,
+            "有 %d 个 IC 引脚悬空：%s。（引脚全集 %d − 网表成员 %d − NC %d = 悬空 %d；DRC 报 %d）"
+            % (len(hits), desc, len(all_pins), len(all_pins & set(ctx["pin_net"].keys())),
+               len(exempted), len(floating), len(drc_floating)),
+            "spec.ics[*].required_pins ∩ (manifest 引脚全集 − 网表成员 − 生效 NC)（共检查 %d 脚）" % checked,
             "把这些脚接到对应网络，或在原理图里显式标 No-Connect",
-            details=hits, reason_kind="violation")]
-    return [result(
-        "R2", "fail", "pass",
-        "spec 列出的 %d 个 IC 引脚都不在 DRC 悬空列表里（DRC 悬空脚共 %d 个，有效豁免 %d 个）。"
-        % (checked, len(drc_floating), len(exempted)),
-        "spec.ics[*].required_pins ∩ DRC CHECKFLOATPIN，扣除有效 exempt_pins", "")]
+            details=hits, reason_kind="violation"))
+    else:
+        results.append(result(
+            "R2", "fail", "pass",
+            "spec 列出的 %d 个 IC 引脚都不悬空（manifest 引脚 %d，悬空 %d，DRC 报 %d，有效 NC %d）。"
+            % (checked, len(all_pins), len(floating), len(drc_floating), len(exempted)),
+            "spec.ics[*].required_pins ∩ (manifest 引脚全集 − 网表成员 − 生效 NC)", ""))
+    return (results, "dual")
 
 # ---------------------------------------------------------------- R1
 
@@ -894,7 +975,7 @@ def rule_R6(spec, ctx):
 
 SELFTEST_BASELINE_NAME = os.path.join("out", "selftest-baseline.json")
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FROZEN_INPUTS = ("netlist", "drc", "attrs", "pinmap")
+FROZEN_INPUTS = ("netlist", "drc", "attrs", "pinmap", "pinmanifest")
 
 
 def input_paths(root):
@@ -907,6 +988,7 @@ def input_paths(root):
             "attrs": p("data", "attrs.csv"),
             "pinmap": p("data", "pinmap.csv"),
             "spec": p("spec", "breath.yaml"),
+            "pinmanifest": p("out", "pin_manifest-lceda-555-breath.json"),
         },
         "min": {
             "netlist": p("samples", "lceda-555-min", "work", "netlist", "min-555.net"),
@@ -914,6 +996,7 @@ def input_paths(root):
             "attrs": p("data", "attrs.csv"),
             "pinmap": p("data", "pinmap.csv"),
             "spec": p("spec", "min.yaml"),
+            "pinmanifest": p("out", "pin_manifest-lceda-555-min.json"),
         },
     }
 
@@ -924,6 +1007,7 @@ def _run_one(sample, out_prefix, spec=None, root=None):
     argv = [sys.executable, os.path.abspath(__file__), "--root", root,
             "--spec", spec or a["spec"], "--netlist", a["netlist"],
             "--drc", a["drc"], "--attrs", a["attrs"], "--pinmap", a["pinmap"],
+            "--pinmanifest", a["pinmanifest"],
             "--out", out_prefix, "--sample", sample]
     subprocess_run(argv)
     with open(out_prefix + ".json", "r", encoding="utf-8") as f:
@@ -1064,6 +1148,8 @@ def main(argv=None):
                     help="仓库根目录，默认取 gate.py 所在仓库，不写死盘符")
     ap.add_argument("--attrs", default=None, help="默认 <root>/data/attrs.csv")
     ap.add_argument("--pinmap", default=None, help="默认 <root>/data/pinmap.csv")
+    ap.add_argument("--pinmanifest", default=None,
+                    help="默认 <root>/out/pin_manifest-<sample>.json；缺失则回落 DRC 单通道")
     ap.add_argument("--out", required=True, help="输出前缀，如 out/min")
     ap.add_argument("--sample", default="")
     ap.add_argument("--selftest", action="store_true",
@@ -1075,14 +1161,21 @@ def main(argv=None):
         args.attrs = os.path.join(root, "data", "attrs.csv")
     if args.pinmap is None:
         args.pinmap = os.path.join(root, "data", "pinmap.csv")
+    if args.pinmanifest is None:
+        sample = args.sample or os.path.splitext(os.path.basename(args.netlist))[0]
+        cand = os.path.join(root, "out", "pin_manifest-%s.json" % sample)
+        args.pinmanifest = cand
 
-    spec = load_spec(args.spec)
-    by_lcsc, by_mpn, invalid_attrs = load_attrs(args.attrs)
-    pinmap = load_pinmap(args.pinmap)
     with open(args.netlist, "r", encoding="utf-8", errors="replace") as f:
         ntext = f.read()
     comps, nets, pin_net = parse_netlist(ntext)
     drc_floating, drc_ok = parse_drc_floating(args.drc)
+
+    manifest_pins, manifest_ok = load_pin_manifest(args.pinmanifest)
+
+    spec = load_spec(args.spec)
+    by_lcsc, by_mpn, invalid_attrs = load_attrs(args.attrs)
+    pinmap = load_pinmap(args.pinmap)
 
     bom_rows, class_of, missing = [], {}, []
     for ref, c in sorted(comps.items()):
@@ -1100,14 +1193,19 @@ def main(argv=None):
     ctx = {"comps": comps, "nets": nets, "pin_net": pin_net,
            "pinmap": pinmap, "class_of": class_of}
 
-    results = (
-        rule_R2(spec, ctx, drc_floating, drc_ok)
+    r2_results, r2_channel = rule_R2(spec, ctx, drc_floating, drc_ok,
+                                     manifest_pins, manifest_ok)
+    all_results = (
+        r2_results
         + rule_R1(spec, ctx)
         + rule_R3(spec, ctx)
         + rule_R4(spec, ctx)
         + rule_R5(spec, ctx)
         + rule_R6(spec, ctx)
     )
+
+    warns = [r for r in all_results if r["level"] == "warn"]
+    results = [r for r in all_results if r["level"] != "warn"]
 
     fails = [r for r in results if r["status"] == "fail"]
     by_rule = {r["rule"]: r["status"] for r in results}
@@ -1153,12 +1251,16 @@ def main(argv=None):
             "attrs": {"path": args.attrs, "sha256_16": sha16(args.attrs),
                       "fingerprint": fingerprint(args.attrs, root),
                      "invalid_rows": invalid_attrs},
+            "pinmanifest": {"path": args.pinmanifest, "sha256_16": sha16(args.pinmanifest),
+                            "fingerprint": fingerprint(args.pinmanifest, root),
+                            "used": manifest_ok, "channel": r2_channel},
             "pinmap": {"path": args.pinmap, "sha256_16": sha16(args.pinmap),
                        "fingerprint": fingerprint(args.pinmap, root)},
             "bom": {"path": bom_path, "sha256_16": sha16(bom_path)},
         },
         "results": results,
-        "warn": [],
+        "warn": warns,
+        "r2_channel": r2_channel,
         "fail_closed_policy": "enabled",
         "blocked_by_missing": blocked,
         "native_nc": {
@@ -1198,6 +1300,11 @@ def main(argv=None):
                   "     改法：%s" % (r["fix"] or "-"), ""]
     if not fails:
         lines += ["（无）", ""]
+    if warns:
+        lines += ["## 告警：%d 条（不改变判定）" % len(warns), ""]
+        for w in warns:
+            lines += ["- [%s] %s" % (w["rule"], w["human"])]
+        lines.append("")
     lines += ["## 通过项：%d 条" % (len(results) - len(fails)), ""]
     for r in results:
         if r["status"] == "pass":

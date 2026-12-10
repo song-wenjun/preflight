@@ -14,7 +14,7 @@
   ],
   "warn_channel": true,
   "sample": "lceda-555-breath",
-  "generated_at": "2026-12-09T21:48:16+08:00",
+  "generated_at": "2026-12-10T22:15:43+08:00",
   "inputs": {
     "spec": {
       "path": "spec\\breath.yaml",
@@ -39,6 +39,13 @@
       "fingerprint": "0f07b9fdc86c1caa",
       "invalid_rows": []
     },
+    "pinmanifest": {
+      "path": "D:\\preflight-repo\\out\\pin_manifest-lceda-555-breath.json",
+      "sha256_16": "696baf3506530798",
+      "fingerprint": "2dd9cae60dfe97b4",
+      "used": true,
+      "channel": "dual"
+    },
     "pinmap": {
       "path": "D:\\preflight-repo\\data\\pinmap.csv",
       "sha256_16": "b77563f479f174ee",
@@ -55,8 +62,8 @@
       "level": "fail",
       "status": "pass",
       "reason_kind": null,
-      "human": "spec 列出的 16 个 IC 引脚都不在 DRC 悬空列表里（DRC 悬空脚共 0 个，有效豁免 0 个）。",
-      "basis": "spec.ics[*].required_pins ∩ DRC CHECKFLOATPIN，扣除有效 exempt_pins",
+      "human": "spec 列出的 16 个 IC 引脚都不悬空（manifest 引脚 78，悬空 6，DRC 报 0，有效 NC 0）。",
+      "basis": "spec.ics[*].required_pins ∩ (manifest 引脚全集 − 网表成员 − 生效 NC)",
       "fix": "",
       "details": []
     },
@@ -134,7 +141,50 @@
       "details": []
     }
   ],
-  "warn": [],
+  "warn": [
+    {
+      "rule": "R2",
+      "level": "warn",
+      "status": "warn",
+      "reason_kind": null,
+      "human": "manifest 判为悬空、DRC 未报（可能漏检）：J1-A6、J1-A7、J1-A8、J1-B6、J1-B7、J1-B8",
+      "basis": "双通道交叉校验：pin_manifest − 网表 − NC 与 DRC CHECKFLOATPIN 应对齐",
+      "fix": "复核这些脚是否真悬空；如属显式 NC，应在 spec.exempt_pins 里登记",
+      "details": [
+        {
+          "ref": "J1",
+          "pin": "A6",
+          "side": "manifest_only"
+        },
+        {
+          "ref": "J1",
+          "pin": "A7",
+          "side": "manifest_only"
+        },
+        {
+          "ref": "J1",
+          "pin": "A8",
+          "side": "manifest_only"
+        },
+        {
+          "ref": "J1",
+          "pin": "B6",
+          "side": "manifest_only"
+        },
+        {
+          "ref": "J1",
+          "pin": "B7",
+          "side": "manifest_only"
+        },
+        {
+          "ref": "J1",
+          "pin": "B8",
+          "side": "manifest_only"
+        }
+      ]
+    }
+  ],
+  "r2_channel": "dual",
   "fail_closed_policy": "enabled",
   "blocked_by_missing": [],
   "native_nc": {

@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"projectId":"162fc68f69951c11faf0bcaeb90e55ffd7101b3f426301465e98c8facbe7e1df","list":[{"n":"","type":"sheet"},{"d":"D4","n":"={Manufacturer Part}","sid":"C964889","type":"part"},{"d":"C3","n":"={Value}","sid":"C15850","type":"part"},{"d":"C2","n":"={Value}","sid":"C15850","type":"part"},{"d":"C5","n":"={Value}","sid":"C15850","type":"part"},{"d":"C4","n":"CC0603KRX7R9BB104","sid":"C14663","type":"part"}],"pick":"D4","geoOk":true,"pins":[{"n":"2","name":"2"},{"n":"1","name":"1"}]},"logs":[],"durationMs":175}

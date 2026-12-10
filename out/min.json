@@ -14,7 +14,7 @@
   ],
   "warn_channel": true,
   "sample": "lceda-555-min",
-  "generated_at": "2026-12-09T21:48:16+08:00",
+  "generated_at": "2026-12-10T22:15:42+08:00",
   "inputs": {
     "spec": {
       "path": "spec\\min.yaml",
@@ -39,6 +39,13 @@
       "fingerprint": "0f07b9fdc86c1caa",
       "invalid_rows": []
     },
+    "pinmanifest": {
+      "path": "D:\\preflight-repo\\out\\pin_manifest-lceda-555-min.json",
+      "sha256_16": "42e50bba8360278d",
+      "fingerprint": "c75b663d0488f5b1",
+      "used": true,
+      "channel": "dual"
+    },
     "pinmap": {
       "path": "D:\\preflight-repo\\data\\pinmap.csv",
       "sha256_16": "b77563f479f174ee",
@@ -55,8 +62,8 @@
       "level": "fail",
       "status": "fail",
       "reason_kind": "violation",
-      "human": "有 9 个 IC 引脚悬空：U1 的 2；U1 的 4；U1 的 5；U1 的 6；U1 的 7；U2 的 1；U2 的 2；U2 的 6；U2 的 7。（DRC 报了 17 个悬空脚，与 spec 要求的引脚取交集后剩 9 个）",
-      "basis": "spec.ics[*].required_pins ∩ DRC CHECKFLOATPIN，扣除有效 exempt_pins（共检查 16 脚）",
+      "human": "有 9 个 IC 引脚悬空：U1 的 2；U1 的 4；U1 的 5；U1 的 6；U1 的 7；U2 的 1；U2 的 2；U2 的 6；U2 的 7。（引脚全集 37 − 网表成员 20 − NC 0 = 悬空 17；DRC 报 17）",
+      "basis": "spec.ics[*].required_pins ∩ (manifest 引脚全集 − 网表成员 − 生效 NC)（共检查 16 脚）",
       "fix": "把这些脚接到对应网络，或在原理图里显式标 No-Connect",
       "details": [
         {
@@ -200,6 +207,7 @@
     }
   ],
   "warn": [],
+  "r2_channel": "dual",
   "fail_closed_policy": "enabled",
   "blocked_by_missing": [],
   "native_nc": {

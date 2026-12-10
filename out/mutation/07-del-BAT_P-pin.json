@@ -18,7 +18,7 @@
   "fail_reasons": {
     "R2": {
       "reason_kind": "violation",
-      "human": "有 1 个 IC 引脚悬空：U1 的 8。（DRC 报了 1 个悬空脚，与 spec 要求的引脚取交集后剩 1 个）"
+      "human": "有 1 个 IC 引脚悬空：U1 的 8。（DRC 单通道：报了 1 个悬空脚）"
     },
     "R4": {
       "reason_kind": "violation",

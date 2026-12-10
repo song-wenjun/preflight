@@ -1,0 +1,2 @@
+
+{"ok":false,"error":{"code":"EXECUTION_ERROR","message":"获取所有器件失败。请先调用 dmt_EditorControl.openDocument(<原理图图页 uuid>) 激活目标图页（uuid 取自 dmt_Schematic.getAllSchematicPagesInfo()）后重试。","cause":{"name":"SYS_ApiError","code":"DOCUMENT_NOT_ACTIVE","extraKeys":["details"]}}}

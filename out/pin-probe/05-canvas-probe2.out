@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"pages":[{"name":"P1","uuid":"49b2d6c6246ea2cd","sch":"Schematic1"}],"target":"P1@Schematic1","ready":true,"count":26,"sample":{"pid":"ac877c2f0e03858c","keys":["async","primitiveType","primitiveId","componentType","x","y","subPartName","rotation","mirror","addIntoBom","addIntoPcb","net","component","symbol","footprint","designator","name","uniqueId","manufacturer","manufacturerId","supplier","supplierId","otherProperty"]},"pinCount":0,"pinSample":null,"editor":"4.1.128"},"logs":[],"durationMs":1235}
