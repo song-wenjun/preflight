@@ -1,0 +1,20 @@
+{
+  "frozen_at": "2026-12-10T22:15:54+08:00",
+  "baseline_rules": [
+    "R4"
+  ],
+  "inputs": {
+    "netlist": "1b5022aa41ab702a",
+    "drc": "6124e18d6b071bde",
+    "attrs": "0f07b9fdc86c1caa",
+    "pinmap": "8fff145ce1754637",
+    "pinmanifest": "2dd9cae60dfe97b4"
+  },
+  "resolved_inputs": {
+    "netlist": "samples/lceda-555-breath/work/555breath.net",
+    "drc": "samples/lceda-555-breath/work/drc-sch-raw.json",
+    "attrs": "data/attrs.csv",
+    "pinmap": "data/pinmap.csv",
+    "pinmanifest": "out/pin_manifest-lceda-555-breath.json"
+  }
+}

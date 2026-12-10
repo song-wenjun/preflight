@@ -14,7 +14,7 @@
   ],
   "warn_channel": true,
   "sample": "lceda-555-min",
-  "generated_at": "2026-12-10T22:15:42+08:00",
+  "generated_at": "2026-12-10T22:30:50+08:00",
   "inputs": {
     "spec": {
       "path": "spec\\min.yaml",

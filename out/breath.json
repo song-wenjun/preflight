@@ -14,12 +14,12 @@
   ],
   "warn_channel": true,
   "sample": "lceda-555-breath",
-  "generated_at": "2026-12-10T22:15:43+08:00",
+  "generated_at": "2026-12-10T22:30:46+08:00",
   "inputs": {
     "spec": {
       "path": "spec\\breath.yaml",
-      "sha256_16": "306508ee6d039e83",
-      "fingerprint": "29b61622c25b6a45"
+      "sha256_16": "8b3453ab5ad8adb8",
+      "fingerprint": "7208ddf5ac558a8a"
     },
     "netlist": {
       "path": "samples\\lceda-555-breath\\work\\555breath.net",
@@ -62,7 +62,7 @@
       "level": "fail",
       "status": "pass",
       "reason_kind": null,
-      "human": "spec 列出的 16 个 IC 引脚都不悬空（manifest 引脚 78，悬空 6，DRC 报 0，有效 NC 0）。",
+      "human": "spec 列出的 16 个 IC 引脚都不悬空（manifest 引脚 78，悬空 0，DRC 报 0，有效 NC 6）。",
       "basis": "spec.ics[*].required_pins ∩ (manifest 引脚全集 − 网表成员 − 生效 NC)",
       "fix": "",
       "details": []
@@ -141,49 +141,7 @@
       "details": []
     }
   ],
-  "warn": [
-    {
-      "rule": "R2",
-      "level": "warn",
-      "status": "warn",
-      "reason_kind": null,
-      "human": "manifest 判为悬空、DRC 未报（可能漏检）：J1-A6、J1-A7、J1-A8、J1-B6、J1-B7、J1-B8",
-      "basis": "双通道交叉校验：pin_manifest − 网表 − NC 与 DRC CHECKFLOATPIN 应对齐",
-      "fix": "复核这些脚是否真悬空；如属显式 NC，应在 spec.exempt_pins 里登记",
-      "details": [
-        {
-          "ref": "J1",
-          "pin": "A6",
-          "side": "manifest_only"
-        },
-        {
-          "ref": "J1",
-          "pin": "A7",
-          "side": "manifest_only"
-        },
-        {
-          "ref": "J1",
-          "pin": "A8",
-          "side": "manifest_only"
-        },
-        {
-          "ref": "J1",
-          "pin": "B6",
-          "side": "manifest_only"
-        },
-        {
-          "ref": "J1",
-          "pin": "B7",
-          "side": "manifest_only"
-        },
-        {
-          "ref": "J1",
-          "pin": "B8",
-          "side": "manifest_only"
-        }
-      ]
-    }
-  ],
+  "warn": [],
   "r2_channel": "dual",
   "fail_closed_policy": "enabled",
   "blocked_by_missing": [],

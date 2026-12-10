@@ -21,6 +21,18 @@ interfaces:
 ics:
   - { ref: U1, lcsc: C6986,  kind: timer,   required_pins: [1,2,3,4,5,6,7,8] }
   - { ref: U2, lcsc: C16581, kind: charger, required_pins: [1,2,3,4,5,6,7,8] }
+  # J1 只取电不做数据：D+/D-/SBU 显式 NC，逐脚登记豁免（reason + ref_doc 缺一无效）
+  - ref: J1
+    lcsc: C165948
+    kind: usb_c
+    required_pins: []
+    exempt_pins:
+      - { pin: A6, reason: "USB-C D+ 未使用（只取电，不做数据）", ref_doc: "USB Type-C Spec R2.0 §4.5.1.1" }
+      - { pin: A7, reason: "USB-C D- 未使用（只取电，不做数据）", ref_doc: "USB Type-C Spec R2.0 §4.5.1.1" }
+      - { pin: A8, reason: "SBU1 未使用（只取电，不做数据）", ref_doc: "USB Type-C Spec R2.0 §4.5.2" }
+      - { pin: B6, reason: "USB-C D+ 未使用（只取电，不做数据）", ref_doc: "USB Type-C Spec R2.0 §4.5.1.1" }
+      - { pin: B7, reason: "USB-C D- 未使用（只取电，不做数据）", ref_doc: "USB Type-C Spec R2.0 §4.5.1.1" }
+      - { pin: B8, reason: "SBU2 未使用（只取电，不做数据）", ref_doc: "USB Type-C Spec R2.0 §4.5.2" }
 
 functions:
   - name: breathing_led

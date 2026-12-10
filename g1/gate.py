@@ -975,7 +975,7 @@ def rule_R6(spec, ctx):
 
 SELFTEST_BASELINE_NAME = os.path.join("out", "selftest-baseline.json")
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FROZEN_INPUTS = ("netlist", "drc", "attrs", "pinmap", "pinmanifest")
+FROZEN_INPUTS = ("netlist", "drc", "attrs", "pinmap", "pinmanifest", "spec")
 
 
 def input_paths(root):
