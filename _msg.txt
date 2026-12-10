@@ -1,1 +1,0 @@
-fix(g1): breath 登记 6 条 NC 豁免；selftest 指纹集合纳入 spec；pitfalls 补第 9 条

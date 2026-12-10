@@ -5,3 +5,4 @@ out/_mut/
 out/.tmp/
 out/_selftest_*
 data/raw/*.pdf
+_msg.txt
