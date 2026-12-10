@@ -1,0 +1,28 @@
+{
+  "case": "03-del-C1",
+  "injection": "删除 C1（555 时基电容）",
+  "expected_rule": "R3",
+  "reported_rules": [
+    "R3",
+    "R4"
+  ],
+  "new_rules": [
+    "R3"
+  ],
+  "baseline_rules": [
+    "R4"
+  ],
+  "hit": true,
+  "clean_hit": true,
+  "verdict": "PASS",
+  "fail_reasons": {
+    "R3": {
+      "reason_kind": "violation",
+      "human": "没有时基元件：spec 声明的 C1 在网表中不存在。"
+    },
+    "R4": {
+      "reason_kind": "violation",
+      "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+    }
+  }
+}

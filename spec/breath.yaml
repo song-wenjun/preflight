@@ -1,0 +1,45 @@
+project:
+  name: lceda-555-breath
+  project_path: "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3"
+
+power:
+  source: usb_c
+  rails:
+    - { name: VBUS,  nominal: 5.0, tolerance: [4.75, 5.25] }
+    - { name: BAT_P, nominal: 3.7, tolerance: [3.0, 4.2] }
+  require_decoupling:
+    - { on: BAT_P, min_uf: 1.0 }
+    - { on: VBUS,  min_uf: 1.0 }
+
+interfaces:
+  - name: usb_c_in
+    kind: usb_c
+    role: sink
+    cc_pulldown_kohm: 5.1
+    protection: { tvs: required }
+
+ics:
+  - { ref: U1, lcsc: C6986,  kind: timer,   required_pins: [1,2,3,4,5,6,7,8] }
+  - { ref: U2, lcsc: C16581, kind: charger, required_pins: [1,2,3,4,5,6,7,8] }
+
+functions:
+  - name: breathing_led
+    kind: oscillator
+    timing_parts: { r: [R1, R2], c: [C1] }
+    drive: { ref: Q1, led: D1, series_r: R4 }
+
+current_budget:
+  - name: led_forward
+    net: LED_A
+    path: [D1, R4]
+    drive:
+      source: "U1.OUT"
+      v_at_bat_min: 1.5
+      v_at_bat_max: 2.7
+      basis: "TLC555 手册 VOH ≈ VDD-1.5V @5mA；VDD 取自 BAT_P 区间 3.0-4.2V，故驱动端 1.5-2.7V"
+    min_ma: 1.0
+    max_ma: 15.0
+
+nets:
+  required: [GND, VBUS, BAT_P, N_OUT, LED_A]
+  forbidden_float: true

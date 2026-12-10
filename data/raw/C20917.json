@@ -1,0 +1,114 @@
+{
+    "@context":  "http://schema.org",
+    "@type":  "Product",
+    "name":  "AOS AO3400A",
+    "sku":  "C20917",
+    "mpn":  "AO3400A",
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "AOS"
+              },
+    "description":  "N-Channel 30V Surface Mount SOT-23-3L",
+    "image":  [
+                  "https://assets.lcsc.com/images/lcsc/900x900/20221229_Alpha---Omega-Semicon-AO3400A_C20917_front.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20221229_Alpha---Omega-Semicon-AO3400A_C20917_back.jpg"
+              ],
+    "category":  "Transistors/Thyristors/Single FETs, MOSFETs",
+    "offers":  {
+                   "@type":  "Offer",
+                   "url":  "https://www.lcsc.com/product-detail/C20917.html",
+                   "priceCurrency":  "USD",
+                   "price":  0.0429,
+                   "itemCondition":  "http://schema.org/NewCondition",
+                   "availability":  "http://schema.org/InStock",
+                   "inventoryLevel":  368290,
+                   "seller":  {
+                                  "@type":  "Organization",
+                                  "name":  "LCSC Electronics",
+                                  "url":  "https://www.lcsc.com/"
+                              },
+                   "description":  ""
+               },
+    "additionalProperty":  [
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Package",
+                                   "value":  "SOT-23"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Output Capacitance(Coss)",
+                                   "value":  "75pF"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Ciss-Input Capacitance",
+                                   "value":  "630pF"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Pd - Power Dissipation",
+                                   "value":  "1.4W"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Configuration",
+                                   "value":  "-"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Operating Temperature",
+                                   "value":  "-55℃~+150℃"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Drain to Source Voltage",
+                                   "value":  "30V"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Current - Continuous Drain(Id)",
+                                   "value":  "5.7A"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Reverse Transfer Capacitance (Crss)",
+                                   "value":  "50pF"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "RDS(on)",
+                                   "value":  "48mΩ@2.5V"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Number",
+                                   "value":  "1 N-channel"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Gate Charge(Qg)",
+                                   "value":  "7nC@10V"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Vgs",
+                                   "value":  "±12V"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Gate Threshold Voltage (Vgs(th))",
+                                   "value":  "1.45V"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Type",
+                                   "value":  "N-Channel"
+                               }
+                           ],
+    "subjectOf":  {
+                      "@type":  "DigitalDocument",
+                      "name":  "Datasheet",
+                      "url":  "https://datasheet.lcsc.com/datasheet/pdf/130876b936da464599428c58fd8de8f6.pdf?productCode=C20917"
+                  }
+}

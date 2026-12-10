@@ -1,0 +1,165 @@
+{
+  "gate": "G1",
+  "version": "0.1",
+  "implemented_rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "reserved_rules": [
+    "R7"
+  ],
+  "warn_channel": true,
+  "sample": "_baseline",
+  "generated_at": "2026-12-09T21:52:03+08:00",
+  "inputs": {
+    "spec": {
+      "path": "D:\\preflight-repo\\spec\\breath.yaml",
+      "sha256_16": "306508ee6d039e83",
+      "fingerprint": "29b61622c25b6a45"
+    },
+    "netlist": {
+      "path": "D:\\preflight-repo\\out\\_mut\\_baseline\\net.net",
+      "sha256_16": "984583a0cf3b6eec",
+      "fingerprint": "7c7378a3540bdf9c"
+    },
+    "drc": {
+      "path": "D:\\preflight-repo\\out\\_mut\\_baseline\\drc.json",
+      "sha256_16": "8f9aa99b767530a0",
+      "fingerprint": "1255f2d2a60ff6a8",
+      "parsed": true,
+      "floating_pins": 0
+    },
+    "attrs": {
+      "path": "D:\\preflight-repo\\out\\_mut\\_baseline\\attrs.csv",
+      "sha256_16": "b8bb2d7ccf1eea4d",
+      "fingerprint": "0a67a981c89b2fbb",
+      "invalid_rows": []
+    },
+    "pinmap": {
+      "path": "D:\\preflight-repo\\data\\pinmap.csv",
+      "sha256_16": "b77563f479f174ee",
+      "fingerprint": "8fff145ce1754637"
+    },
+    "bom": {
+      "path": "D:\\preflight-repo\\out\\mutation\\_baseline.bom.csv",
+      "sha256_16": "3c23888fa2293e81"
+    }
+  },
+  "results": [
+    {
+      "rule": "R2",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "spec 列出的 16 个 IC 引脚都不在 DRC 悬空列表里（DRC 悬空脚共 0 个，有效豁免 0 个）。",
+      "basis": "spec.ics[*].required_pins ∩ DRC CHECKFLOATPIN，扣除有效 exempt_pins",
+      "fix": "",
+      "details": []
+    },
+    {
+      "rule": "R1",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "CC1 经 R8 下拉到 GND，5100Ω，符合 5.1k±10%；CC2 经 R9 下拉到 GND，5100Ω，符合 5.1k±10%。",
+      "basis": "spec.interfaces[*].role=sink 要求 CC1/CC2 各一只 5.1k 下拉",
+      "fix": "",
+      "details": []
+    },
+    {
+      "rule": "R3",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "时基共网 N_TRIG 落在定时脚网络 N_CONT/N_DIS/N_TRIG 上，R(R1/R2)/C(C1) 齐备。",
+      "basis": "§5 R3：N_common ∩ nets_of(timer_pins) ≠ ∅",
+      "fix": "",
+      "details": []
+    },
+    {
+      "rule": "R4",
+      "level": "fail",
+      "status": "fail",
+      "reason_kind": "violation",
+      "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。",
+      "basis": "§5 R4：I_min=(V_drive_min−Vf_max)/R ≥ min_ma，I_max=(V_drive_max−Vf_min)/R ≤ max_ma",
+      "fix": "调整串联限流电阻或更换驱动方式，使电流落在 window 内",
+      "details": [
+        {
+          "name": "led_forward",
+          "source": "U1.OUT",
+          "basis": "TLC555 手册 VOH ≈ VDD-1.5V @5mA；VDD 取自 BAT_P 区间 3.0-4.2V，故驱动端 1.5-2.7V",
+          "v_drive": [
+            1.5,
+            2.7
+          ],
+          "vf": [
+            1.8,
+            2.4
+          ],
+          "ohms": 430.0,
+          "i_min_ma": -2.093,
+          "i_max_ma": 2.093,
+          "window_ma": [
+            1.0,
+            15.0
+          ],
+          "why": "not_conducting",
+          "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+        }
+      ]
+    },
+    {
+      "rule": "R5",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "BAT_P 10.2uF（C5=10uF/C6=0.1uF/C7=0.1uF）≥ 1uF；VBUS 10.1uF（C3=10uF/C4=0.1uF）≥ 1uF。",
+      "basis": "§5 R5：require_decoupling 各网络电容总量达标",
+      "fix": "",
+      "details": []
+    },
+    {
+      "rule": "R6",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "usb_c_in 的 VBUS 上有 TVS（D4）。",
+      "basis": "§5 R6：接口电源网络上有 class=tvs 的器件",
+      "fix": "",
+      "details": []
+    }
+  ],
+  "warn": [],
+  "fail_closed_policy": "enabled",
+  "blocked_by_missing": [],
+  "native_nc": {
+    "available": false,
+    "checked": [
+      "SCH_SourcePin",
+      "ISCH_SourcePinGeometryItem",
+      "ISCH_SourcePrimitiveComponentPinItem"
+    ],
+    "finding": "源数据层无 NC 读取接口；noConnected 只在画布图元 ISCH_PrimitiveComponentPin 上可写/可读，需要活会话，离线闸门取不到",
+    "fallback": "spec.ics[*].exempt_pins（每项必须带 reason + ref_doc）"
+  },
+  "summary": {
+    "fail": 1,
+    "pass": 5,
+    "by_rule": {
+      "R2": "pass",
+      "R1": "pass",
+      "R3": "pass",
+      "R4": "fail",
+      "R5": "pass",
+      "R6": "pass"
+    },
+    "violation": 1,
+    "missing_data": 0,
+    "missing_attrs": []
+  }
+}

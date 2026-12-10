@@ -1,0 +1,18 @@
+{
+  "frozen_at": "2026-12-09T21:41:24+08:00",
+  "baseline_rules": [
+    "R4"
+  ],
+  "inputs": {
+    "netlist": "984583a0cf3b6eec",
+    "drc": "8f9aa99b767530a0",
+    "attrs": "b8bb2d7ccf1eea4d",
+    "pinmap": "b77563f479f174ee"
+  },
+  "resolved_inputs": {
+    "netlist": "samples/lceda-555-breath/work/555breath.net",
+    "drc": "samples/lceda-555-breath/work/drc-sch-raw.json",
+    "attrs": "data/attrs.csv",
+    "pinmap": "data/pinmap.csv"
+  }
+}

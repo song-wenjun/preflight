@@ -1,0 +1,150 @@
+{
+  "gate": "G1",
+  "version": "0.1",
+  "implemented_rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "reserved_rules": [
+    "R5",
+    "R6",
+    "R7"
+  ],
+  "warn_channel": true,
+  "sample": "breath-r4-demo",
+  "generated_at": "2026-12-09T02:06:12+08:00",
+  "inputs": {
+    "spec": {
+      "path": "spec\\_test-r4.yaml",
+      "sha256_16": "ef9e76ab1ab82c3e"
+    },
+    "netlist": {
+      "path": "C:\\preflight-inbox\\555breath.net",
+      "sha256_16": "984583a0cf3b6eec"
+    },
+    "drc": {
+      "path": "C:\\preflight-inbox\\drc-sch-raw.json",
+      "sha256_16": "8f9aa99b767530a0",
+      "parsed": true,
+      "floating_pins": 0
+    },
+    "attrs": {
+      "path": "data\\attrs.csv",
+      "sha256_16": "627ea96a69da466c"
+    },
+    "pinmap": {
+      "path": "data\\pinmap.csv",
+      "sha256_16": "b77563f479f174ee"
+    },
+    "bom": {
+      "path": "out\\_test-r4-breath.bom.csv",
+      "sha256_16": "aa7a5fdada8716d6"
+    }
+  },
+  "results": [
+    {
+      "rule": "R2",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "spec 列出的 16 个 IC 引脚都不在 DRC 悬空列表里（DRC 悬空脚共 0 个，有效豁免 0 个）。",
+      "basis": "spec.ics[*].required_pins ∩ DRC CHECKFLOATPIN，扣除有效 exempt_pins",
+      "fix": "",
+      "details": []
+    },
+    {
+      "rule": "R1",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "CC1 经 R8 下拉到 GND，5100Ω，符合 5.1k±10%；CC2 经 R9 下拉到 GND，5100Ω，符合 5.1k±10%。",
+      "basis": "spec.interfaces[*].role=sink 要求 CC1/CC2 各一只 5.1k 下拉",
+      "fix": "",
+      "details": []
+    },
+    {
+      "rule": "R3",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "时基共网 N_CONT/N_TRIG 落在定时脚网络 N_CONT/N_DIS/N_TRIG 上，R(R1/R3/R6/R8/R7/R5/R4/R2/R9)/C(C3/C4/C2/C5/C6/C7/C1) 齐备。",
+      "basis": "§5 R3：N_common ∩ nets_of(timer_pins) ≠ ∅",
+      "fix": "",
+      "details": []
+    },
+    {
+      "rule": "R4",
+      "level": "fail",
+      "status": "fail",
+      "reason_kind": "violation",
+      "human": "led_forward 最坏情况只有 0.23mA（U1.OUT=2.50V − Vf_max=2.40V）/430Ω，低于 1.0mA，会暗到看不出。",
+      "basis": "§5 R4：I_min=(V_drive_min−Vf_max)/R ≥ min_ma，I_max=(V_drive_max−Vf_min)/R ≤ max_ma",
+      "fix": "调整串联限流电阻或更换驱动方式，使电流落在 window 内",
+      "details": [
+        {
+          "name": "led_forward",
+          "source": "U1.OUT",
+          "basis": "TLC555 手册 VOH≈VDD-1.5V @5mA；取 VDD=4.0V 最坏与 VDD=2.5V 最好各一端",
+          "v_drive": [
+            2.5,
+            4.0
+          ],
+          "vf": [
+            1.8,
+            2.4
+          ],
+          "ohms": 430.0,
+          "i_min_ma": 0.233,
+          "i_max_ma": 5.116,
+          "window_ma": [
+            1.0,
+            15.0
+          ],
+          "why": "too_dim",
+          "human": "led_forward 最坏情况只有 0.23mA（U1.OUT=2.50V − Vf_max=2.40V）/430Ω，低于 1.0mA，会暗到看不出。"
+        }
+      ]
+    }
+  ],
+  "warn": [],
+  "fail_closed_policy": "enabled",
+  "blocked_by_missing": [
+    {
+      "kind": "attrs_missing",
+      "ref": "D4",
+      "mpn": "SMBJ10CA_C964889",
+      "reason": "attrs.csv 无对应行"
+    }
+  ],
+  "native_nc": {
+    "available": false,
+    "checked": [
+      "SCH_SourcePin",
+      "ISCH_SourcePinGeometryItem",
+      "ISCH_SourcePrimitiveComponentPinItem"
+    ],
+    "finding": "源数据层无 NC 读取接口；noConnected 只在画布图元 ISCH_PrimitiveComponentPin 上可写/可读，需要活会话，离线闸门取不到",
+    "fallback": "spec.ics[*].exempt_pins（每项必须带 reason + ref_doc）"
+  },
+  "summary": {
+    "fail": 1,
+    "pass": 3,
+    "by_rule": {
+      "R2": "pass",
+      "R1": "pass",
+      "R3": "pass",
+      "R4": "fail"
+    },
+    "violation": 1,
+    "missing_data": 0,
+    "missing_attrs": [
+      {
+        "ref": "D4",
+        "mpn": "SMBJ10CA_C964889",
+        "reason": "attrs.csv 无对应行"
+      }
+    ]
+  }
+}

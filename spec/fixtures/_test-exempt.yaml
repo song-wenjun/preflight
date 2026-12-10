@@ -1,0 +1,24 @@
+project:
+  name: lceda-555-min
+  project_path: "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-min/lceda-555-min.eprj3"
+
+interfaces:
+  - name: usb_c_in
+    kind: usb_c
+    role: sink
+    cc_pulldown_kohm: 5.1
+    protection: { tvs: required }
+
+ics:
+  - { ref: U1, lcsc: C6986,  kind: timer,   required_pins: [1,2,3,4,5,6,7,8] }
+  - ref: U2
+    lcsc: C16581
+    kind: charger
+    required_pins: [1,2,3,4,5,6,7,8]
+    exempt_pins:
+      - { pin: 2, reason: "PROG 先不接" }
+      - { pin: 7, reason: "CHRG 未使用", ref_doc: "TP4056 datasheet §9.2" }
+
+nets:
+  required: [GND, VBUS, BAT_P, N_OUT, LED_A]
+  forbidden_float: true

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+out/_mut/
+out/.tmp/
+out/_selftest_*
+data/raw/*.pdf

@@ -1,0 +1,120 @@
+{
+    "@context":  "http://schema.org",
+    "@type":  "Product",
+    "name":  "HCTL XH-2A",
+    "sku":  "C2908600",
+    "mpn":  "XH-2A",
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "HCTL"
+              },
+    "description":  "Connector Header 2 position 2.5mm Pitch 3A Through Hole -25℃~+85℃",
+    "image":  [
+                  "https://assets.lcsc.com/images/lcsc/900x900/20230121_HCTL-XH-2A_C2908600_front.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20230121_HCTL-XH-2A_C2908600_back.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20230121_HCTL-XH-2A_C2908600_blank.jpg"
+              ],
+    "category":  "Connectors/Headers, Male Pins",
+    "offers":  {
+                   "@type":  "Offer",
+                   "url":  "https://www.lcsc.com/product-detail/C2908600.html",
+                   "priceCurrency":  "USD",
+                   "price":  0.0071,
+                   "itemCondition":  "http://schema.org/NewCondition",
+                   "availability":  "http://schema.org/InStock",
+                   "inventoryLevel":  108650,
+                   "seller":  {
+                                  "@type":  "Organization",
+                                  "name":  "LCSC Electronics",
+                                  "url":  "https://www.lcsc.com/"
+                              },
+                   "description":  ""
+               },
+    "additionalProperty":  [
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Package",
+                                   "value":  "Through Hole,P=2.5mm"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Connector Type",
+                                   "value":  "Through Hole"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Reference Series",
+                                   "value":  "XH"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Voltage Rating (Max)",
+                                   "value":  "250V"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Contact Material",
+                                   "value":  "Brass"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Number of PINs Per Row",
+                                   "value":  "2"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Number of Rows",
+                                   "value":  "1"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Pitch",
+                                   "value":  "2.5mm"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Flame Retardant Rating",
+                                   "value":  "UL94V-0"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Current Rating",
+                                   "value":  "3A"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Contact Plating",
+                                   "value":  "Tin"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Number of PINs",
+                                   "value":  "2P"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Operating Temperature",
+                                   "value":  "-25℃~+85℃"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Plastic Material",
+                                   "value":  "PA66"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Row Spacing",
+                                   "value":  "-"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Pin Structure",
+                                   "value":  "1x2P"
+                               }
+                           ],
+    "subjectOf":  {
+                      "@type":  "DigitalDocument",
+                      "name":  "Datasheet",
+                      "url":  "https://datasheet.lcsc.com/datasheet/pdf/8167d5df6c71e80d96ec0ded6df0159b.pdf?productCode=C2908600"
+                  }
+}

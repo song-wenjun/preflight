@@ -1,0 +1,65 @@
+{
+    "@context":  "http://schema.org",
+    "@type":  "Product",
+    "name":  "Samsung Electro-Mechanics CL21A106KAYNNNE",
+    "sku":  "C15850",
+    "mpn":  "CL21A106KAYNNNE",
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "Samsung Electro-Mechanics"
+              },
+    "description":  "10uF ±10% 25V Ceramic Capacitor X5R 0805",
+    "image":  [
+                  "https://assets.lcsc.com/images/lcsc/900x900/20180914_Samsung-Electro-Mechanics-CL21A106KAYNNNE_C15850_front_10.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20180914_Samsung-Electro-Mechanics-CL21A106KAYNNNE_C15850_back_10.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20180914_Samsung-Electro-Mechanics-CL21A106KAYNNNE_C15850_blank.jpg"
+              ],
+    "category":  "Capacitors/Ceramic Capacitors",
+    "offers":  {
+                   "@type":  "Offer",
+                   "url":  "https://www.lcsc.com/product-detail/C15850.html",
+                   "priceCurrency":  "USD",
+                   "price":  0.0113,
+                   "itemCondition":  "http://schema.org/NewCondition",
+                   "availability":  "http://schema.org/InStock",
+                   "inventoryLevel":  1729980,
+                   "seller":  {
+                                  "@type":  "Organization",
+                                  "name":  "LCSC Electronics",
+                                  "url":  "https://www.lcsc.com/"
+                              },
+                   "description":  ""
+               },
+    "additionalProperty":  [
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Package",
+                                   "value":  "0805"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Capacitance",
+                                   "value":  "10uF"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Temperature Coefficient",
+                                   "value":  "X5R"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Tolerance",
+                                   "value":  "±10%"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Voltage Rating",
+                                   "value":  "25V"
+                               }
+                           ],
+    "subjectOf":  {
+                      "@type":  "DigitalDocument",
+                      "name":  "Datasheet",
+                      "url":  "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15850"
+                  }
+}

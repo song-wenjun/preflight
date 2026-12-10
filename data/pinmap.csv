@@ -1,0 +1,37 @@
+# provenance
+# table: pinmap.csv  (器件类别 -> 引脚号 -> 功能名)
+# note: 引脚功能属器件标准定义, 不来自商品页; source_url 为对应数据手册
+class,pin,function,source_url,fetched_at,fetched_via,note
+usb_c,A1B12,GND,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,receptacle 16pin
+usb_c,A4B9,VBUS,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,receptacle 16pin
+usb_c,A5,CC1,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,sink 需 5.1k 下拉
+usb_c,A6,DP1,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,
+usb_c,A7,DN1,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,
+usb_c,A8,SBU1,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,
+usb_c,B1A12,GND,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,
+usb_c,B4A9,VBUS,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,
+usb_c,B5,CC2,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,sink 需 5.1k 下拉
+usb_c,B6,DP2,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,
+usb_c,B7,DN2,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,
+usb_c,B8,SBU2,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,
+usb_c,1,SHIELD,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,固定脚
+usb_c,2,SHIELD,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,固定脚
+usb_c,3,SHIELD,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,固定脚
+usb_c,4,SHIELD,https://www.usb.org/documents,2026-12-09T01:59:19+08:00,datasheet_pinout,固定脚
+charger,1,TEMP,https://www.ti.com/lit/ds/symlink/tp4056.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,NTC 输入
+charger,2,PROG,https://www.ti.com/lit/ds/symlink/tp4056.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,充电电流设定
+charger,3,GND,https://www.ti.com/lit/ds/symlink/tp4056.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,
+charger,4,VCC,https://www.ti.com/lit/ds/symlink/tp4056.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,
+charger,5,BAT,https://www.ti.com/lit/ds/symlink/tp4056.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,
+charger,6,STDBY,https://www.ti.com/lit/ds/symlink/tp4056.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,开漏
+charger,7,CHRG,https://www.ti.com/lit/ds/symlink/tp4056.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,开漏
+charger,8,CE,https://www.ti.com/lit/ds/symlink/tp4056.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,使能
+charger,9,EP,https://www.ti.com/lit/ds/symlink/tp4056.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,散热焊盘
+timer,1,GND,https://www.ti.com/lit/ds/symlink/tlc555.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,
+timer,2,TRIG,https://www.ti.com/lit/ds/symlink/tlc555.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,
+timer,3,OUT,https://www.ti.com/lit/ds/symlink/tlc555.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,
+timer,4,RESET,https://www.ti.com/lit/ds/symlink/tlc555.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,
+timer,5,CONT,https://www.ti.com/lit/ds/symlink/tlc555.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,
+timer,6,THRES,https://www.ti.com/lit/ds/symlink/tlc555.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,
+timer,7,DISCH,https://www.ti.com/lit/ds/symlink/tlc555.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,
+timer,8,VDD,https://www.ti.com/lit/ds/symlink/tlc555.pdf,2026-12-09T01:59:19+08:00,datasheet_pinout,

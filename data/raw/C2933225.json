@@ -1,0 +1,80 @@
+{
+    "@context":  "http://schema.org",
+    "@type":  "Product",
+    "name":  "FOJAN FRC0603F4752TS",
+    "sku":  "C2933225",
+    "mpn":  "FRC0603F4752TS",
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "FOJAN"
+              },
+    "description":  "47.5kΩ ±1% 100mW 0603 Thick Film Resistor",
+    "image":  [
+                  "https://assets.lcsc.com/images/lcsc/900x900/20230107_FOJAN-FRC0603F4752TS_C2933225_front.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20230107_FOJAN-FRC0603F4752TS_C2933225_back.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20230107_FOJAN-FRC0603F4752TS_C2933225_blank.jpg"
+              ],
+    "category":  "Resistors/Chip Resistor - Surface Mount",
+    "offers":  {
+                   "@type":  "Offer",
+                   "url":  "https://www.lcsc.com/product-detail/C2933225.html",
+                   "priceCurrency":  "USD",
+                   "price":  0.0009,
+                   "itemCondition":  "http://schema.org/NewCondition",
+                   "availability":  "http://schema.org/InStock",
+                   "inventoryLevel":  47200,
+                   "seller":  {
+                                  "@type":  "Organization",
+                                  "name":  "LCSC Electronics",
+                                  "url":  "https://www.lcsc.com/"
+                              },
+                   "description":  ""
+               },
+    "additionalProperty":  [
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Package",
+                                   "value":  "0603"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Resistance",
+                                   "value":  "47.5kΩ"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Power(Watts)",
+                                   "value":  "100mW"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Voltage Rating",
+                                   "value":  "75V"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Type",
+                                   "value":  "Thick Film Resistor"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Temperature Coefficient",
+                                   "value":  "±100ppm/℃"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Tolerance",
+                                   "value":  "±1%"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Operating Temperature",
+                                   "value":  "-55℃~+155℃"
+                               }
+                           ],
+    "subjectOf":  {
+                      "@type":  "DigitalDocument",
+                      "name":  "Datasheet",
+                      "url":  "https://datasheet.lcsc.com/datasheet/pdf/10b101aabc31b8d52f24ab595abb1b9f.pdf?productCode=C2933225"
+                  }
+}

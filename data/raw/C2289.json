@@ -1,0 +1,109 @@
+{
+    "@context":  "http://schema.org",
+    "@type":  "Product",
+    "name":  "Hubei KENTO Elec KT-0603YG",
+    "sku":  "C2289",
+    "mpn":  "KT-0603YG",
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "Hubei KENTO Elec"
+              },
+    "description":  "Yellow Green LED Indication - Discrete 2V~2.2V 0603",
+    "image":  [
+                  "https://assets.lcsc.com/images/lcsc/900x900/20180914_Hubei-KENTO-Elec-KT-0603YG_C2289_front.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20180914_Hubei-KENTO-Elec-KT-0603YG_C2289_back.jpg"
+              ],
+    "category":  "Optoelectronics/LED Indication - Discrete",
+    "offers":  {
+                   "@type":  "Offer",
+                   "url":  "https://www.lcsc.com/product-detail/C2289.html",
+                   "priceCurrency":  "USD",
+                   "price":  0.0052,
+                   "itemCondition":  "http://schema.org/NewCondition",
+                   "availability":  "http://schema.org/InStock",
+                   "inventoryLevel":  105300,
+                   "seller":  {
+                                  "@type":  "Organization",
+                                  "name":  "LCSC Electronics",
+                                  "url":  "https://www.lcsc.com/"
+                              },
+                   "description":  ""
+               },
+    "additionalProperty":  [
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Package",
+                                   "value":  "0603"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Installation method",
+                                   "value":  "Top-mount"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Color Temperature",
+                                   "value":  "-"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Peak Wavelength",
+                                   "value":  "576nm"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Lens Color",
+                                   "value":  "Water Clear"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Viewing Angle",
+                                   "value":  "120°"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Luminous Intensity",
+                                   "value":  "30mcd~42mcd"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Forward Current",
+                                   "value":  "20mA"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Illumination Color",
+                                   "value":  "Yellow Green"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Operating Temperature",
+                                   "value":  "-40℃~+85℃"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Lamp Holder Type",
+                                   "value":  "1.6mm x 0.8mm square LED"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Voltage - Forward(Vf)",
+                                   "value":  "2V~2.2V"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Diode Configuration",
+                                   "value":  "Discrete Diode"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Wavelength",
+                                   "value":  "567nm~573nm"
+                               }
+                           ],
+    "subjectOf":  {
+                      "@type":  "DigitalDocument",
+                      "name":  "Datasheet",
+                      "url":  "https://datasheet.lcsc.com/datasheet/pdf/26e5131f4b051119ebc8b24acf5eb4fa.pdf?productCode=C2289"
+                  }
+}

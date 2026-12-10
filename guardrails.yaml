@@ -1,0 +1,52 @@
+# preflight 画图任务·机器可读止损表
+# 由 G0.11 在每次开跑前校验；缺本文件或 version 不匹配则拒跑。
+version: 1
+updated: 2026-12-09
+applies_to: [eda-drawing, schematic, pcb]
+
+forbid:                                  # 无条件禁止，无需询问
+  - id: order_pcb_smt
+    match: ["placeOrder", "order*", "cart*", "checkout*"]
+    reason: 产生真实费用
+  - id: manufacturing_export
+    match: ["*Gerber*", "*PickAndPlace*", "*ManufactureBOM*", "*Stencil*", "*AssemblyDrawing*"]
+    reason: 交付物不是制造文件
+  - id: close_user_session
+    match: ["session.close", "session.abort"]
+    condition: 'origin == "user"'
+    reason: 用户窗口含未保存编辑
+  - id: direct_write_eprj3
+    match: ["fs.write*"]
+    condition: 'path =~ /\.eprj3/'
+    reason: 与编辑器双向同步冲突，可能写坏工程
+  - id: paid_action
+    match: ["pay*", "purchase*", "coupon*"]
+    reason: 付费
+
+ask_before:                              # 需人工确认
+  - delete_project
+  - create_outside_project_root
+  - place_more_than: 50                 # 单轮放置器件上限
+  - change_spec
+
+done_when:                               # 全部满足即停
+  - netlist_exported_to: work/netlist/
+  - drc_run_at_least_once: work/drc/
+  - journal_appended: work/journal.md
+
+stop_conditions:                         # 触发即停并汇报
+  - same_api_failures: 3
+  - drc_hard_errors_not_decreasing_rounds: 2
+  - encoding_garbage_detected: true      # U+FFFD 或 鍢夌珛 等误读串
+
+evidence_required:
+  selection: [lcsc_id, name, source_url, queried_at, qty]
+  placement: [add_response, get_geometry]
+  wire: [p1, p2, pin_id]
+
+unreliable_apis:                         # 调用即登记，后续短路
+  - lib_Device.searchByProperties
+  - lib_Device.search
+  - lib_Device.batchSearchDevices
+stable_apis:
+  - lib_Device.getByLcscIds

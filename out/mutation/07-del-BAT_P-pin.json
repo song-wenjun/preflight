@@ -1,0 +1,28 @@
+{
+  "case": "07-del-BAT_P-pin",
+  "injection": "BAT_P 网络里删 U1-8（VDD），并在 DRC 里标其悬空",
+  "expected_rule": "R2",
+  "reported_rules": [
+    "R2",
+    "R4"
+  ],
+  "new_rules": [
+    "R2"
+  ],
+  "baseline_rules": [
+    "R4"
+  ],
+  "hit": true,
+  "clean_hit": true,
+  "verdict": "PASS",
+  "fail_reasons": {
+    "R2": {
+      "reason_kind": "violation",
+      "human": "有 1 个 IC 引脚悬空：U1 的 8。（DRC 报了 1 个悬空脚，与 spec 要求的引脚取交集后剩 1 个）"
+    },
+    "R4": {
+      "reason_kind": "violation",
+      "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+    }
+  }
+}

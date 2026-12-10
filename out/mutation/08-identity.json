@@ -1,0 +1,21 @@
+{
+  "case": "08-identity",
+  "injection": "原样复制 breath，不做任何改动（恒等测试）",
+  "expected_rule": null,
+  "reported_rules": [
+    "R4"
+  ],
+  "new_rules": [],
+  "baseline_rules": [
+    "R4"
+  ],
+  "hit": true,
+  "clean_hit": true,
+  "verdict": "PASS",
+  "fail_reasons": {
+    "R4": {
+      "reason_kind": "violation",
+      "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+    }
+  }
+}

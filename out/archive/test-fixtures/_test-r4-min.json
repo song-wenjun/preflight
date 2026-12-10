@@ -1,0 +1,184 @@
+{
+  "gate": "G1",
+  "version": "0.1",
+  "implemented_rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "reserved_rules": [
+    "R5",
+    "R6",
+    "R7"
+  ],
+  "warn_channel": true,
+  "sample": "min-r4-demo",
+  "generated_at": "2026-12-09T02:06:12+08:00",
+  "inputs": {
+    "spec": {
+      "path": "spec\\_test-r4.yaml",
+      "sha256_16": "ef9e76ab1ab82c3e"
+    },
+    "netlist": {
+      "path": "C:\\preflight-inbox\\min-555.net",
+      "sha256_16": "d9cc987c71be57df"
+    },
+    "drc": {
+      "path": "C:\\preflight-inbox\\drc-min-sch.json",
+      "sha256_16": "7d184ad6db9ade03",
+      "parsed": true,
+      "floating_pins": 17
+    },
+    "attrs": {
+      "path": "data\\attrs.csv",
+      "sha256_16": "627ea96a69da466c"
+    },
+    "pinmap": {
+      "path": "data\\pinmap.csv",
+      "sha256_16": "b77563f479f174ee"
+    },
+    "bom": {
+      "path": "out\\_test-r4-min.bom.csv",
+      "sha256_16": "3109ab6909729b19"
+    }
+  },
+  "results": [
+    {
+      "rule": "R2",
+      "level": "fail",
+      "status": "fail",
+      "reason_kind": "violation",
+      "human": "有 9 个 IC 引脚悬空：U1 的 2；U1 的 4；U1 的 5；U1 的 6；U1 的 7；U2 的 1；U2 的 2；U2 的 6；U2 的 7。（DRC 报了 17 个悬空脚，与 spec 要求的引脚取交集后剩 9 个）",
+      "basis": "spec.ics[*].required_pins ∩ DRC CHECKFLOATPIN，扣除有效 exempt_pins（共检查 16 脚）",
+      "fix": "把这些脚接到对应网络，或在原理图里显式标 No-Connect",
+      "details": [
+        {
+          "ref": "U1",
+          "pin": "2"
+        },
+        {
+          "ref": "U1",
+          "pin": "4"
+        },
+        {
+          "ref": "U1",
+          "pin": "5"
+        },
+        {
+          "ref": "U1",
+          "pin": "6"
+        },
+        {
+          "ref": "U1",
+          "pin": "7"
+        },
+        {
+          "ref": "U2",
+          "pin": "1"
+        },
+        {
+          "ref": "U2",
+          "pin": "2"
+        },
+        {
+          "ref": "U2",
+          "pin": "6"
+        },
+        {
+          "ref": "U2",
+          "pin": "7"
+        }
+      ]
+    },
+    {
+      "rule": "R1",
+      "level": "fail",
+      "status": "fail",
+      "reason_kind": "violation",
+      "human": "Type-C 的 CC1 没有下拉电阻，主机不会给 5V，整条充电路径不上电。 Type-C 的 CC2 没有下拉电阻，主机不会给 5V，整条充电路径不上电。",
+      "basis": "spec.interfaces[*].role=sink 要求 CC1/CC2 各一只 5.1k±10% 下拉",
+      "fix": "在 CC1/CC2 与 GND 之间各加一只 5.1k 电阻",
+      "details": [
+        {
+          "ref": "J1",
+          "pin": "CC1",
+          "why": "no_pulldown",
+          "human": "Type-C 的 CC1 没有下拉电阻，主机不会给 5V，整条充电路径不上电。"
+        },
+        {
+          "ref": "J1",
+          "pin": "CC2",
+          "why": "no_pulldown",
+          "human": "Type-C 的 CC2 没有下拉电阻，主机不会给 5V，整条充电路径不上电。"
+        }
+      ]
+    },
+    {
+      "rule": "R3",
+      "level": "fail",
+      "status": "fail",
+      "reason_kind": "violation",
+      "human": "U1 的 TRIG/THRES/DISCH/CONT 全部悬空，没有时基网络，电路不会起振。",
+      "basis": "§5 R3 要求 RC 共网落在定时脚所在网络上",
+      "fix": "把定时脚接出来，并在这些网络上挂时基电阻与电容",
+      "details": [
+        {
+          "floating": [
+            "U1.TRIG",
+            "U1.THRES",
+            "U1.DISCH",
+            "U1.CONT"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "R4",
+      "level": "fail",
+      "status": "fail",
+      "reason_kind": "missing_data",
+      "human": "数据缺失：led_forward：path 里的 R4 不在网表中。",
+      "basis": "§5 R4 要求 spec 显式给 drive.source/v_at_bat_min/v_at_bat_max/basis",
+      "fix": "在 spec.current_budget 里补全 drive 块（含 basis 出处）",
+      "details": [
+        {
+          "name": "led_forward",
+          "why": "path 里的 R4 不在网表中"
+        }
+      ]
+    }
+  ],
+  "warn": [],
+  "fail_closed_policy": "enabled",
+  "blocked_by_missing": [
+    {
+      "kind": "rule_blocked",
+      "rule": "R4",
+      "reason": "数据缺失：led_forward：path 里的 R4 不在网表中。"
+    }
+  ],
+  "native_nc": {
+    "available": false,
+    "checked": [
+      "SCH_SourcePin",
+      "ISCH_SourcePinGeometryItem",
+      "ISCH_SourcePrimitiveComponentPinItem"
+    ],
+    "finding": "源数据层无 NC 读取接口；noConnected 只在画布图元 ISCH_PrimitiveComponentPin 上可写/可读，需要活会话，离线闸门取不到",
+    "fallback": "spec.ics[*].exempt_pins（每项必须带 reason + ref_doc）"
+  },
+  "summary": {
+    "fail": 4,
+    "pass": 0,
+    "by_rule": {
+      "R2": "fail",
+      "R1": "fail",
+      "R3": "fail",
+      "R4": "fail"
+    },
+    "violation": 3,
+    "missing_data": 1,
+    "missing_attrs": []
+  }
+}

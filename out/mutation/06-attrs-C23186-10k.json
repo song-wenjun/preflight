@@ -1,0 +1,28 @@
+{
+  "case": "06-attrs-C23186-10k",
+  "injection": "attrs.csv 里把 C23186（5.1k）改成 10000Ω",
+  "expected_rule": "R1",
+  "reported_rules": [
+    "R1",
+    "R4"
+  ],
+  "new_rules": [
+    "R1"
+  ],
+  "baseline_rules": [
+    "R4"
+  ],
+  "hit": true,
+  "clean_hit": true,
+  "verdict": "PASS",
+  "fail_reasons": {
+    "R1": {
+      "reason_kind": "violation",
+      "human": "CC1 下拉是 10000Ω（R8），应为 5100Ω±10%，主机可能识别成别的电流档或不供电。 CC2 下拉是 10000Ω（R9），应为 5100Ω±10%，主机可能识别成别的电流档或不供电。"
+    },
+    "R4": {
+      "reason_kind": "violation",
+      "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+    }
+  }
+}

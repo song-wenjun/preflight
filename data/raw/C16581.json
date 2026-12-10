@@ -1,0 +1,95 @@
+{
+    "@context":  "http://schema.org",
+    "@type":  "Product",
+    "name":  "TOP POWER ASIC TP4056-42-ESOP8",
+    "sku":  "C16581",
+    "mpn":  "TP4056-42-ESOP8",
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "TOP POWER ASIC"
+              },
+    "description":  "Lithium Battery 1A ESOP-8 Battery Management RoHS",
+    "image":  [
+                  "https://assets.lcsc.com/images/lcsc/900x900/20221228_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-ESOP8_C16581_front.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20221228_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-ESOP8_C16581_back.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20221228_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-ESOP8_C16581_blank.jpg"
+              ],
+    "category":  "Power Management (PMIC)/Battery Management",
+    "offers":  {
+                   "@type":  "Offer",
+                   "url":  "https://www.lcsc.com/product-detail/C16581.html",
+                   "priceCurrency":  "USD",
+                   "price":  0.0873,
+                   "itemCondition":  "http://schema.org/NewCondition",
+                   "availability":  "http://schema.org/InStock",
+                   "inventoryLevel":  127290,
+                   "seller":  {
+                                  "@type":  "Organization",
+                                  "name":  "LCSC Electronics",
+                                  "url":  "https://www.lcsc.com/"
+                              },
+                   "description":  ""
+               },
+    "additionalProperty":  [
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Package",
+                                   "value":  "ESOP-8"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Operating Temperature",
+                                   "value":  "-40℃~+85℃"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Interface",
+                                   "value":  "-"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Quiescent Current",
+                                   "value":  "2uA"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "0V Battery Charge",
+                                   "value":  "-"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Type of Battery",
+                                   "value":  "Lithium Battery"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Operating Voltage",
+                                   "value":  "4V~8V"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Features",
+                                   "value":  "Constant current charging;Constant voltage charging;Trickle charging;Automatic recharge;Charge termination;Programmable charging current;Soft-start;Under-voltage lockout"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "The Chip Type",
+                                   "value":  "Charging IC"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Balance Current",
+                                   "value":  "-"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Charge Current - Max",
+                                   "value":  "1A"
+                               }
+                           ],
+    "subjectOf":  {
+                      "@type":  "DigitalDocument",
+                      "name":  "Datasheet",
+                      "url":  "https://datasheet.lcsc.com/datasheet/pdf/d328ee101cbb1f3719611cd61db479c2.pdf?productCode=C16581"
+                  }
+}

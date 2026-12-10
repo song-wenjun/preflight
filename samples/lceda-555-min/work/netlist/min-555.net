@@ -1,0 +1,420 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+J1
+FOOTPRINT
+USB-C_SMD-TYPE-C-31-M-12_1
+PARTTYPE
+TYPE-C-31-M-12
+DESCRIPTION
+连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:16P;端口数量:1;额定电流 - 电源:5A;工作温度:-30℃~+80℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TYPE-C-31-M-12
+PCB Layer
+Default
+Symbol
+TYPE-C-31-M-12
+Designator
+J1
+Unique ID
+gge1
+LCSC Part Name
+Type-C 母 卧贴
+Supplier Part
+C165948
+Manufacturer
+韩国韩荣
+Manufacturer Part
+TYPE-C-31-M-12
+Supplier Footprint
+SMD
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/TYPE-C-31-M-12/177331.html
+Supplier
+LCSC
+3D Model Title
+USB-C_SMD-TYPE-C-31-M-12_1
+Connector Type
+Type-C
+Protocol Standard
+-
+Gender
+母
+Mounting Type
+卧贴
+Number of Contacts
+16P
+Number of Ports
+1
+Current Rating-Power
+5A
+Voltage Rating
+20V
+Connect-Disconnect Life
+1万次
+Length
+7.35mm
+Operating Temperature
+-30℃~+80℃
+Name
+TYPE-C-31-M-12
+Description
+连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:16P;端口数量:1;额定电流 - 电源:5A;工作温度:-30℃~+80℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP
+PARTTYPE
+TP4056-42-ESOP8
+DESCRIPTION
+工作电压:4V~8V;最大充电电流:1A;电池类型:锂电池;电池节数:1;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP4056-42-ESOP8
+PCB Layer
+Default
+Symbol
+TP4056
+Designator
+U2
+Unique ID
+gge2
+LCSC Part Name
+1A线性锂离子电池充电器
+Supplier Part
+C16581
+Manufacturer
+TOPPOWER(南京拓微)
+Manufacturer Part
+TP4056-42-ESOP8
+Supplier Footprint
+ESOP-8
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/TP4056-42-ESOP8/17264.html
+Supplier
+LCSC
+3D Model Title
+ESOP-8_L4.9-W3.9-H1.6-LS6.0-P1.27
+The Chip Type
+充电芯片
+Voltage - Supply
+4V~8V
+Charge Current - Max
+1A
+Charging Saturation Voltage
+4.2V
+End-Off Voltage
+-
+Type of Battery
+锂电池
+Number of Cells
+1
+Operating Temperature
+-40℃~+85℃
+Battery Temperature Detection
+支持
+0V Battery Charge
+-
+Supply Current (Iq)
+2uA
+Balance Current
+-
+Interface
+-
+Features
+恒压充电；恒流充电；自动再充电；充电终止；软启动；可编程充电电流；欠压锁定；涓流充电
+Name
+TP4056-42-ESOP8
+Description
+工作电压:4V~8V;最大充电电流:1A;电池类型:锂电池;电池节数:1;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+U1
+FOOTPRINT
+SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL
+PARTTYPE
+TLC555CDR
+DESCRIPTION
+TLC555 2.1MHz、250μA、低功耗计时器
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TLC555CDR
+PCB Layer
+Default
+Symbol
+TLC555CDR
+Designator
+U1
+Unique ID
+gge3
+LCSC Part Name
+单片计时电路
+Supplier Part
+C6986
+Manufacturer
+TI(德州仪器)
+Manufacturer Part
+TLC555CDR
+Supplier Footprint
+SOIC-8
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://www.ti.com/cn/lit/gpn/tlc555
+Supplier
+LCSC
+3D Model Title
+SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL
+Timer Number
+1
+Voltage - Supply
+2V~15V
+Output Current
+-
+Supply Current
+170uA
+Operating Temperature
+0℃~+70℃
+Features
+复位功能
+Name
+TLC555CDR
+Description
+TLC555 2.1MHz、250μA、低功耗计时器
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+R0603
+PARTTYPE
+0603WAF1001T5E
+DESCRIPTION
+电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0603WAF1001T5E
+PCB Layer
+Default
+Symbol
+0603WAF1001T5E
+Designator
+R1
+Unique ID
+gge4
+LCSC Part Name
+1kΩ ±1% 100mW 厚膜电阻
+Supplier Part
+C21190
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0603WAF1001T5E
+Supplier Footprint
+0603
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html
+Supplier
+LCSC
+3D Model Title
+R0603
+Type
+厚膜电阻
+Value
+1kΩ
+Tolerance
+±1%
+Power(Watts)
+100mW
+Voltage-Supply(Max)
+75V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+1kΩ
+Description
+电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+D1
+FOOTPRINT
+LED-SMD_L1.6-W0.8-R-RD
+PARTTYPE
+KT-0603R
+DESCRIPTION
+灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+KT-0603R
+PCB Layer
+Default
+Symbol
+KT-0603R
+Designator
+D1
+Unique ID
+gge5
+LCSC Part Name
+0603 红灯 高亮
+Supplier Part
+C2286
+Manufacturer
+KENTO
+Manufacturer Part
+KT-0603R
+Supplier Footprint
+0603
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/KT-0603R/2659.html
+Supplier
+LCSC
+3D Model Title
+LED0603_L1.6-W0.8-H0.6
+Lamp Holder Type
+1.6mmx0.8mm方形灯头
+Illumination Color
+红色
+Voltage - Forward(Vf)
+1.8V~2.4V
+Power(Watts)
+40mW
+Forward Current
+20mA
+Wavelength - Dominant
+615nm~630nm
+Peak Wavelength
+645nm
+Diode Configuration
+独立二极管
+Lens Color
+无色透明透镜
+Color Temperature
+-
+Luminous Intensity
+300mcd
+Viewing Angle
+120°
+Mounting Style
+-
+Operating Temperature
+-40℃~+85℃
+Name
+KT-0603R
+Description
+灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+(
+GND 
+J1-A1B12 TYPE-C-31-M-12-GND Passive 
+J1-B1A12 TYPE-C-31-M-12-GND Passive 
+J1-4 TYPE-C-31-M-12-EH Passive 
+J1-3 TYPE-C-31-M-12-EH Passive 
+J1-2 TYPE-C-31-M-12-EH Passive 
+J1-1 TYPE-C-31-M-12-EH Passive 
+U2-3 TP4056-42-ESOP8-GND Passive 
+U2-9 TP4056-42-ESOP8-EP Passive 
+U1-1 TLC555CDR-GND Passive 
+D1-2 KT-0603R-K Passive 
+)
+(
+VBUS 
+J1-A4B9 TYPE-C-31-M-12-VBUS Passive 
+J1-B4A9 TYPE-C-31-M-12-VBUS Passive 
+U2-4 TP4056-42-ESOP8-VCC Passive 
+U2-8 TP4056-42-ESOP8-CE Passive 
+)
+(
+BAT_P 
+U2-5 TP4056-42-ESOP8-BAT Passive 
+U1-8 TLC555CDR-VDD Passive 
+)
+(
+N_OUT 
+U1-3 TLC555CDR-OUT Passive 
+R1-1 0603WAF1001T5E-1 Input   
+)
+(
+LED_A 
+R1-2 0603WAF1001T5E-2 Input   
+D1-1 KT-0603R-A Passive 
+)

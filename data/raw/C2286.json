@@ -1,0 +1,110 @@
+{
+    "@context":  "http://schema.org",
+    "@type":  "Product",
+    "name":  "Hubei KENTO Elec KT-0603R",
+    "sku":  "C2286",
+    "mpn":  "KT-0603R",
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "Hubei KENTO Elec"
+              },
+    "description":  "Red 645nm LED Indication - Discrete 2.4V 0603",
+    "image":  [
+                  "https://assets.lcsc.com/images/lcsc/900x900/20251025_Hubei-KENTO-Elec-KT-0603R_C2286_front.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20251025_Hubei-KENTO-Elec-KT-0603R_C2286_back.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20251025_Hubei-KENTO-Elec-KT-0603R_C2286_blank.jpg"
+              ],
+    "category":  "Optoelectronics/LED Indication - Discrete",
+    "offers":  {
+                   "@type":  "Offer",
+                   "url":  "https://www.lcsc.com/product-detail/C2286.html",
+                   "priceCurrency":  "USD",
+                   "price":  0.0036,
+                   "itemCondition":  "http://schema.org/NewCondition",
+                   "availability":  "http://schema.org/InStock",
+                   "inventoryLevel":  7539800,
+                   "seller":  {
+                                  "@type":  "Organization",
+                                  "name":  "LCSC Electronics",
+                                  "url":  "https://www.lcsc.com/"
+                              },
+                   "description":  ""
+               },
+    "additionalProperty":  [
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Package",
+                                   "value":  "0603"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Installation method",
+                                   "value":  "-"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Color Temperature",
+                                   "value":  "-"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Peak Wavelength",
+                                   "value":  "645nm"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Lens Color",
+                                   "value":  "Water Clear"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Luminous Intensity",
+                                   "value":  "300mcd"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Viewing Angle",
+                                   "value":  "120°"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Forward Current",
+                                   "value":  "20mA"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Illumination Color",
+                                   "value":  "Red"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Lamp Holder Type",
+                                   "value":  "1.6mm x 0.8mm square LED"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Voltage - Forward(Vf)",
+                                   "value":  "1.8V~2.4V"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Operating Temperature",
+                                   "value":  "-40℃~+85℃"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Wavelength",
+                                   "value":  "615nm~630nm"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Diode Configuration",
+                                   "value":  "Discrete Diode"
+                               }
+                           ],
+    "subjectOf":  {
+                      "@type":  "DigitalDocument",
+                      "name":  "Datasheet",
+                      "url":  "https://datasheet.lcsc.com/datasheet/pdf/011ec3e8cb1e825f6961d29bc4db4c7a.pdf?productCode=C2286"
+                  }
+}

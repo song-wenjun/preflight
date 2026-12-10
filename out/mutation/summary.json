@@ -1,0 +1,245 @@
+{
+  "cases": 8,
+  "hit": 8,
+  "clean_hit": 8,
+  "baseline_rules": [
+    "R4"
+  ],
+  "clean_rate": 1.0,
+  "recall_primary": {
+    "hit": 5,
+    "cases": 5,
+    "rate": 1.0,
+    "note": "纯网表/attrs 注入，不含 05/07 的 DRC 辅助通道"
+  },
+  "recall_full": {
+    "hit": 7,
+    "cases": 7,
+    "rate": 1.0,
+    "note": "含 05/07：网表删脚 + DRC 同步标悬空"
+  },
+  "identity": {
+    "cases": 1,
+    "new_rules_empty": true,
+    "note": "no-op 对照：不改动应无新增红"
+  },
+  "rows": [
+    {
+      "case": "01-del-D4",
+      "injection": "删除 D4 及其全部引脚（网表）",
+      "expected_rule": "R6",
+      "reported_rules": [
+        "R4",
+        "R6"
+      ],
+      "new_rules": [
+        "R6"
+      ],
+      "baseline_rules": [
+        "R4"
+      ],
+      "hit": true,
+      "clean_hit": true,
+      "verdict": "PASS",
+      "fail_reasons": {
+        "R4": {
+          "reason_kind": "violation",
+          "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+        },
+        "R6": {
+          "reason_kind": "violation",
+          "human": "usb_c_in 没有 TVS/ESD 保护：VBUS 直接暴露到连接器，静电会直打座子和芯片。"
+        }
+      }
+    },
+    {
+      "case": "02-del-C3-C4",
+      "injection": "删除 C3、C4（VBUS 去耦）",
+      "expected_rule": "R5",
+      "reported_rules": [
+        "R4",
+        "R5"
+      ],
+      "new_rules": [
+        "R5"
+      ],
+      "baseline_rules": [
+        "R4"
+      ],
+      "hit": true,
+      "clean_hit": true,
+      "verdict": "PASS",
+      "fail_reasons": {
+        "R4": {
+          "reason_kind": "violation",
+          "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+        },
+        "R5": {
+          "reason_kind": "violation",
+          "human": "VBUS 到 GND 上一只电容都没有，应 ≥ 1uF——纹波与瞬态全靠电池硬扛。"
+        }
+      }
+    },
+    {
+      "case": "03-del-C1",
+      "injection": "删除 C1（555 时基电容）",
+      "expected_rule": "R3",
+      "reported_rules": [
+        "R3",
+        "R4"
+      ],
+      "new_rules": [
+        "R3"
+      ],
+      "baseline_rules": [
+        "R4"
+      ],
+      "hit": true,
+      "clean_hit": true,
+      "verdict": "PASS",
+      "fail_reasons": {
+        "R3": {
+          "reason_kind": "violation",
+          "human": "没有时基元件：spec 声明的 C1 在网表中不存在。"
+        },
+        "R4": {
+          "reason_kind": "violation",
+          "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+        }
+      }
+    },
+    {
+      "case": "04-del-R9",
+      "injection": "删除 R9（CC2 下拉）",
+      "expected_rule": "R1",
+      "reported_rules": [
+        "R1",
+        "R4"
+      ],
+      "new_rules": [
+        "R1"
+      ],
+      "baseline_rules": [
+        "R4"
+      ],
+      "hit": true,
+      "clean_hit": true,
+      "verdict": "PASS",
+      "fail_reasons": {
+        "R1": {
+          "reason_kind": "violation",
+          "human": "CC2 挂在网络 N_CC2 上，但该网络与 GND 之间没有电阻，起不到下拉作用。"
+        },
+        "R4": {
+          "reason_kind": "violation",
+          "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+        }
+      }
+    },
+    {
+      "case": "05-del-U2-4",
+      "injection": "VBUS 网络里删 U2-4（VCC），并在 DRC 里标其悬空",
+      "expected_rule": "R2",
+      "reported_rules": [
+        "R2",
+        "R4"
+      ],
+      "new_rules": [
+        "R2"
+      ],
+      "baseline_rules": [
+        "R4"
+      ],
+      "hit": true,
+      "clean_hit": true,
+      "verdict": "PASS",
+      "fail_reasons": {
+        "R2": {
+          "reason_kind": "violation",
+          "human": "有 1 个 IC 引脚悬空：U2 的 4。（DRC 报了 1 个悬空脚，与 spec 要求的引脚取交集后剩 1 个）"
+        },
+        "R4": {
+          "reason_kind": "violation",
+          "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+        }
+      }
+    },
+    {
+      "case": "06-attrs-C23186-10k",
+      "injection": "attrs.csv 里把 C23186（5.1k）改成 10000Ω",
+      "expected_rule": "R1",
+      "reported_rules": [
+        "R1",
+        "R4"
+      ],
+      "new_rules": [
+        "R1"
+      ],
+      "baseline_rules": [
+        "R4"
+      ],
+      "hit": true,
+      "clean_hit": true,
+      "verdict": "PASS",
+      "fail_reasons": {
+        "R1": {
+          "reason_kind": "violation",
+          "human": "CC1 下拉是 10000Ω（R8），应为 5100Ω±10%，主机可能识别成别的电流档或不供电。 CC2 下拉是 10000Ω（R9），应为 5100Ω±10%，主机可能识别成别的电流档或不供电。"
+        },
+        "R4": {
+          "reason_kind": "violation",
+          "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+        }
+      }
+    },
+    {
+      "case": "08-identity",
+      "injection": "原样复制 breath，不做任何改动（恒等测试）",
+      "expected_rule": null,
+      "reported_rules": [
+        "R4"
+      ],
+      "new_rules": [],
+      "baseline_rules": [
+        "R4"
+      ],
+      "hit": true,
+      "clean_hit": true,
+      "verdict": "PASS",
+      "fail_reasons": {
+        "R4": {
+          "reason_kind": "violation",
+          "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+        }
+      }
+    },
+    {
+      "case": "07-del-BAT_P-pin",
+      "injection": "BAT_P 网络里删 U1-8（VDD），并在 DRC 里标其悬空",
+      "expected_rule": "R2",
+      "reported_rules": [
+        "R2",
+        "R4"
+      ],
+      "new_rules": [
+        "R2"
+      ],
+      "baseline_rules": [
+        "R4"
+      ],
+      "hit": true,
+      "clean_hit": true,
+      "verdict": "PASS",
+      "fail_reasons": {
+        "R2": {
+          "reason_kind": "violation",
+          "human": "有 1 个 IC 引脚悬空：U1 的 8。（DRC 报了 1 个悬空脚，与 spec 要求的引脚取交集后剩 1 个）"
+        },
+        "R4": {
+          "reason_kind": "violation",
+          "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+        }
+      }
+    }
+  ]
+}

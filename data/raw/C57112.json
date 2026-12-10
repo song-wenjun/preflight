@@ -1,0 +1,65 @@
+{
+    "@context":  "http://schema.org",
+    "@type":  "Product",
+    "name":  "FH 0603B103K500NT",
+    "sku":  "C57112",
+    "mpn":  "0603B103K500NT",
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "FH"
+              },
+    "description":  "10nF ±10% 50V Ceramic Capacitor X7R 0603",
+    "image":  [
+                  "https://assets.lcsc.com/images/lcsc/900x900/20251028_FH-0603B103K500NT_C57112_front.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20251028_FH-0603B103K500NT_C57112_back.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20251028_FH-0603B103K500NT_C57112_blank.jpg"
+              ],
+    "category":  "Capacitors/Ceramic Capacitors",
+    "offers":  {
+                   "@type":  "Offer",
+                   "url":  "https://www.lcsc.com/product-detail/C57112.html",
+                   "priceCurrency":  "USD",
+                   "price":  0.0163,
+                   "itemCondition":  "http://schema.org/NewCondition",
+                   "availability":  "http://schema.org/OutOfStock",
+                   "inventoryLevel":  0,
+                   "seller":  {
+                                  "@type":  "Organization",
+                                  "name":  "LCSC Electronics",
+                                  "url":  "https://www.lcsc.com/"
+                              },
+                   "description":  ""
+               },
+    "additionalProperty":  [
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Package",
+                                   "value":  "0603"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Capacitance",
+                                   "value":  "10nF"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Temperature Coefficient",
+                                   "value":  "X7R"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Tolerance",
+                                   "value":  "±10%"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Voltage Rating",
+                                   "value":  "50V"
+                               }
+                           ],
+    "subjectOf":  {
+                      "@type":  "DigitalDocument",
+                      "name":  "Datasheet",
+                      "url":  "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C57112"
+                  }
+}

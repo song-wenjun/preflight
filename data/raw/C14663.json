@@ -1,0 +1,65 @@
+{
+    "@context":  "http://schema.org",
+    "@type":  "Product",
+    "name":  "YAGEO CC0603KRX7R9BB104",
+    "sku":  "C14663",
+    "mpn":  "CC0603KRX7R9BB104",
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "YAGEO"
+              },
+    "description":  "100nF ±10% 50V Ceramic Capacitor X7R 0603",
+    "image":  [
+                  "https://assets.lcsc.com/images/lcsc/900x900/20250715_YAGEO-CC0603KRX7R9BB104_C14663_front.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20250715_YAGEO-CC0603KRX7R9BB104_C14663_back.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20250715_YAGEO-CC0603KRX7R9BB104_C14663_blank.jpg"
+              ],
+    "category":  "Capacitors/Ceramic Capacitors",
+    "offers":  {
+                   "@type":  "Offer",
+                   "url":  "https://www.lcsc.com/product-detail/C14663.html",
+                   "priceCurrency":  "USD",
+                   "price":  0.0024,
+                   "itemCondition":  "http://schema.org/NewCondition",
+                   "availability":  "http://schema.org/InStock",
+                   "inventoryLevel":  774900,
+                   "seller":  {
+                                  "@type":  "Organization",
+                                  "name":  "LCSC Electronics",
+                                  "url":  "https://www.lcsc.com/"
+                              },
+                   "description":  ""
+               },
+    "additionalProperty":  [
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Package",
+                                   "value":  "0603"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Capacitance",
+                                   "value":  "100nF"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Temperature Coefficient",
+                                   "value":  "X7R"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Tolerance",
+                                   "value":  "±10%"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Voltage Rating",
+                                   "value":  "50V"
+                               }
+                           ],
+    "subjectOf":  {
+                      "@type":  "DigitalDocument",
+                      "name":  "Datasheet",
+                      "url":  "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C14663"
+                  }
+}

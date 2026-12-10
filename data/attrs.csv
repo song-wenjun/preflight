@@ -1,0 +1,25 @@
+# provenance
+# table: attrs.csv  (C号 -> 器件类别/阻值/容值/正向压降)
+# method: 按 C 号抓 https://www.lcsc.com/product-detail/<C#>.html 的 application/ld+json -> additionalProperty
+# fetched_at: 2026-12-09T01:57:04+08:00
+# rows: 16
+# 未抓到的 C 号: C964889 (页面无 ld+json, 已连续 2 次失败) -- 该行缺失, 闸门遇到即 fail-closed
+lcsc,mpn,class,ohms,uf,vf_min,vf_max,package,category,source_url,fetched_at,fetched_via,raw_json
+C14663,CC0603KRX7R9BB104,capacitor,,0.1,,,0603,Capacitors/Ceramic Capacitors,https://www.lcsc.com/product-detail/C14663.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C14663.json
+C15850,CL21A106KAYNNNE,capacitor,,10,,,0805,Capacitors/Ceramic Capacitors,https://www.lcsc.com/product-detail/C15850.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C15850.json
+C16581,TP4056-42-ESOP8,charger,,,,,ESOP-8,Power Management (PMIC)/Battery Management,https://www.lcsc.com/product-detail/C16581.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C16581.json
+C165948,TYPE-C-31-M-12,usb_c,,,,,SMD,Connectors/USB, DVI, HDMI Connector Assemblies,https://www.lcsc.com/product-detail/C165948.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C165948.json
+C20917,AO3400A,mosfet,,,,,SOT-23,Transistors/Thyristors/Single FETs, MOSFETs,https://www.lcsc.com/product-detail/C20917.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C20917.json
+C21190,0603WAF1001T5E,resistor,1000,,,,0603,Resistors/Chip Resistor - Surface Mount,https://www.lcsc.com/product-detail/C21190.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C21190.json
+C22765,0603WAF1201T5E,resistor,1200,,,,0603,Resistors/Chip Resistor - Surface Mount,https://www.lcsc.com/product-detail/C22765.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C22765.json
+C2286,KT-0603R,led,,,1.8,2.4,0603,Optoelectronics/LED Indication - Discrete,https://www.lcsc.com/product-detail/C2286.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C2286.json
+C2289,KT-0603YG,led,,,2,2.2,0603,Optoelectronics/LED Indication - Discrete,https://www.lcsc.com/product-detail/C2289.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C2289.json
+C23170,0603WAF4300T5E,resistor,430,,,,0603,Resistors/Chip Resistor - Surface Mount,https://www.lcsc.com/product-detail/C23170.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C23170.json
+C23186,0603WAF5101T5E,resistor,5100,,,,0603,Resistors/Chip Resistor - Surface Mount,https://www.lcsc.com/product-detail/C23186.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C23186.json
+C25803,0603WAF1003T5E,resistor,100000,,,,0603,Resistors/Chip Resistor - Surface Mount,https://www.lcsc.com/product-detail/C25803.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C25803.json
+C2908600,XH-2A,connector,,,,,Through Hole,P=2.5mm,Connectors/Headers, Male Pins,https://www.lcsc.com/product-detail/C2908600.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C2908600.json
+C2933225,FRC0603F4752TS,resistor,47500,,,,0603,Resistors/Chip Resistor - Surface Mount,https://www.lcsc.com/product-detail/C2933225.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C2933225.json
+C57112,0603B103K500NT,capacitor,,0.01,,,0603,Capacitors/Ceramic Capacitors,https://www.lcsc.com/product-detail/C57112.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C57112.json
+C6986,TLC555CDR,timer,,,,,SOIC-8,Clock/Timing/Programmable Timers and Oscillators,https://www.lcsc.com/product-detail/C6986.html,2026-12-09T01:57:04+08:00,lcsc_product_page_jsonld,data/raw/C6986.json
+# C964889 补录：商品页无 ld+json（3 次失败），改用 EDA 库快照 getByLcscIds.otherProperty；原文见 data/raw/C964889-eda.json
+C964889,SMBJ10CA,tvs,,,,,DO-214AA,"Circuit Protection/TVS Diodes",https://item.szlcsc.com/datasheet/SMBJ10CA/1049998.html,2026-12-09T17:10:00+08:00,manual_datasheet,"productName=双向TVS 10V截止 35.3A峰值脉冲; 附件=TKS(兴勤)瞬态抑制二极管(TVS)规格书; PDF=https://datasheet.lcsc.com/lcsc/1811141512_Littelfuse-Inc-SMBJ10CA_C964889.pdf"

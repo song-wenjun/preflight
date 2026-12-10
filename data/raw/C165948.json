@@ -1,0 +1,90 @@
+{
+    "@context":  "http://schema.org",
+    "@type":  "Product",
+    "name":  "Korean Hroparts Elec TYPE-C-31-M-12",
+    "sku":  "C165948",
+    "mpn":  "TYPE-C-31-M-12",
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "Korean Hroparts Elec"
+              },
+    "description":  "USB-C (USB TYPE-C) Receptacle Connector 16 Position Surface Mount",
+    "image":  [
+                  "https://assets.lcsc.com/images/lcsc/900x900/20260525_Korean-Hroparts-Elec-TYPE-C-31-M-12_C165948_front.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20260525_Korean-Hroparts-Elec-TYPE-C-31-M-12_C165948_back.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20260525_Korean-Hroparts-Elec-TYPE-C-31-M-12_C165948_blank.jpg"
+              ],
+    "category":  "Connectors/USB, DVI, HDMI Connector Assemblies",
+    "offers":  {
+                   "@type":  "Offer",
+                   "url":  "https://www.lcsc.com/product-detail/C165948.html",
+                   "priceCurrency":  "USD",
+                   "price":  0.0975,
+                   "itemCondition":  "http://schema.org/NewCondition",
+                   "availability":  "http://schema.org/InStock",
+                   "inventoryLevel":  220860,
+                   "seller":  {
+                                  "@type":  "Organization",
+                                  "name":  "LCSC Electronics",
+                                  "url":  "https://www.lcsc.com/"
+                              },
+                   "description":  ""
+               },
+    "additionalProperty":  [
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Package",
+                                   "value":  "SMD"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Protocol Standard",
+                                   "value":  "-"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Number of Ports",
+                                   "value":  "1"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Number of Contacts",
+                                   "value":  "16P"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Connector Type",
+                                   "value":  "Type-C"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Voltage Rating",
+                                   "value":  "20V"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Operating Temperature",
+                                   "value":  "-30℃~+80℃"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Length",
+                                   "value":  "7.35mm"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Mounting Type",
+                                   "value":  "Surface Mount, Right Angle"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Gender",
+                                   "value":  "Female"
+                               }
+                           ],
+    "subjectOf":  {
+                      "@type":  "DigitalDocument",
+                      "name":  "Datasheet",
+                      "url":  "https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf?productCode=C165948"
+                  }
+}

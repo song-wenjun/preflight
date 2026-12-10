@@ -1,0 +1,80 @@
+{
+    "@context":  "http://schema.org",
+    "@type":  "Product",
+    "name":  "UNI-ROYAL 0603WAF4300T5E",
+    "sku":  "C23170",
+    "mpn":  "0603WAF4300T5E",
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "UNI-ROYAL"
+              },
+    "description":  "430Ω ±1% 100mW 0603 Thick Film Resistor",
+    "image":  [
+                  "https://assets.lcsc.com/images/lcsc/900x900/20250929_UNI-ROYAL-0603WAF4300T5E_C23170_front.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20250929_UNI-ROYAL-0603WAF4300T5E_C23170_back.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20250929_UNI-ROYAL-0603WAF4300T5E_C23170_blank.jpg"
+              ],
+    "category":  "Resistors/Chip Resistor - Surface Mount",
+    "offers":  {
+                   "@type":  "Offer",
+                   "url":  "https://www.lcsc.com/product-detail/C23170.html",
+                   "priceCurrency":  "USD",
+                   "price":  0.0011,
+                   "itemCondition":  "http://schema.org/NewCondition",
+                   "availability":  "http://schema.org/InStock",
+                   "inventoryLevel":  21000,
+                   "seller":  {
+                                  "@type":  "Organization",
+                                  "name":  "LCSC Electronics",
+                                  "url":  "https://www.lcsc.com/"
+                              },
+                   "description":  ""
+               },
+    "additionalProperty":  [
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Package",
+                                   "value":  "0603"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Power(Watts)",
+                                   "value":  "100mW"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Resistance",
+                                   "value":  "430Ω"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Voltage Rating",
+                                   "value":  "75V"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Type",
+                                   "value":  "Thick Film Resistor"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Temperature Coefficient",
+                                   "value":  "±100ppm/℃"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Tolerance",
+                                   "value":  "±1%"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Operating Temperature",
+                                   "value":  "-55℃~+155℃"
+                               }
+                           ],
+    "subjectOf":  {
+                      "@type":  "DigitalDocument",
+                      "name":  "Datasheet",
+                      "url":  "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C23170"
+                  }
+}

@@ -1,0 +1,28 @@
+{
+  "case": "01-del-D4",
+  "injection": "删除 D4 及其全部引脚（网表）",
+  "expected_rule": "R6",
+  "reported_rules": [
+    "R4",
+    "R6"
+  ],
+  "new_rules": [
+    "R6"
+  ],
+  "baseline_rules": [
+    "R4"
+  ],
+  "hit": true,
+  "clean_hit": true,
+  "verdict": "PASS",
+  "fail_reasons": {
+    "R4": {
+      "reason_kind": "violation",
+      "human": "led_forward 在最坏情况下根本不导通：U1.OUT=1.50V < Vf_max=2.40V，LED 一点电流都没有（不只是偏暗）。"
+    },
+    "R6": {
+      "reason_kind": "violation",
+      "human": "usb_c_in 没有 TVS/ESD 保护：VBUS 直接暴露到连接器，静电会直打座子和芯片。"
+    }
+  }
+}

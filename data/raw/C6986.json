@@ -1,0 +1,74 @@
+{
+    "@context":  "http://schema.org",
+    "@type":  "Product",
+    "name":  "TI TLC555CDR",
+    "sku":  "C6986",
+    "mpn":  "TLC555CDR",
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "TI"
+              },
+    "description":  "SOIC-8 Programmable Timers and Oscillators RoHS",
+    "image":  [
+                  "https://assets.lcsc.com/images/lcsc/900x900/20230228_Texas-Instruments-TLC555CDR_C6986_front.jpg",
+                  "https://assets.lcsc.com/images/lcsc/900x900/20230228_Texas-Instruments-TLC555CDR_C6986_back.jpg"
+              ],
+    "category":  "Clock/Timing/Programmable Timers and Oscillators",
+    "offers":  {
+                   "@type":  "Offer",
+                   "url":  "https://www.lcsc.com/product-detail/C6986.html",
+                   "priceCurrency":  "USD",
+                   "price":  0.1436,
+                   "itemCondition":  "http://schema.org/NewCondition",
+                   "availability":  "http://schema.org/InStock",
+                   "inventoryLevel":  62225,
+                   "seller":  {
+                                  "@type":  "Organization",
+                                  "name":  "LCSC Electronics",
+                                  "url":  "https://www.lcsc.com/"
+                              },
+                   "description":  ""
+               },
+    "additionalProperty":  [
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Package",
+                                   "value":  "SOIC-8"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Supply Current",
+                                   "value":  "170uA"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Operating Temperature",
+                                   "value":  "0℃~+70℃"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Features",
+                                   "value":  "Reset function"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Output Current",
+                                   "value":  "100mA"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Timer Number",
+                                   "value":  "1"
+                               },
+                               {
+                                   "@type":  "PropertyValue",
+                                   "name":  "Voltage - Supply",
+                                   "value":  "2V~15V"
+                               }
+                           ],
+    "subjectOf":  {
+                      "@type":  "DigitalDocument",
+                      "name":  "Datasheet",
+                      "url":  "https://datasheet.lcsc.com/datasheet/pdf/c234e5cf0c7470d8209b8cbff784fe81.pdf?productCode=C6986"
+                  }
+}
