@@ -217,7 +217,86 @@ def check_encoding_write():
     return item
 
 
+_GATE_SESSIONS = set()   # 本次闸门自己开的会话，G0.9 不计入残留
+_WARNS = []              # 不计入判定的告警，最终并入 payload["warn"]
+
+
+def _warn_item(rule, human, basis, fix, details=None):
+    return {"id": rule, "title": "告警", "status": "warn", "level": "warn",
+            "detail": human, "evidence": {"details": details or []},
+            "remedy": fix, "basis": basis}
+
+
+def _fresh_session_row(client, sid):
+    """现查一次 session list，取该会话的完整对象（不走缓存）。"""
+    rc, out, err = run([client["path"], "session", "list"])
+    text, ok, why = decode_strict(out)
+    try:
+        rows = json.loads(text[text.index("{"):]).get("value") or []
+    except Exception:
+        rows = []
+    for r in rows:
+        if r.get("sessionId") == sid:
+            return r
+    return None
+
+
+def _teardown(client, sid, opened_by_gate, rule):
+    """只有 opened_by_gate + origin=cli + headless 三条同时成立才 abort。
+
+    条件焊在这里，调用方传什么都不能绕过；不满足则 close --destroy 并记 warn。
+    """
+    row = _fresh_session_row(client, sid) or {}
+    origin = row.get("origin")
+    headless = row.get("headless")
+    cond = {"opened_by_gate": bool(opened_by_gate),
+            "origin_is_cli": origin == "cli",
+            "headless_is_true": headless is True}
+    if all(cond.values()):
+        run([client["path"], "session", "abort", "--session", sid])
+        return {"action": "abort", "removed_from_list": True,
+                "conditions": cond, "session": row}
+    run([client["path"], "session", "close", "--session", sid, "--destroy"])
+    failed = [k for k, v in cond.items() if not v]
+    _WARNS.append(_warn_item(
+        rule,
+        "会话未能从列表移除，可能累积墓碑（不满足 abort 条件：%s）。"
+        % "、".join(failed),
+        "只有 opened_by_gate=True 且 origin=cli 且 headless=True 时才允许 abort；"
+        "否则只能 close --destroy，会话会以 closed 墓碑留在列表里",
+        "无需处理；如墓碑累积过多，人工确认 origin 后清理",
+        details=[{"sessionId": sid, "origin": origin, "headless": headless,
+                  "failed_conditions": failed}]))
+    return {"action": "close_destroy", "removed_from_list": False,
+            "conditions": cond, "failed_conditions": failed, "session": row}
+
+JS_ROOTS = "return await eda.sys_FileSystem.getProjectsPaths();"
+
+
+def _invoke_roots(client, sid):
+    """在给定会话里跑 getProjectsPaths()，返回 (roots, text, ok, why)。"""
+    fd, js_path = tempfile.mkstemp(suffix=".js")
+    os.close(fd)
+    with open(js_path, "w", encoding="utf-8") as f:
+        f.write(JS_ROOTS)
+    try:
+        rc, out, err = run([client["path"], "invoke", "--session", sid,
+                            "--code-file", js_path.replace("\\", "/")], timeout=180)
+    finally:
+        try:
+            os.remove(js_path)
+        except OSError:
+            pass
+    text, ok, why = decode_strict(out)
+    try:
+        roots = json.loads(text[text.index("{"):])["value"]
+    except Exception:
+        roots = None
+    return roots, text, ok, why
+
+
 def check_projects_root(client, expect_root):
+    """G0.5 三级：复用存活会话 → 开一个临时会话 → 都不可用则 fail。"""
     item = {"id": "G0.5", "title": "工程根", "status": "fail", "level": "fail",
             "detail": "", "evidence": {}, "remedy": ""}
     if not client:
@@ -230,54 +309,71 @@ def check_projects_root(client, expect_root):
         item["remedy"] = "传 --expect-root <工程根目录>"
         return item
 
-    opened = run([client["path"], "open", "--headless", "true"], timeout=180)
-    text = opened[1].decode("utf-8", "replace")
+    roots = None
+    snap = session_list_snapshot(client)
     try:
-        env = json.loads(text[text.index("{"):])
-        sid = (env.get("value") or {}).get("sessionId")
+        rows = json.loads(snap[1][snap[1].index("{"):]).get("value") or []
     except Exception:
-        sid = None
-    if not sid:
-        item["detail"] = "无法开会话读取工程根（open 失败）"
-        item["evidence"] = {"open_stdout": text.strip()[:400]}
-        item["remedy"] = "确认编辑器可启动后重试"
-        return item
+        rows = []
 
-    js = "return await eda.sys_FileSystem.getProjectsPaths();"
-    fd, js_path = tempfile.mkstemp(suffix=".js")
-    os.close(fd)
-    with open(js_path, "w", encoding="utf-8") as f:
-        f.write(js)
-    try:
-        rc, out, err = run([client["path"], "invoke", "--session", sid,
-                            "--code-file", js_path.replace("\\", "/")], timeout=180)
-    finally:
-        run([client["path"], "session", "close", "--session", sid, "--destroy"])
-    itext, ok, why = decode_strict(out)
-    item["evidence"] = {"invoke_stdout": itext.strip()[:800], "decode_ok": ok}
-    try:
-        roots = json.loads(itext[itext.index("{"):])["value"]
-    except Exception:
-        item["detail"] = "getProjectsPaths() 返回不可解析"
-        item["remedy"] = "换一个可用的编辑器会话重试"
-        return item
+    # 一级：复用已有存活会话，绝不新开
+    alive = [r for r in rows if r.get("status") == "alive"]
+    alive.sort(key=lambda r: 0 if r.get("origin") == "cli" else 1)
+    for r in alive:
+        sid = r.get("sessionId")
+        got_roots, text, ok, why = _invoke_roots(client, sid)
+        if got_roots is not None:
+            roots = got_roots
+            item["evidence"]["reused_session"] = sid
+            item["evidence"]["opened_by_gate"] = False
+            break
+
+    # 二级：没有存活会话才自己开一个，用完关掉
+    if roots is None:
+        opened = run([client["path"], "open", "--headless", "true"], timeout=180)
+        otext, ook, owhy = decode_strict(opened[1])
+        try:
+            sid = json.loads(otext[otext.index("{"):]).get("value", {}).get("sessionId")
+        except Exception:
+            sid = None
+        if not sid:
+            item["detail"] = "开不起会话读取工程根（open 失败）：%s" % (otext.strip()[:200] or owhy)
+            item["evidence"] = {"open_stdout": otext.strip()[:400], "decode_ok": ook}
+            item["remedy"] = "手动启动客户端（打开嘉立创EDA专业版窗口）后重跑"
+            return item
+        _GATE_SESSIONS.add(sid)
+        item["evidence"]["opened_by_gate"] = True
+        item["evidence"]["sessionId"] = sid
+        try:
+            got_roots, text, ok, why = _invoke_roots(client, sid)
+            roots = got_roots
+        finally:
+            item["evidence"]["teardown"] = _teardown(client, sid, True, "G0.5")
+        if roots is None:
+            item["detail"] = "临时会话里 getProjectsPaths() 返回不可解析"
+            item["evidence"]["invoke_stdout"] = text.strip()[:400]
+            item["remedy"] = "确认编辑器可用后重跑"
+            return item
+    else:
+        text, ok, why = "", True, ""
 
     def norm(p):
-        p = str(p or "").replace("\\", "/").rstrip("/")
-        return p.lower()
+        return str(p or "").replace("\\", "/").rstrip("/").lower()
 
     want = norm(expect_root)
     got = [norm(r) for r in roots]
+    item["evidence"].update({"expected": expect_root, "got": roots,
+                             "decode_ok": ok, "gate_sessions": sorted(_GATE_SESSIONS)})
     if want in got:
         item["status"] = "pass"
         item["level"] = "pass"
-        item["detail"] = "工程根包含期望值：%s" % expect_root
-        item["evidence"]["expected"] = expect_root
-        item["evidence"]["got"] = roots
+        item["detail"] = ("工程根包含期望值：%s（%s）"
+                          % (expect_root,
+                             "复用会话 %s" % item["evidence"].get("reused_session")
+                             if item["evidence"].get("reused_session")
+                             else "临时会话 %s" % item["evidence"].get("sessionId")))
         return item
     item["detail"] = "期望根 %s 不在 getProjectsPaths() 里" % expect_root
-    item["evidence"]["expected"] = expect_root
-    item["evidence"]["got"] = roots
     item["remedy"] = "在编辑器里把 APP_PROJECT_DIR 指到期望根后重启（不要手改磁盘 config.json）"
     return item
 
@@ -472,6 +568,92 @@ def check_guardrails(root):
     return item
 
 
+def derive_project_path(root):
+    """从 spec 里取 project_path（第一个能找到的）。G0 不写死路径。"""
+    d = os.path.join(root, "spec")
+    if not os.path.isdir(d):
+        return None
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".yaml"):
+            continue
+        try:
+            with open(os.path.join(d, f), "r", encoding="utf-8") as fh:
+                t = fh.read()
+        except OSError:
+            continue
+        m = re.search(r'project_path:\s*"([^"]+)"', t)
+        if m:
+            return m.group(1).replace("\\", "/").rstrip("/")
+    return None
+
+
+def _norm_path(p):
+    return str(p or "").replace("\\", "/").rstrip("/").lower()
+
+
+def check_session_binding(client, project_path):
+    """G0.6 会话绑定：open --path 之后该会话 path == projectPath 且 status=alive。
+
+    注意：createProject 不绑会话，session.path 只有 open --path 之后才有值。
+    """
+    item = {"id": "G0.6", "title": "会话绑定", "status": "fail", "level": "fail",
+            "detail": "", "evidence": {}, "remedy": "", "code": None}
+    if not client:
+        item["status"] = "skip"
+        item["detail"] = "未定位到客户端，跳过"
+        return item
+    if not project_path:
+        item["status"] = "skip"
+        item["detail"] = "spec 里没有 project_path，无法判定绑定"
+        item["remedy"] = "在 spec 里补 project.project_path"
+        return item
+
+    opened = run([client["path"], "open", "--path", project_path,
+                  "--headless", "true"], timeout=180)
+    otext, ook, owhy = decode_strict(opened[1])
+    item["evidence"] = {"argv": [client["path"], "open", "--path", project_path,
+                                 "--headless", "true"],
+                        "open_stdout_raw": otext.strip()[:1200],
+                        "decode_ok": ook, "decode_why": owhy}
+    try:
+        sid = json.loads(otext[otext.index("{"):])["value"]["sessionId"]
+    except Exception:
+        sid = None
+    if not sid:
+        item["status"] = "fail"
+        item["code"] = "G0_PROJECT_NOT_BOUND"
+        item["detail"] = "open --path 未能返回 sessionId，会话未建立绑定"
+        item["remedy"] = "确认编辑器可启动且工程路径存在后重跑"
+        return item
+
+    _GATE_SESSIONS.add(sid)
+    row = _fresh_session_row(client, sid) or {}
+    item["evidence"]["session"] = row
+    item["evidence"]["expected_path"] = project_path
+    item["evidence"]["normalized_expected"] = _norm_path(project_path)
+    item["evidence"]["normalized_actual"] = _norm_path(row.get("path"))
+    item["evidence"]["teardown"] = _teardown(client, sid, True, "G0.6")
+
+    bound = _norm_path(row.get("path")) == _norm_path(project_path)
+    alive = row.get("status") == "alive"
+    if bound and alive:
+        item["status"] = "pass"
+        item["level"] = "pass"
+        item["detail"] = ("会话 %s 绑定到 %s，status=alive"
+                          % (row.get("sessionId"), row.get("path")))
+        return item
+    item["status"] = "fail"
+    item["code"] = "G0_PROJECT_NOT_BOUND"
+    reasons = []
+    if not bound:
+        reasons.append("path=%r 与 spec.projectPath=%r 不一致" % (row.get("path"), project_path))
+    if not alive:
+        reasons.append("status=%r（应为 alive）" % row.get("status"))
+    item["detail"] = "会话未正确绑定工程：" + "；".join(reasons)
+    item["remedy"] = "用 open --path <spec.projectPath> 重开会话；不要用 createProject 的结果当绑定"
+    return item
+
+
 def derive_expect_root(root):
     """从 spec 里取 project_path 的目录作为期望根；取不到则 None。"""
     specs = []
@@ -538,20 +720,22 @@ def main(argv=None):
         items.append(check_doctor(client))
         items.append(check_mode(client))
         items.append(check_projects_root(client, expect_root))
+        items.append(check_session_binding(client, derive_project_path(root)))
         items.append(check_sessions(client))
         items.append(check_reopen(client))
 
     items.append(check_guardrails(root))
 
     order = {"G0.1": 1, "G0.2": 2, "G0.3": 3, "G0.4a": 4, "G0.4b": 5,
-             "G0.5": 6, "G0.9": 7, "G0.10": 8, "G0.11": 9}
+             "G0.5": 6, "G0.6": 7, "G0.9": 8, "G0.10": 9, "G0.11": 10}
     items.sort(key=lambda i: order.get(i["id"], 99))
 
     summary = {"pass": 0, "fail": 0, "skip": 0, "warn": 0}
     for it in items:
         summary[it["status"]] = summary.get(it["status"], 0) + 1
-        if it["status"] == "pass" and it["level"] == "warn":
+        if it["level"] == "warn" and it["status"] != "warn":
             summary["warn"] += 1
+    summary["warn"] += len(_WARNS)
 
     payload = {
         "gate": "G0",
@@ -559,8 +743,10 @@ def main(argv=None):
         "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "root": root,
         "expect_root": expect_root,
+        "project_path": derive_project_path(root),
         "client": client,
         "items": items,
+        "warn": _WARNS,
         "summary": summary,
         "ok": summary.get("fail", 0) == 0,
     }
