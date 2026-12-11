@@ -1,7 +1,7 @@
 {
   "gate": "G0",
   "batch": "first-readonly",
-  "generated_at": "2026-12-11T11:18:58+08:00",
+  "generated_at": "2026-12-11T14:37:39+08:00",
   "root": "D:\\preflight-repo",
   "expect_root": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects",
   "client": {
@@ -43,7 +43,7 @@
           "doctor"
         ],
         "exit": 0,
-        "stdout": "{\"ok\":true,\"value\":{\"endpoint\":\"JLCEDAPro671f1d50\",\"connected\":true,\"bridgeVersion\":\"4.1.128.eafc08c8\",\"versionMatch\":true,\"resultChannel\":null},\"logs\":[],\"durationMs\":45}",
+        "stdout": "{\"ok\":true,\"value\":{\"endpoint\":\"JLCEDAPro671f1d50\",\"connected\":true,\"bridgeVersion\":\"4.1.128.eafc08c8\",\"versionMatch\":true,\"resultChannel\":null},\"logs\":[],\"durationMs\":58}",
         "stderr": "",
         "decode_ok": true,
         "decode_why": ""
@@ -63,7 +63,7 @@
           "query"
         ],
         "exit": 0,
-        "stdout": "{\"ok\":true,\"value\":{\"mode\":\"HALF_OFFLINE\"},\"logs\":[],\"durationMs\":0}",
+        "stdout": "{\"ok\":true,\"value\":{\"mode\":\"HALF_OFFLINE\"},\"logs\":[],\"durationMs\":1}",
         "decode_ok": true
       },
       "remedy": ""
@@ -73,11 +73,16 @@
       "title": "输出编码·读入契约",
       "status": "pass",
       "level": "pass",
-      "detail": "1 条 CLI 输出均按 UTF-8 严格解码通过",
+      "detail": "2 条 CLI 输出均按 UTF-8 严格解码通过",
       "evidence": {
         "streams": [
           {
             "argv": "D:\\lceda-pro\\lceda-pro.EXE --help",
+            "decode_ok": true,
+            "decode_why": ""
+          },
+          {
+            "argv": "D:\\lceda-pro\\lceda-pro.EXE session list",
             "decode_ok": true,
             "decode_why": ""
           }
@@ -105,7 +110,7 @@
       "level": "pass",
       "detail": "工程根包含期望值：D:/Users/宋文峻/Documents/LCEDA-Pro/projects",
       "evidence": {
-        "invoke_stdout": "{\"ok\":true,\"value\":[\"D:\\\\Users\\\\宋文峻\\\\Documents\\\\LCEDA-Pro\\\\projects\",\"D:\\\\Users\\\\宋文峻\\\\Documents\\\\LCEDA-Pro\\\\example-projects\"],\"logs\":[],\"durationMs\":1379}",
+        "invoke_stdout": "{\"ok\":true,\"value\":[\"D:\\\\Users\\\\宋文峻\\\\Documents\\\\LCEDA-Pro\\\\projects\",\"D:\\\\Users\\\\宋文峻\\\\Documents\\\\LCEDA-Pro\\\\example-projects\"],\"logs\":[],\"durationMs\":2041}",
         "decode_ok": true,
         "expected": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects",
         "got": [
@@ -114,6 +119,168 @@
         ]
       },
       "remedy": ""
+    },
+    {
+      "id": "G0.9",
+      "title": "会话卫生",
+      "status": "pass",
+      "level": "pass",
+      "detail": "无 cli 存活会话；已 closed 的 cli 墓碑 14 条（不占窗口，不算残留）；user 存活窗口 0 个只登记不判罚",
+      "evidence": {
+        "argv": [
+          "D:\\lceda-pro\\lceda-pro.EXE",
+          "session",
+          "list"
+        ],
+        "exit": 0,
+        "raw": "{\"ok\":true,\"value\":[{\"sessionId\":\"3c6cbd0e-ae39-409d-9663-f281f0df5338\",\"renderId\":1,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"3be92cb5-d301-499c-ae12-a676a4dbbb72\",\"renderId\":2,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"e55a7ddf-537f-467e-b2a2-38c080ab0791\",\"renderId\":3,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"f9abdd5d-1294-42b2-84f6-2c2ba381493a\",\"renderId\":4,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"2df73fce-d4c1-4822-9b9d-bb7b881ef328\",\"renderId\":5,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"49e63d68-268c-4c79-a1ce-d5c7d454fc3a\",\"renderId\":6,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"eef5af3a-695a-49de-a7a5-0b15e7884209\",\"renderId\":7,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"9d3925a5-c92b-42b4-8743-e48b1388b6f6\",\"renderId\":8,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"5ca8125b-e001-4a83-9e2b-3b6e09ff373b\",\"renderId\":9,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"0ec523d7-d423-4dfb-a1ff-98c15afb1ffa\",\"renderId\":10,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"4bed89d8-31ff-41b7-bd38-b6c4a0cdfcfc\",\"renderId\":11,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"300d9079-9254-455e-818f-7ce38c81df3b\",\"renderId\":12,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"7adfd154-028f-4c3a-88fd-c124bc1a01df\",\"renderId\":13,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"46715898-8b74-4a3b-be5e-b82683d67240\",\"renderId\":14,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null}],\"logs\":[],\"durationMs\":0}",
+        "decode_ok": true,
+        "decode_why": "",
+        "counts": {
+          "total": 14,
+          "cli": 14,
+          "cli_alive": 0,
+          "cli_closed": 14,
+          "user": 0,
+          "user_alive": 0
+        },
+        "cli_sessions": [
+          {
+            "sessionId": "3c6cbd0e-ae39-409d-9663-f281f0df5338",
+            "renderId": 1,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "3be92cb5-d301-499c-ae12-a676a4dbbb72",
+            "renderId": 2,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "e55a7ddf-537f-467e-b2a2-38c080ab0791",
+            "renderId": 3,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "f9abdd5d-1294-42b2-84f6-2c2ba381493a",
+            "renderId": 4,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "2df73fce-d4c1-4822-9b9d-bb7b881ef328",
+            "renderId": 5,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "49e63d68-268c-4c79-a1ce-d5c7d454fc3a",
+            "renderId": 6,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "eef5af3a-695a-49de-a7a5-0b15e7884209",
+            "renderId": 7,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "9d3925a5-c92b-42b4-8743-e48b1388b6f6",
+            "renderId": 8,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "5ca8125b-e001-4a83-9e2b-3b6e09ff373b",
+            "renderId": 9,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "0ec523d7-d423-4dfb-a1ff-98c15afb1ffa",
+            "renderId": 10,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "4bed89d8-31ff-41b7-bd38-b6c4a0cdfcfc",
+            "renderId": 11,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "300d9079-9254-455e-818f-7ce38c81df3b",
+            "renderId": 12,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "7adfd154-028f-4c3a-88fd-c124bc1a01df",
+            "renderId": 13,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "46715898-8b74-4a3b-be5e-b82683d67240",
+            "renderId": 14,
+            "headless": true,
+            "status": "closed"
+          }
+        ],
+        "user_sessions": []
+      },
+      "remedy": ""
+    },
+    {
+      "id": "G0.10",
+      "title": "可重开",
+      "status": "warn",
+      "level": "warn",
+      "detail": "重开方式不确定（主进程的父进程已退出（ParentProcessId 查不到名字），无法判断启动方式），G6 只能用 session close + open --path，不能靠杀进程",
+      "evidence": {
+        "ps_stdout": "[{\"pid\":35516,\"ppid\":28964,\"parent\":null},{\"pid\":15404,\"ppid\":35516,\"parent\":\"lceda-pro.exe\"},{\"pid\":18232,\"ppid\":35516,\"parent\":\"lceda-pro.exe\"},{\"pid\":29928,\"ppid\":35516,\"parent\":\"lceda-pro.exe\"},{\"pid\":24996,\"ppid\":35516,\"parent\":\"lceda-pro.exe\"}]",
+        "ps_stderr": "",
+        "argv": [
+          "Get-CimInstance Win32_Process -Filter \"Name='lceda-pro.exe'\""
+        ],
+        "processes": [
+          {
+            "pid": 35516,
+            "ppid": 28964,
+            "parent": null
+          },
+          {
+            "pid": 15404,
+            "ppid": 35516,
+            "parent": "lceda-pro.exe"
+          },
+          {
+            "pid": 18232,
+            "ppid": 35516,
+            "parent": "lceda-pro.exe"
+          },
+          {
+            "pid": 29928,
+            "ppid": 35516,
+            "parent": "lceda-pro.exe"
+          },
+          {
+            "pid": 24996,
+            "ppid": 35516,
+            "parent": "lceda-pro.exe"
+          }
+        ],
+        "count": 5,
+        "root_parents": [
+          ""
+        ],
+        "main_count": 1,
+        "child_count": 4
+      },
+      "remedy": "确认是否由守护进程拉起；G6 不要用杀进程的方式重开"
     },
     {
       "id": "G0.11",
@@ -136,10 +303,10 @@
     }
   ],
   "summary": {
-    "pass": 7,
+    "pass": 8,
     "fail": 0,
     "skip": 0,
-    "warn": 0
+    "warn": 1
   },
   "ok": true
 }

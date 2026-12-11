@@ -282,6 +282,165 @@ def check_projects_root(client, expect_root):
     return item
 
 
+_SESSION_CACHE = {}
+
+
+def session_list_snapshot(client):
+    """session list 只取一次；G0.4a 与 G0.9 共用这份原始输出。"""
+    if "snap" in _SESSION_CACHE:
+        return _SESSION_CACHE["snap"]
+    rc, out, err = run([client["path"], "session", "list"])
+    text, ok, why = decode_strict(out)
+    _SESSION_CACHE["snap"] = (rc, text, ok, why)
+    return _SESSION_CACHE["snap"]
+
+
+def check_sessions(client):
+    """G0.9 会话卫生：origin=cli 且 status=alive 的残留即 fail；user 只登记不判罚。"""
+    item = {"id": "G0.9", "title": "会话卫生", "status": "fail", "level": "fail",
+            "detail": "", "evidence": {}, "remedy": ""}
+    if not client:
+        item["status"] = "skip"
+        item["detail"] = "未定位到客户端，跳过"
+        return item
+
+    rc, text, ok, why = session_list_snapshot(client)
+    item["evidence"] = {"argv": [client["path"], "session", "list"], "exit": rc,
+                        "raw": text.strip()[:4000],
+                        "decode_ok": ok, "decode_why": why}
+    try:
+        rows = json.loads(text[text.index("{"):]).get("value") or []
+    except Exception:
+        item["detail"] = "session list 输出不可解析"
+        item["remedy"] = "确认客户端版本与权限后重试"
+        return item
+
+    cli_all = [r for r in rows if r.get("origin") == "cli"]
+    cli_alive = [r for r in cli_all if r.get("status") == "alive"]
+    cli_closed = [r for r in cli_all if r.get("status") != "alive"]
+    user_all = [r for r in rows if r.get("origin") == "user"]
+    user_alive = [r for r in user_all if r.get("status") == "alive"]
+
+    item["evidence"]["counts"] = {
+        "total": len(rows), "cli": len(cli_all), "cli_alive": len(cli_alive),
+        "cli_closed": len(cli_closed), "user": len(user_all),
+        "user_alive": len(user_alive)}
+    item["evidence"]["cli_sessions"] = [
+        {"sessionId": r.get("sessionId"), "renderId": r.get("renderId"),
+         "headless": r.get("headless"), "status": r.get("status")} for r in cli_all]
+    item["evidence"]["user_sessions"] = [
+        {"sessionId": r.get("sessionId"), "renderId": r.get("renderId"),
+         "status": r.get("status")} for r in user_all]
+
+    closed_note = ("；已 closed 的 cli 墓碑 %d 条（不占窗口，不算残留）" % len(cli_closed)
+                   if cli_closed else "")
+    if not cli_alive:
+        item["status"] = "pass"
+        item["level"] = "pass"
+        item["detail"] = ("无 cli 存活会话%s；user 存活窗口 %d 个只登记不判罚"
+                          % (closed_note, len(user_alive)))
+        return item
+
+    item["detail"] = ("有 %d 个 origin=cli 的存活残留会话%s；user 存活窗口 %d 个不判罚"
+                      % (len(cli_alive), closed_note, len(user_alive)))
+    item["remedy"] = "；".join("session close --session %s（不带 --destroy）"
+                              % r.get("sessionId") for r in cli_alive)
+    return item
+
+
+def _ps_json(script, timeout=60):
+    """跑一段 PowerShell，取最后一行 JSON。返回 (data, text, err)。"""
+    fd, path = tempfile.mkstemp(suffix=".ps1")
+    os.close(fd)
+    with open(path, "w", encoding="utf-8-sig") as f:
+        f.write(script)
+    try:
+        rc, out, err = run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                            "-File", path], timeout=timeout)
+    finally:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+    text = out.decode("utf-8", "replace").strip()
+    try:
+        return json.loads(text.splitlines()[-1]), text, err.decode("utf-8", "replace")
+    except Exception:
+        return None, text, err.decode("utf-8", "replace")
+
+
+PS_TREE = r"""
+$procs = @(Get-CimInstance Win32_Process -Filter "Name='lceda-pro.exe'")
+$rows = foreach ($p in $procs) {
+  $pp = $null
+  try { $pp = (Get-CimInstance Win32_Process -Filter "ProcessId=$($p.ParentProcessId)").Name } catch {}
+  [pscustomobject]@{ pid = $p.ProcessId; ppid = $p.ParentProcessId; parent = $pp }
+}
+$rows | ConvertTo-Json -Compress
+"""
+
+
+def check_reopen(client):
+    """G0.10 可重开：只看根进程的父进程名 + 进程树规模。"""
+    item = {"id": "G0.10", "title": "可重开", "status": "fail", "level": "fail",
+            "detail": "", "evidence": {}, "remedy": ""}
+    data, text, err = _ps_json(PS_TREE)
+    item["evidence"] = {
+        "ps_stdout": text[:2000], "ps_stderr": err[:400],
+        "argv": ["Get-CimInstance Win32_Process -Filter \"Name='lceda-pro.exe'\""]}
+    if data is None:
+        item["status"] = "warn"
+        item["level"] = "warn"
+        item["detail"] = ("重开方式不确定：取不到进程信息，"
+                          "G6 只能用 session close + open --path，不能靠杀进程")
+        item["remedy"] = "确认 PowerShell/CIM 可用后重跑"
+        return item
+    if isinstance(data, dict):
+        data = [data]
+
+    n = len(data)
+    roots = [r for r in data if (r.get("parent") or "").lower() != "lceda-pro.exe"]
+    root_parents = sorted({(r.get("parent") or "") for r in roots})
+    item["evidence"].update({"processes": data, "count": n,
+                             "root_parents": root_parents,
+                             "main_count": len(roots),
+                             "child_count": n - len(roots)})
+
+    if n == 0:
+        item["status"] = "warn"
+        item["level"] = "warn"
+        item["detail"] = ("重开方式不确定：客户端未运行，无从判断父进程；"
+                          "G6 只能用 session close + open --path，不能靠杀进程")
+        item["remedy"] = "先启动编辑器再做 G0.10"
+        return item
+
+    manual = bool(root_parents) and all(p.lower() == "explorer.exe" for p in root_parents)
+    if manual and 1 <= len(roots) <= 2 and n <= 30:
+        item["status"] = "pass"
+        item["level"] = "pass"
+        item["detail"] = ("父进程 explorer.exe（手动启动），进程树 %d 个"
+                          "（主进程 %d + 子进程 %d）；干净重开 = 退出应用后重新启动，无需杀进程"
+                          % (n, len(roots), n - len(roots)))
+        return item
+
+    reason = []
+    if any(not p for p in root_parents):
+        reason.append("主进程的父进程已退出（ParentProcessId 查不到名字），无法判断启动方式")
+    elif not manual:
+        reason.append("父进程为 %s（非 explorer.exe，可能由守护进程拉起）"
+                      % "/".join(root_parents))
+    if len(roots) > 2:
+        reason.append("主进程 %d 个（多实例）" % len(roots))
+    if n > 30:
+        reason.append("进程树 %d 个，规模异常" % n)
+    item["status"] = "warn"
+    item["level"] = "warn"
+    item["detail"] = ("重开方式不确定（%s），G6 只能用 session close + open --path，"
+                      "不能靠杀进程" % "；".join(reason))
+    item["remedy"] = "确认是否由守护进程拉起；G6 不要用杀进程的方式重开"
+    return item
+
+
 def check_guardrails(root):
     item = {"id": "G0.11", "title": "止损表", "status": "fail", "level": "fail",
             "detail": "", "evidence": {}, "remedy": ""}
@@ -349,6 +508,8 @@ def main(argv=None):
     items = []
     client_item, client = check_client()
     items.append(client_item)
+    if client:
+        session_list_snapshot(client)   # 供 G0.4a 与 G0.9 共用同一份原始输出
 
     # 编码闸：先把已采集的 CLI 输出统一过一遍
     streams = []
@@ -358,6 +519,10 @@ def main(argv=None):
             streams.append({"argv": " ".join(ev.get("argv") or []),
                             "decode_ok": ev["decode_ok"],
                             "decode_why": ev.get("decode_why", "")})
+    snap = _SESSION_CACHE.get("snap")
+    if snap:
+        streams.append({"argv": " ".join([client["path"], "session", "list"]),
+                        "decode_ok": snap[2], "decode_why": snap[3]})
     enc_item = check_encoding_read(streams)
     items.append(enc_item)
     items.append(check_encoding_write())
@@ -368,15 +533,18 @@ def main(argv=None):
                 it["status"] = "skip"
                 it["detail"] = "编码前置未通过，本项不采信"
                 it["level"] = "fail"
-        # G0.2/0.3/0.5 不再执行
+        # 其余项不再执行
     else:
         items.append(check_doctor(client))
         items.append(check_mode(client))
         items.append(check_projects_root(client, expect_root))
+        items.append(check_sessions(client))
+        items.append(check_reopen(client))
 
     items.append(check_guardrails(root))
 
-    order = {"G0.1": 1, "G0.2": 2, "G0.3": 3, "G0.4a": 4, "G0.4b": 5, "G0.5": 6, "G0.11": 7}
+    order = {"G0.1": 1, "G0.2": 2, "G0.3": 3, "G0.4a": 4, "G0.4b": 5,
+             "G0.5": 6, "G0.9": 7, "G0.10": 8, "G0.11": 9}
     items.sort(key=lambda i: order.get(i["id"], 99))
 
     summary = {"pass": 0, "fail": 0, "skip": 0, "warn": 0}
@@ -405,7 +573,7 @@ def main(argv=None):
              "  root=%s" % root,
              "  expect_root=%s" % expect_root]
     for it in items:
-        mark = {"pass": "PASS", "fail": "FAIL", "skip": "SKIP"}.get(it["status"], "?")
+        mark = {"pass": "PASS", "fail": "FAIL", "skip": "SKIP", "warn": "WARN"}.get(it["status"], "?")
         lvl = " (%s)" % it["level"] if it["level"] == "warn" else ""
         lines.append("  [%s] %-6s %s%s  — %s"
                      % (it["id"], mark, it["title"], lvl, it["detail"]))
