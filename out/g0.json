@@ -1,0 +1,145 @@
+{
+  "gate": "G0",
+  "batch": "first-readonly",
+  "generated_at": "2026-12-11T11:18:58+08:00",
+  "root": "D:\\preflight-repo",
+  "expect_root": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects",
+  "client": {
+    "path": "D:\\lceda-pro\\lceda-pro.EXE",
+    "product": "JLCEDA Pro",
+    "version": "4.1.128.eafc08c8"
+  },
+  "items": [
+    {
+      "id": "G0.1",
+      "title": "客户端可定位",
+      "status": "pass",
+      "level": "pass",
+      "detail": "JLCEDA Pro 4.1.128.eafc08c8（PATH）",
+      "evidence": {
+        "path": "D:\\lceda-pro\\lceda-pro.EXE",
+        "source": "PATH",
+        "argv": [
+          "D:\\lceda-pro\\lceda-pro.EXE",
+          "--help"
+        ],
+        "exit": 0,
+        "first_line": "JLCEDA Pro 4.1.128.eafc08c8",
+        "stderr": "",
+        "decode_ok": true,
+        "decode_why": ""
+      },
+      "remedy": ""
+    },
+    {
+      "id": "G0.2",
+      "title": "编辑器在线",
+      "status": "pass",
+      "level": "pass",
+      "detail": "connected=true，versionMatch=True，bridge=4.1.128.eafc08c8",
+      "evidence": {
+        "argv": [
+          "D:\\lceda-pro\\lceda-pro.EXE",
+          "doctor"
+        ],
+        "exit": 0,
+        "stdout": "{\"ok\":true,\"value\":{\"endpoint\":\"JLCEDAPro671f1d50\",\"connected\":true,\"bridgeVersion\":\"4.1.128.eafc08c8\",\"versionMatch\":true,\"resultChannel\":null},\"logs\":[],\"durationMs\":45}",
+        "stderr": "",
+        "decode_ok": true,
+        "decode_why": ""
+      },
+      "remedy": ""
+    },
+    {
+      "id": "G0.3",
+      "title": "运行模式",
+      "status": "pass",
+      "level": "pass",
+      "detail": "mode=HALF_OFFLINE",
+      "evidence": {
+        "argv": [
+          "D:\\lceda-pro\\lceda-pro.EXE",
+          "mode",
+          "query"
+        ],
+        "exit": 0,
+        "stdout": "{\"ok\":true,\"value\":{\"mode\":\"HALF_OFFLINE\"},\"logs\":[],\"durationMs\":0}",
+        "decode_ok": true
+      },
+      "remedy": ""
+    },
+    {
+      "id": "G0.4a",
+      "title": "输出编码·读入契约",
+      "status": "pass",
+      "level": "pass",
+      "detail": "1 条 CLI 输出均按 UTF-8 严格解码通过",
+      "evidence": {
+        "streams": [
+          {
+            "argv": "D:\\lceda-pro\\lceda-pro.EXE --help",
+            "decode_ok": true,
+            "decode_why": ""
+          }
+        ]
+      },
+      "remedy": ""
+    },
+    {
+      "id": "G0.4b",
+      "title": "输出编码·写出契约",
+      "status": "pass",
+      "level": "pass",
+      "detail": "stdout encoding=utf-8",
+      "evidence": {
+        "stdout_encoding": "utf-8",
+        "PYTHONIOENCODING": "utf-8",
+        "locale_preferred": "cp936"
+      },
+      "remedy": ""
+    },
+    {
+      "id": "G0.5",
+      "title": "工程根",
+      "status": "pass",
+      "level": "pass",
+      "detail": "工程根包含期望值：D:/Users/宋文峻/Documents/LCEDA-Pro/projects",
+      "evidence": {
+        "invoke_stdout": "{\"ok\":true,\"value\":[\"D:\\\\Users\\\\宋文峻\\\\Documents\\\\LCEDA-Pro\\\\projects\",\"D:\\\\Users\\\\宋文峻\\\\Documents\\\\LCEDA-Pro\\\\example-projects\"],\"logs\":[],\"durationMs\":1379}",
+        "decode_ok": true,
+        "expected": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects",
+        "got": [
+          "D:\\Users\\宋文峻\\Documents\\LCEDA-Pro\\projects",
+          "D:\\Users\\宋文峻\\Documents\\LCEDA-Pro\\example-projects"
+        ]
+      },
+      "remedy": ""
+    },
+    {
+      "id": "G0.11",
+      "title": "止损表",
+      "status": "pass",
+      "level": "pass",
+      "detail": "version=1，forbid 覆盖四类禁令（5 条）",
+      "evidence": {
+        "path": "D:\\preflight-repo\\guardrails.yaml",
+        "version": "1",
+        "forbid_ids": [
+          "close_user_session",
+          "direct_write_eprj3",
+          "manufacturing_export",
+          "order_pcb_smt",
+          "paid_action"
+        ]
+      },
+      "remedy": ""
+    }
+  ],
+  "summary": {
+    "pass": 7,
+    "fail": 0,
+    "skip": 0,
+    "warn": 0
+  },
+  "ok": true
+}
