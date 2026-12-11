@@ -98,3 +98,7 @@ out/       判定结果（随版本冻结）
 ## License
 
 MIT
+
+## 开发环境（不构成产品功能）
+
+环境约束与绕法见 [docs/dev-setup.md](docs/dev-setup.md)。
