@@ -1,7 +1,7 @@
 {
   "gate": "G0",
   "batch": "first-readonly",
-  "generated_at": "2026-12-11T21:31:19+08:00",
+  "generated_at": "2026-12-12T12:01:16+08:00",
   "root": "D:\\preflight-repo",
   "expect_root": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects",
   "project_path": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3",
@@ -44,7 +44,7 @@
           "doctor"
         ],
         "exit": 0,
-        "stdout": "{\"ok\":true,\"value\":{\"endpoint\":\"JLCEDAPro671f1d50\",\"connected\":true,\"bridgeVersion\":\"4.1.128.eafc08c8\",\"versionMatch\":true,\"resultChannel\":null},\"logs\":[],\"durationMs\":45}",
+        "stdout": "{\"ok\":true,\"value\":{\"endpoint\":\"JLCEDAPro671f1d50\",\"connected\":true,\"bridgeVersion\":\"4.1.128.eafc08c8\",\"versionMatch\":true,\"resultChannel\":null},\"logs\":[],\"durationMs\":6}",
         "stderr": "",
         "decode_ok": true,
         "decode_why": ""
@@ -109,10 +109,10 @@
       "title": "工程根",
       "status": "pass",
       "level": "pass",
-      "detail": "工程根包含期望值：D:/Users/宋文峻/Documents/LCEDA-Pro/projects（临时会话 72400ed9-51ce-4a71-a802-0b6861ffafc2）",
+      "detail": "工程根包含期望值：D:/Users/宋文峻/Documents/LCEDA-Pro/projects（临时会话 95320604-2575-4aa8-be1f-139b3ad5b7af）",
       "evidence": {
         "opened_by_gate": true,
-        "sessionId": "72400ed9-51ce-4a71-a802-0b6861ffafc2",
+        "sessionId": "95320604-2575-4aa8-be1f-139b3ad5b7af",
         "teardown": {
           "action": "abort",
           "removed_from_list": true,
@@ -122,13 +122,13 @@
             "headless_is_true": true
           },
           "session": {
-            "sessionId": "72400ed9-51ce-4a71-a802-0b6861ffafc2",
-            "renderId": 37,
+            "sessionId": "95320604-2575-4aa8-be1f-139b3ad5b7af",
+            "renderId": 93,
             "status": "alive",
             "headless": true,
             "origin": "cli",
             "path": null,
-            "title": "JLCEDA Pro"
+            "title": "嘉立创EDA(专业版) - V4.1.128"
           }
         },
         "expected": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects",
@@ -138,7 +138,7 @@
         ],
         "decode_ok": true,
         "gate_sessions": [
-          "72400ed9-51ce-4a71-a802-0b6861ffafc2"
+          "95320604-2575-4aa8-be1f-139b3ad5b7af"
         ]
       },
       "remedy": ""
@@ -148,7 +148,7 @@
       "title": "会话绑定",
       "status": "pass",
       "level": "pass",
-      "detail": "会话 dcf86e42-79bb-4d37-97f5-52c7b0418af4 绑定到 D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3，status=alive",
+      "detail": "会话 c4be1264-0864-4890-adff-f59ba4c20254 绑定到 D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3，status=alive",
       "evidence": {
         "argv": [
           "D:\\lceda-pro\\lceda-pro.EXE",
@@ -158,12 +158,12 @@
           "--headless",
           "true"
         ],
-        "open_stdout_raw": "{\"ok\":true,\"value\":{\"sessionId\":\"dcf86e42-79bb-4d37-97f5-52c7b0418af4\",\"renderId\":38,\"path\":\"D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3\",\"headless\":true},\"logs\":[],\"durationMs\":425}",
+        "open_stdout_raw": "{\"ok\":true,\"value\":{\"sessionId\":\"c4be1264-0864-4890-adff-f59ba4c20254\",\"renderId\":94,\"path\":\"D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3\",\"headless\":true},\"logs\":[],\"durationMs\":580}",
         "decode_ok": true,
         "decode_why": "",
         "session": {
-          "sessionId": "dcf86e42-79bb-4d37-97f5-52c7b0418af4",
-          "renderId": 38,
+          "sessionId": "c4be1264-0864-4890-adff-f59ba4c20254",
+          "renderId": 94,
           "status": "alive",
           "headless": true,
           "origin": "cli",
@@ -182,8 +182,8 @@
             "headless_is_true": true
           },
           "session": {
-            "sessionId": "dcf86e42-79bb-4d37-97f5-52c7b0418af4",
-            "renderId": 38,
+            "sessionId": "c4be1264-0864-4890-adff-f59ba4c20254",
+            "renderId": 94,
             "status": "alive",
             "headless": true,
             "origin": "cli",
@@ -196,11 +196,95 @@
       "code": null
     },
     {
+      "id": "G0.7",
+      "title": "工程已落盘",
+      "status": "pass",
+      "level": "pass",
+      "detail": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3 存在；清单 lceda-555-breath.eprj3(2491)，共 2491 字节；API 子证 skip：工程未在会话中打开（getPersistState 查的是“打开着的工程写没写盘”，不是“磁盘上有没有”）",
+      "evidence": {
+        "projectPath": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3",
+        "projectDir": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath",
+        "projectPathExists": true,
+        "projectDirExists": true,
+        "projectPathIsDir": false,
+        "persistState": {
+          "status": "skip",
+          "reason": "工程未在会话中打开（session.path 无匹配且 status=alive）"
+        },
+        "manifestFiles": [
+          {
+            "file": "lceda-555-breath.eprj3",
+            "bytes": 2491
+          }
+        ],
+        "eprj3FileBytes": 2491,
+        "dirListing": [
+          "eprj3-intro.md|5831|1796748422",
+          "export|0|1796750682",
+          "lceda-555-breath.eprj3|2491|1797047400",
+          "panel|0|1796748447",
+          "pcb|0|1796750280",
+          "sch|0|1796748740",
+          "work|0|1796751008"
+        ],
+        "diskProof": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3 存在；清单 lceda-555-breath.eprj3(2491)，共 2491 字节",
+        "sessions": {
+          "raw": "{\"ok\":true,\"value\":[{\"sessionId\":\"3c6cbd0e-ae39-409d-9663-f281f0df5338\",\"renderId\":1,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"3be92cb5-d301-499c-ae12-a676a4dbbb72\",\"renderId\":2,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"e55a7ddf-537f-467e-b2a2-38c080ab0791\",\"renderId\":3,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"f9abdd5d-1294-42b2-84f6-2c2ba381493a\",\"renderId\":4,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"2df73fce-d4c1-4822-9b9d-bb7b881ef328\",\"renderId\":5,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"49e63d68-268c-4c79-a1ce-d5c7d454fc3a\",\"renderId\":6,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"eef5af3a-695a-49de-a7a5-0b15e7884209\",\"renderId\":7,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"9d3925a5-c92b-42b4-8743-e48b1388b6f6\",\"renderId\":8,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"5ca8125b-e001-4a83-9e2b-3b6e09ff373b\",\"renderId\":9,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"0ec523d7-d423-4dfb-a1ff-98c15afb1ffa\",\"renderId\":10,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"4bed89d8-31ff-41b7-bd38-b6c4a0cdfcfc\",\"renderId\":11,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"300d9079-9254-455e-818f-7ce38c81df3b\",\"renderId\":12,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"7adfd154-028f-4c3a-88fd-c124bc1a01df\",\"renderId\":13,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"46715898-8b74-4a3b-be5e-b82683d67240\",\"renderId\":14,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"972c43da-b685-4251-a399-cdc9d4524038\",\"renderId\":15,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"47334a3e-7c6a-41c8-8dde-7f6e88e09f99\",\"renderId\":16,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"e4d01725-cfaa-499d-8f01-d67e2a473404\",\"renderId\":17,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"b2bfe43e-3eb8-4db5-abaa-38623dc779cc\",\"renderId\":18,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"f8438a26-404d-4f3e-aee2-d2c77d1f879b\",\"renderId\":19,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"3d1e049a-3bf3-4e06-9ea8-ce1cd5f95373\",\"renderId\":20,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"228186d8-65f1-42aa-ad18-d3323a111057\",\"renderId\":21,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"e685d2bb-e46a-43c6-99a2-3063f877a4c4\",\"renderId\":29,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"8bc9c810-e5c8-4973-8924-481821eaa6b2\",\"renderId\":45,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":\"D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3\",\"title\":null},{\"sessionId\":\"420eb41d-ec07-4aac-9fe5-292315aff2da\",\"renderId\":46,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":\"D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3\",\"title\":null},{\"sessionId\":\"7c9e0cd2-b0b7-4fe4-bb86-a477f231176a\",\"renderId\":47,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":\"D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3\",\"title\":null},{\"sessionId\":\"592d6412-b397-4372-8ec1-fd074dc523af\",\"renderId\":48,\"status\":\"closed\",\"headless\":false,\"origin\":\"cli\",\"path\":\"D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3\",\"title\":null},{\"sess",
+          "decode_ok": true,
+          "decode_why": "",
+          "parsed": true,
+          "aliveCount": 0,
+          "matched": []
+        }
+      },
+      "remedy": "",
+      "code": null
+    },
+    {
+      "id": "G0.8",
+      "title": "无并行写盘",
+      "status": "pass",
+      "level": "pass",
+      "detail": "锁已取得并释放（C:\\Users\\宋文峻\\AppData\\Local\\Temp\\preflight-g0-project-3b0240705334a688.lock），200 ms 锁窗口内工程目录 0 处变更；本进程直写 .eprj3 目录 0 次（改动一律经 invoke）",
+      "evidence": {
+        "lockPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\preflight-g0-project-3b0240705334a688.lock",
+        "lockAcquired": true,
+        "lockReleased": true,
+        "expiredReclaimed": false,
+        "ttlSeconds": 1800,
+        "holder": null,
+        "holderAgeSeconds": null,
+        "rawLock": null,
+        "content": {
+          "pid": 22428,
+          "at": "2026-12-12T12:01:14+08:00",
+          "projectPath": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3",
+          "tool": "preflight/g0/gate0.py",
+          "ttlSeconds": 1800
+        },
+        "projectDir": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath",
+        "windowMs": 200,
+        "manifestBefore": {
+          "fileCount": 12,
+          "totalBytes": 1892986
+        },
+        "manifestAfter": {
+          "fileCount": 12,
+          "totalBytes": 1892986
+        },
+        "concurrentChanges": [],
+        "directWrites": [],
+        "directWriteBasis": "本进程对工程目录只做 stat/listdir/read；所有设计改动必须经 CLI invoke"
+      },
+      "remedy": "",
+      "code": null
+    },
+    {
       "id": "G0.9",
       "title": "会话卫生",
       "status": "pass",
       "level": "pass",
-      "detail": "无 cli 存活会话；已 closed 的 cli 墓碑 22 条（不占窗口，不算残留）；user 存活窗口 0 个只登记不判罚",
+      "detail": "无 cli 存活会话；已 closed 的 cli 墓碑 28 条（不占窗口，不算残留）；user 存活窗口 0 个只登记不判罚",
       "evidence": {
         "argv": [
           "D:\\lceda-pro\\lceda-pro.EXE",
@@ -208,14 +292,14 @@
           "list"
         ],
         "exit": 0,
-        "raw": "{\"ok\":true,\"value\":[{\"sessionId\":\"3c6cbd0e-ae39-409d-9663-f281f0df5338\",\"renderId\":1,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"3be92cb5-d301-499c-ae12-a676a4dbbb72\",\"renderId\":2,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"e55a7ddf-537f-467e-b2a2-38c080ab0791\",\"renderId\":3,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"f9abdd5d-1294-42b2-84f6-2c2ba381493a\",\"renderId\":4,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"2df73fce-d4c1-4822-9b9d-bb7b881ef328\",\"renderId\":5,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"49e63d68-268c-4c79-a1ce-d5c7d454fc3a\",\"renderId\":6,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"eef5af3a-695a-49de-a7a5-0b15e7884209\",\"renderId\":7,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"9d3925a5-c92b-42b4-8743-e48b1388b6f6\",\"renderId\":8,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"5ca8125b-e001-4a83-9e2b-3b6e09ff373b\",\"renderId\":9,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"0ec523d7-d423-4dfb-a1ff-98c15afb1ffa\",\"renderId\":10,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"4bed89d8-31ff-41b7-bd38-b6c4a0cdfcfc\",\"renderId\":11,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"300d9079-9254-455e-818f-7ce38c81df3b\",\"renderId\":12,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"7adfd154-028f-4c3a-88fd-c124bc1a01df\",\"renderId\":13,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"46715898-8b74-4a3b-be5e-b82683d67240\",\"renderId\":14,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"972c43da-b685-4251-a399-cdc9d4524038\",\"renderId\":15,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"47334a3e-7c6a-41c8-8dde-7f6e88e09f99\",\"renderId\":16,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"e4d01725-cfaa-499d-8f01-d67e2a473404\",\"renderId\":17,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"b2bfe43e-3eb8-4db5-abaa-38623dc779cc\",\"renderId\":18,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"f8438a26-404d-4f3e-aee2-d2c77d1f879b\",\"renderId\":19,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"3d1e049a-3bf3-4e06-9ea8-ce1cd5f95373\",\"renderId\":20,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"228186d8-65f1-42aa-ad18-d3323a111057\",\"renderId\":21,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"e685d2bb-e46a-43c6-99a2-3063f877a4c4\",\"renderId\":29,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null}],\"logs\":[],\"durationMs\":0}",
+        "raw": "{\"ok\":true,\"value\":[{\"sessionId\":\"3c6cbd0e-ae39-409d-9663-f281f0df5338\",\"renderId\":1,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"3be92cb5-d301-499c-ae12-a676a4dbbb72\",\"renderId\":2,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"e55a7ddf-537f-467e-b2a2-38c080ab0791\",\"renderId\":3,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"f9abdd5d-1294-42b2-84f6-2c2ba381493a\",\"renderId\":4,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"2df73fce-d4c1-4822-9b9d-bb7b881ef328\",\"renderId\":5,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"49e63d68-268c-4c79-a1ce-d5c7d454fc3a\",\"renderId\":6,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"eef5af3a-695a-49de-a7a5-0b15e7884209\",\"renderId\":7,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"9d3925a5-c92b-42b4-8743-e48b1388b6f6\",\"renderId\":8,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"5ca8125b-e001-4a83-9e2b-3b6e09ff373b\",\"renderId\":9,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"0ec523d7-d423-4dfb-a1ff-98c15afb1ffa\",\"renderId\":10,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"4bed89d8-31ff-41b7-bd38-b6c4a0cdfcfc\",\"renderId\":11,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"300d9079-9254-455e-818f-7ce38c81df3b\",\"renderId\":12,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"7adfd154-028f-4c3a-88fd-c124bc1a01df\",\"renderId\":13,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"46715898-8b74-4a3b-be5e-b82683d67240\",\"renderId\":14,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"972c43da-b685-4251-a399-cdc9d4524038\",\"renderId\":15,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"47334a3e-7c6a-41c8-8dde-7f6e88e09f99\",\"renderId\":16,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"e4d01725-cfaa-499d-8f01-d67e2a473404\",\"renderId\":17,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"b2bfe43e-3eb8-4db5-abaa-38623dc779cc\",\"renderId\":18,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"f8438a26-404d-4f3e-aee2-d2c77d1f879b\",\"renderId\":19,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"3d1e049a-3bf3-4e06-9ea8-ce1cd5f95373\",\"renderId\":20,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"228186d8-65f1-42aa-ad18-d3323a111057\",\"renderId\":21,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"e685d2bb-e46a-43c6-99a2-3063f877a4c4\",\"renderId\":29,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":null,\"title\":null},{\"sessionId\":\"8bc9c810-e5c8-4973-8924-481821eaa6b2\",\"renderId\":45,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":\"D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3\",\"title\":null},{\"sessionId\":\"420eb41d-ec07-4aac-9fe5-292315aff2da\",\"renderId\":46,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":\"D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3\",\"title\":null},{\"sessionId\":\"7c9e0cd2-b0b7-4fe4-bb86-a477f231176a\",\"renderId\":47,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":\"D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3\",\"title\":null},{\"sessionId\":\"592d6412-b397-4372-8ec1-fd074dc523af\",\"renderId\":48,\"status\":\"closed\",\"headless\":false,\"origin\":\"cli\",\"path\":\"D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3\",\"title\":null},{\"sess",
         "decode_ok": true,
         "decode_why": "",
         "counts": {
-          "total": 22,
-          "cli": 22,
+          "total": 28,
+          "cli": 28,
           "cli_alive": 0,
-          "cli_closed": 22,
+          "cli_closed": 28,
           "user": 0,
           "user_alive": 0
         },
@@ -351,6 +435,42 @@
             "renderId": 29,
             "headless": true,
             "status": "closed"
+          },
+          {
+            "sessionId": "8bc9c810-e5c8-4973-8924-481821eaa6b2",
+            "renderId": 45,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "420eb41d-ec07-4aac-9fe5-292315aff2da",
+            "renderId": 46,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "7c9e0cd2-b0b7-4fe4-bb86-a477f231176a",
+            "renderId": 47,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "592d6412-b397-4372-8ec1-fd074dc523af",
+            "renderId": 48,
+            "headless": false,
+            "status": "closed"
+          },
+          {
+            "sessionId": "40982555-9e96-4652-ae31-124abd2b547c",
+            "renderId": 49,
+            "headless": true,
+            "status": "closed"
+          },
+          {
+            "sessionId": "34d2d65b-9775-4302-9063-d4b4897b94c3",
+            "renderId": 50,
+            "headless": true,
+            "status": "closed"
           }
         ],
         "user_sessions": []
@@ -364,7 +484,7 @@
       "level": "warn",
       "detail": "重开方式不确定（主进程的父进程已退出（ParentProcessId 查不到名字），无法判断启动方式），G6 只能用 session close + open --path，不能靠杀进程",
       "evidence": {
-        "ps_stdout": "[{\"pid\":35516,\"ppid\":28964,\"parent\":null},{\"pid\":15404,\"ppid\":35516,\"parent\":\"lceda-pro.exe\"},{\"pid\":18232,\"ppid\":35516,\"parent\":\"lceda-pro.exe\"},{\"pid\":29928,\"ppid\":35516,\"parent\":\"lceda-pro.exe\"},{\"pid\":25764,\"ppid\":35516,\"parent\":\"lceda-pro.exe\"}]",
+        "ps_stdout": "[{\"pid\":35516,\"ppid\":28964,\"parent\":null},{\"pid\":15404,\"ppid\":35516,\"parent\":\"lceda-pro.exe\"},{\"pid\":18232,\"ppid\":35516,\"parent\":\"lceda-pro.exe\"},{\"pid\":29928,\"ppid\":35516,\"parent\":\"lceda-pro.exe\"},{\"pid\":36244,\"ppid\":35516,\"parent\":\"lceda-pro.exe\"}]",
         "ps_stderr": "",
         "argv": [
           "Get-CimInstance Win32_Process -Filter \"Name='lceda-pro.exe'\""
@@ -391,7 +511,7 @@
             "parent": "lceda-pro.exe"
           },
           {
-            "pid": 25764,
+            "pid": 36244,
             "ppid": 35516,
             "parent": "lceda-pro.exe"
           }
@@ -427,7 +547,7 @@
   ],
   "warn": [],
   "summary": {
-    "pass": 9,
+    "pass": 11,
     "fail": 0,
     "skip": 0,
     "warn": 1

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""G0 环境闸 · 第一批（只读）
+"""G0 环境闸 · 第一批（只读）+ G0.7 落盘 / G0.8 无并行写盘
 
-六项检查，每项输出 id / status(pass|fail|skip) / level(pass|warn|fail) /
+每项输出 id / status(pass|fail|skip) / level(pass|warn|fail) /
 detail / evidence(原始输出) / remedy。
 
 命令：
@@ -14,6 +14,7 @@ detail / evidence(原始输出) / remedy。
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -21,6 +22,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,6 +42,14 @@ GUARD_REQUIRED = {
     "close_user_session": "关闭用户会话类",
     "direct_write_eprj3": "直写 .eprj3 类",
 }
+
+# G0.8：工程目录锁。锁文件放 %TEMP%，30 分钟后视为过期可回收。
+LOCK_TTL_SECONDS = 30 * 60
+LOCK_PREFIX = "preflight-g0-project-"
+
+# 本进程对工程目录的直写记录。G0 全程只 stat/listdir/read，所有设计改动
+# 必须经 CLI invoke；任何未来新增的直写都必须先 append 到这里，G0.8 会判 fail。
+_DIRECT_WRITES = []
 
 
 def run(argv, timeout=120):
@@ -654,6 +664,476 @@ def check_session_binding(client, project_path):
     return item
 
 
+def _invoke_js(client, sid, code, timeout=180):
+    """在会话里跑一段 JS，返回 (envelope, raw_text, decode_ok, decode_why)。"""
+    fd, js_path = tempfile.mkstemp(suffix=".js")
+    os.close(fd)
+    with open(js_path, "w", encoding="utf-8") as f:
+        f.write(code)
+    try:
+        rc, out, err = run([client["path"], "invoke", "--session", sid,
+                            "--code-file", js_path.replace("\\", "/")], timeout=timeout)
+    finally:
+        try:
+            os.remove(js_path)
+        except OSError:
+            pass
+    text, ok, why = decode_strict(out)
+    try:
+        env = json.loads(text[text.index("{"):])
+    except Exception:
+        env = None
+    return env, text, ok, why
+
+
+JS_PERSIST_STATE = r"""
+const PP = __PROJECT_PATH__;
+const NAME = __PROJECT_NAME__;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// 工程数据是异步加载的：open --path 后要先等 ready，否则 getCurrentProjectInfo 为 null。
+let state = "notLoaded";
+const deadline = Date.now() + 4000;
+while (Date.now() < deadline) {
+  state = await eda.dmt_Project.getReadyState(PP);
+  if (state === "ready" || state === "failed") break;
+  await sleep(250);
+}
+let cur = null;
+if (state === "ready") {
+  for (let i = 0; i < 4 && !cur; i++) {
+    cur = await eda.dmt_Project.getCurrentProjectInfo() || null;
+    if (!cur) await sleep(250);
+  }
+}
+let projectId = cur && cur.uuid;
+let projectName = cur && cur.name;
+if (!projectId && state === "ready") {
+  // 没有焦点文档时兜底：按工程名在工程树里唯一匹配。
+  const uuids = await eda.dmt_Project.getAllProjectsUuid() || [];
+  const hits = [];
+  for (const u of uuids) {
+    const info = await eda.dmt_Project.getProjectInfo(u);
+    if (info && info.friendlyName === NAME) hits.push(info);
+  }
+  if (hits.length === 1) {
+    projectId = hits[0].uuid;
+    projectName = hits[0].name;
+  }
+}
+if (!projectId) {
+  return { readyState: state, projectId: null, projectName: null,
+           persist: null, reason: "PROJECT_NOT_LOADED" };
+}
+const persist = await eda.sch_SourceDocument.getPersistState({ projectId: projectId });
+return { readyState: state, projectId: projectId, projectName: projectName,
+         persist: persist };
+"""
+
+
+def _eprj3_dir(project_path):
+    """spec.project_path 可能是 .eprj3 文件，也可能是工程目录。返回工程目录。"""
+    p = str(project_path or "").rstrip("/\\")
+    if os.path.isdir(p):
+        return p
+    if os.path.isfile(p) or p.lower().endswith((".eprj3", ".eprj2", ".eprj", ".elib")):
+        # 文件不存在时仍按同目录理解（负向场景要报“目录不存在”）
+        return os.path.dirname(p)
+    return p
+
+
+def _nearest_existing(path):
+    p = os.path.abspath(path)
+    while p and not os.path.exists(p):
+        parent = os.path.dirname(p)
+        if parent == p:
+            break
+        p = parent
+    return p
+
+
+def _alive_sessions_for(client, project_path):
+    """现查一次 session list，返回 (raw_text, matched_rows, alive_count, parsed, ok, why)。"""
+    rc, out, err = run([client["path"], "session", "list"])
+    text, ok, why = decode_strict(out)
+    try:
+        rows = json.loads(text[text.index("{"):]).get("value") or []
+        parsed = True
+    except Exception:
+        rows = []
+        parsed = False
+    want = _norm_path(project_path)
+    alive = [r for r in rows if r.get("status") == "alive"]
+    matched = [r for r in alive if _norm_path(r.get("path")) == want]
+    return text, matched, len(alive), parsed, ok, why
+
+
+def check_project_on_disk(client, project_path):
+    """G0.7 工程已落盘：磁盘清单（硬证据）+ 已打开工程的落盘状态（API 子证）。
+
+    磁盘：spec.project_path 存在，且其目录内含 *.eprj3 清单文件。
+    API ：工程已在会话中打开时 getPersistState({projectId}) 必须 ok:true；
+          未打开则子证 skip 并注明（它不回答“磁盘上有没有”）。
+    """
+    item = {"id": "G0.7", "title": "工程已落盘", "status": "fail", "level": "fail",
+            "detail": "", "evidence": {}, "remedy": "", "code": None}
+    if not project_path:
+        item["status"] = "skip"
+        item["detail"] = "spec 里没有 project_path，无法判定是否落盘"
+        item["remedy"] = "在 spec 的 project 段补 project_path"
+        return item
+
+    project_dir = _eprj3_dir(project_path)
+    ev = {"projectPath": project_path, "projectDir": project_dir,
+          "projectPathExists": os.path.exists(project_path),
+          "projectDirExists": os.path.isdir(project_dir),
+          "projectPathIsDir": os.path.isdir(project_path),
+          "persistState": {"status": "skip", "reason": "未检查"}}
+    item["evidence"] = ev
+
+    # ---- ① 磁盘 ----
+    if not os.path.isdir(project_dir):
+        item["code"] = "G0_PROJECT_NOT_ON_DISK"
+        item["detail"] = ("spec.project_path=%s 所在目录不存在（最近的存在路径：%s）"
+                          % (project_path, _nearest_existing(project_dir)))
+        item["remedy"] = ("确认 spec.project_path 指向真实的 .eprj3 工程（注意盘符/中文路径/"
+                          "是否只在云端）；工程不在本地时先在编辑器里保存到本地工程根，"
+                          "不要手改磁盘工程")
+        return item
+
+    manifests = []
+    listing = []
+    for name in sorted(os.listdir(project_dir)):
+        full = os.path.join(project_dir, name)
+        try:
+            st = os.stat(full)
+        except OSError:
+            continue
+        listing.append("%s|%d|%d" % (name, st.st_size,
+                                     int(st.st_mtime)))
+        if (os.path.isfile(full) and name.lower().endswith(".eprj3")):
+            manifests.append({"file": name, "bytes": st.st_size})
+    ev["manifestFiles"] = manifests
+    ev["eprj3FileBytes"] = sum(m["bytes"] for m in manifests)
+    ev["dirListing"] = listing
+
+    if not manifests:
+        item["code"] = "G0_PROJECT_NOT_ON_DISK"
+        item["detail"] = ("工程目录 %s 存在，但目录内没有 *.eprj3 清单文件"
+                          % project_dir)
+        item["remedy"] = ("在编辑器里打开该工程并保存一次，让客户端生成 .eprj3 清单；"
+                          "不要手工伪造清单文件")
+        return item
+    if not os.path.exists(project_path):
+        item["code"] = "G0_PROJECT_NOT_ON_DISK"
+        item["detail"] = ("目录内有清单 %s，但 spec.project_path=%s 本身不存在（路径写错？）"
+                          % (", ".join(m["file"] for m in manifests), project_path))
+        item["remedy"] = "把 spec.project_path 改成实际清单文件的完整路径"
+        return item
+
+    ev["diskProof"] = ("%s 存在；清单 %s，共 %d 字节"
+                       % (project_path,
+                          "、".join("%s(%d)" % (m["file"], m["bytes"]) for m in manifests),
+                          ev["eprj3FileBytes"]))
+
+    # ---- ② API（仅对“已打开”的工程有意义）----
+    if not client:
+        ev["persistState"] = {"status": "skip",
+                              "reason": "未定位到客户端，无法判定已打开工程的落盘状态"}
+        item["status"] = "pass"
+        item["level"] = "pass"
+        item["detail"] = (ev["diskProof"] + "；API 子证 skip：未定位到客户端，"
+                          "getPersistState 只回答已打开工程的落盘")
+        return item
+
+    raw_sessions, matched, alive_n, s_parsed, sok, swhy = _alive_sessions_for(
+        client, project_path)
+    ev["sessions"] = {"raw": raw_sessions.strip()[:4000], "decode_ok": sok,
+                      "decode_why": swhy, "parsed": s_parsed, "aliveCount": alive_n,
+                      "matched": [r.get("sessionId") for r in matched]}
+    if not s_parsed:
+        ev["persistState"] = {
+            "status": "skip",
+            "reason": "session list 输出不可解析，无法判定工程是否已在会话中打开"}
+        item["status"] = "pass"
+        item["level"] = "pass"
+        item["detail"] = (ev["diskProof"] + "；API 子证 skip：session list 不可解析，"
+                          "无法判定是否已打开")
+        return item
+    if not matched:
+        ev["persistState"] = {
+            "status": "skip",
+            "reason": "工程未在会话中打开（session.path 无匹配且 status=alive）"}
+        item["status"] = "pass"
+        item["level"] = "pass"
+        item["detail"] = (ev["diskProof"] + "；API 子证 skip：工程未在会话中打开"
+                          "（getPersistState 查的是“打开着的工程写没写盘”，"
+                          "不是“磁盘上有没有”）")
+        return item
+
+    row = matched[0]
+    sid = row.get("sessionId")
+    project_name = os.path.basename(project_dir.rstrip("/\\")) or project_dir
+    code = (JS_PERSIST_STATE
+            .replace("__PROJECT_PATH__", json.dumps(project_path))
+            .replace("__PROJECT_NAME__", json.dumps(project_name)))
+    env, text, iok, iwhy = _invoke_js(client, sid, code, timeout=30)
+    ps = {
+        "status": "fail",
+        "sessionId": sid,
+        "argv": [client["path"], "invoke", "--session", sid,
+                 "--code-file", "<JS_PERSIST_STATE>"],
+        "raw": text.strip()[:4000],
+        "decode_ok": iok, "decode_why": iwhy,
+        "envelope": env,
+    }
+    ev["persistState"] = ps
+    value = env.get("value") if isinstance(env, dict) and env.get("ok") else None
+    if isinstance(value, dict):
+        ps.update({"readyState": value.get("readyState"),
+                   "projectId": value.get("projectId"),
+                   "projectName": value.get("projectName"),
+                   "value": value.get("persist")})
+
+    if not isinstance(value, dict):
+        item["code"] = "G0_PERSIST_UNKNOWN"
+        item["detail"] = ("磁盘清单成立，但已打开工程（会话 %s）的 getPersistState 调用失败：%s"
+                          % (sid, text.strip()[:300] or iwhy or "无输出"))
+        item["remedy"] = ("确认会话 %s 仍存活、invoke 可用后重跑；"
+                          "不要根据 invoke 的顶层 ok 判定落盘" % sid)
+        return item
+
+    if not value.get("projectId"):
+        ps["status"] = "skip"
+        ps["reason"] = value.get("reason") or "PROJECT_NOT_LOADED"
+        if value.get("readyState") == "failed":
+            item["code"] = "G0_PERSIST_UNKNOWN"
+            item["detail"] = ("磁盘清单成立，但会话 %s 里工程加载失败（readyState=failed），"
+                              "无法查询落盘状态" % sid)
+            item["remedy"] = ("在编辑器里重新打开该工程；若持续 failed，检查 .eprj3 清单与"
+                              "工程目录完整性（只读核验，不要手改）")
+            return item
+        item["status"] = "pass"
+        item["level"] = "pass"
+        item["detail"] = (ev["diskProof"]
+                          + "；API 子证 skip：会话 %s 已绑定该路径，但工程数据未就绪"
+                            "（readyState=%s），未取得 projectId，未调用 getPersistState"
+                          % (sid, value.get("readyState")))
+        return item
+
+    inner = value.get("persist")
+    if isinstance(inner, dict) and inner.get("ok") is True:
+        ps["status"] = "pass"
+        item["status"] = "pass"
+        item["level"] = "pass"
+        item["detail"] = (ev["diskProof"]
+                          + "；已打开工程 getPersistState ok:true（会话 %s，projectId=%s）"
+                          % (sid, value.get("projectId")))
+        return item
+
+    item["code"] = "G0_PERSIST_UNKNOWN"
+    item["detail"] = ("磁盘清单成立，但已打开工程的 getPersistState 未成功"
+                      "（会话 %s，projectId=%s）：%s"
+                      % (sid, value.get("projectId"),
+                         json.dumps(inner, ensure_ascii=False)[:300]
+                         if inner is not None else (text.strip()[:300] or iwhy or "无输出")))
+    item["remedy"] = ("在编辑器里对该工程执行一次保存并等待落盘完成后重跑；"
+                      "若持续失败，检查工程目录/%TEMP% 的写权限与磁盘空间，"
+                      "并确认没有同步盘在抢占文件")
+    return item
+
+
+def _lock_path_for(project_path):
+    key = hashlib.sha1(_norm_path(project_path).encode("utf-8")).hexdigest()[:16]
+    return os.path.join(tempfile.gettempdir(), LOCK_PREFIX + key + ".lock")
+
+
+def _parse_lock_at(meta):
+    try:
+        return datetime.fromisoformat(str((meta or {}).get("at")))
+    except Exception:
+        return None
+
+
+def _acquire_project_lock(project_path):
+    """O_EXCL 建锁；已存在且未过期即视为他人持有，过期（>30 min）可回收一次。"""
+    path = _lock_path_for(project_path)
+    info = {"lockPath": path, "lockAcquired": False, "lockReleased": False,
+            "expiredReclaimed": False, "ttlSeconds": LOCK_TTL_SECONDS,
+            "holder": None, "holderAgeSeconds": None, "rawLock": None}
+    for _ in (0, 1):
+        try:
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+        except FileExistsError:
+            raw = ""
+            try:
+                with open(path, "r", encoding="utf-8", errors="replace") as f:
+                    raw = f.read()
+            except OSError as exc:
+                info["error"] = "读锁失败：%s" % exc
+                return info
+            try:
+                meta = json.loads(raw)
+            except Exception:
+                meta = {"unparsable": raw.strip()[:500]}
+            age = None
+            at = _parse_lock_at(meta)
+            try:
+                age = time.time() - (at.timestamp() if at else os.path.getmtime(path))
+            except Exception:
+                age = None
+            info.update(holder=meta, holderAgeSeconds=(round(age, 1) if age is not None else None),
+                        rawLock=raw.strip()[:2000])
+            if age is not None and age > LOCK_TTL_SECONDS:
+                try:
+                    os.remove(path)
+                    info["expiredReclaimed"] = True
+                    continue
+                except OSError as exc:
+                    info["error"] = "回收过期锁失败：%s" % exc
+                    return info
+            return info
+        except OSError as exc:
+            info["error"] = "建锁失败：%s" % exc
+            return info
+        content = {"pid": os.getpid(), "at": datetime.now().astimezone().isoformat(timespec="seconds"),
+                   "projectPath": project_path, "tool": "preflight/g0/gate0.py",
+                   "ttlSeconds": LOCK_TTL_SECONDS}
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump(content, f, ensure_ascii=False)
+                f.write("\n")
+                f.flush()
+                os.fsync(f.fileno())
+        except Exception as exc:
+            info["error"] = "写锁失败：%s" % exc
+            try:
+                os.remove(path)
+            except OSError:
+                pass
+            return info
+        info.update(lockAcquired=True, content=content)
+        return info
+    return info
+
+
+def _release_project_lock(info):
+    if not info.get("lockAcquired"):
+        return False
+    path = info.get("lockPath")
+    try:
+        with open(path, "r", encoding="utf-8", errors="replace") as f:
+            meta = json.loads(f.read())
+    except Exception:
+        meta = None
+    if isinstance(meta, dict) and meta.get("pid") not in (None, os.getpid()):
+        info["releaseError"] = "锁已易主（pid=%r），不删" % meta.get("pid")
+        return False
+    try:
+        os.remove(path)
+    except FileNotFoundError:
+        pass
+    except OSError as exc:
+        info["releaseError"] = "删锁失败：%s" % exc
+        return False
+    info["lockReleased"] = True
+    return True
+
+
+def _dir_manifest(dirpath):
+    """工程目录文件指纹：relpath -> (bytes, mtime_ns)。"""
+    out = {}
+    for base, dirs, files in os.walk(dirpath):
+        dirs.sort()
+        for name in sorted(files):
+            full = os.path.join(base, name)
+            try:
+                st = os.stat(full)
+            except OSError:
+                continue
+            rel = os.path.relpath(full, dirpath).replace(os.sep, "/")
+            out[rel] = (st.st_size, st.st_mtime_ns)
+    return out
+
+
+def check_write_exclusion(project_path):
+    """G0.8 无并行写盘：取 %TEMP% 锁 → 锁窗口内目录零变更 → 释放锁。"""
+    item = {"id": "G0.8", "title": "无并行写盘", "status": "fail", "level": "fail",
+            "detail": "", "evidence": {}, "remedy": "", "code": None}
+    if not project_path:
+        item["status"] = "skip"
+        item["detail"] = "spec 里没有 project_path，无法对工程目录取锁"
+        item["remedy"] = "在 spec 的 project 段补 project_path"
+        return item
+
+    project_dir = _eprj3_dir(project_path)
+    if not os.path.isdir(project_dir):
+        item["status"] = "skip"
+        item["detail"] = "工程目录 %s 不存在，无法取锁（G0.7 已判落盘失败）" % project_dir
+        item["remedy"] = "先修复 G0.7 的工程路径，再判定并发写盘"
+        return item
+
+    lock = _acquire_project_lock(project_path)
+    item["evidence"] = dict(lock)
+    if not lock["lockAcquired"]:
+        holder = lock.get("holder") or {}
+        item["code"] = "G0_CONCURRENT_WRITE"
+        item["detail"] = ("工程目录锁已被他人持有：pid=%s，时间=%s（%s 秒前），锁文件=%s"
+                          % (holder.get("pid"), holder.get("at"),
+                             lock.get("holderAgeSeconds"), lock.get("lockPath")))
+        item["remedy"] = ("停掉同步盘（OneDrive/坚果云/Resilio 等）、关闭占用该工程的外部编辑器；"
+                          "若是另一个 agent 持锁，等它结束；确认无人写盘后可删除锁文件 %s"
+                          "（30 分钟自动过期）" % lock.get("lockPath"))
+        return item
+
+    window_ms = 200
+    before, after = {}, {}
+    try:
+        before = _dir_manifest(project_dir)
+        time.sleep(window_ms / 1000.0)
+        after = _dir_manifest(project_dir)
+    finally:
+        _release_project_lock(lock)
+    item["evidence"].update(lock)
+
+    changed = []
+    for rel in sorted(set(before) | set(after)):
+        if before.get(rel) != after.get(rel):
+            changed.append({"file": rel, "before": before.get(rel), "after": after.get(rel)})
+
+    direct = list(_DIRECT_WRITES)
+    item["evidence"].update({
+        "projectDir": project_dir,
+        "windowMs": window_ms,
+        "manifestBefore": {"fileCount": len(before),
+                           "totalBytes": sum(v[0] for v in before.values())},
+        "manifestAfter": {"fileCount": len(after),
+                          "totalBytes": sum(v[0] for v in after.values())},
+        "concurrentChanges": changed,
+        "directWrites": direct,
+        "directWriteBasis": ("本进程对工程目录只做 stat/listdir/read；"
+                             "所有设计改动必须经 CLI invoke"),
+    })
+
+    if direct or changed:
+        item["code"] = "G0_CONCURRENT_WRITE"
+        bits = []
+        if direct:
+            bits.append("本进程直写 %d 处" % len(direct))
+        if changed:
+            bits.append("锁窗口内目录被外部改动 %d 处（%s）"
+                        % (len(changed), "、".join(c["file"] for c in changed[:5])))
+        item["detail"] = "检测到并行写盘：" + "；".join(bits)
+        item["remedy"] = "停掉同步盘/外部编辑器/另一个 agent；磁盘上的工程只读，改动一律经 invoke"
+        return item
+
+    item["status"] = "pass"
+    item["level"] = "pass"
+    item["detail"] = ("锁已取得并释放（%s），%d ms 锁窗口内工程目录 0 处变更；"
+                      "本进程直写 .eprj3 目录 0 次（改动一律经 invoke）"
+                      % (lock["lockPath"], window_ms))
+    return item
+
+
 def derive_expect_root(root):
     """从 spec 里取 project_path 的目录作为期望根；取不到则 None。"""
     specs = []
@@ -720,14 +1200,18 @@ def main(argv=None):
         items.append(check_doctor(client))
         items.append(check_mode(client))
         items.append(check_projects_root(client, expect_root))
-        items.append(check_session_binding(client, derive_project_path(root)))
+        spec_project_path = derive_project_path(root)
+        items.append(check_session_binding(client, spec_project_path))
+        items.append(check_project_on_disk(client, spec_project_path))
+        items.append(check_write_exclusion(spec_project_path))
         items.append(check_sessions(client))
         items.append(check_reopen(client))
 
     items.append(check_guardrails(root))
 
     order = {"G0.1": 1, "G0.2": 2, "G0.3": 3, "G0.4a": 4, "G0.4b": 5,
-             "G0.5": 6, "G0.6": 7, "G0.9": 8, "G0.10": 9, "G0.11": 10}
+             "G0.5": 6, "G0.6": 7, "G0.7": 8, "G0.8": 9, "G0.9": 10,
+             "G0.10": 11, "G0.11": 12}
     items.sort(key=lambda i: order.get(i["id"], 99))
 
     summary = {"pass": 0, "fail": 0, "skip": 0, "warn": 0}
