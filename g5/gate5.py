@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""G5 DRC 复核 · 离线两步（G5.1 采集归集 / G5.2 阈值判定）
+"""G5 DRC/PCB 复核 · G5.1–G5.4
 
-输入：samples/<sample>/work 下已导出的 DRC 原始 JSON（递归查找）
-  - 原理图：文件名含 drc + sch，形如 [{"type":"warn","rule":"ATTRMATCHCODE",...}]
-  - PCB   ：文件名含 drc + pcb，形如 [{"name":"Clearance Error","list":[...]}]
-  缺哪一路就对该路记 skip 并注明原因，绝不当 0 处理。
+G5.1 DRC 采集归集（离线）：samples/<sample>/work 下 DRC 原始 JSON，按 sch/pcb 分开。
+G5.2 DRC 阈值判定（离线）：读 spec.drc（max_hard_errors / allowed_codes / max_warnings）。
+G5.3 覆铜与板框（live API）：pcb_PrimitivePour.getAll() 每块覆铜必须有非空 net；
+     层 11 折线首尾点重合（容差 0.01mm）。
+G5.4 pad→net 与网表一致（live API + 离线网表）：component→pads 的 net 与
+     samples/<sample>/work 下导出的网表逐个比对。
 
-判定：读 spec 的 drc 段（max_hard_errors / allowed_codes / max_warnings）
-  hard_errors > max_hard_errors          -> fail G5_DRC_OVER_BUDGET
-  error code 不在 allowed_codes 内        -> fail G5_DRC_UNEXPECTED_CODE
-  max_warnings 只作预算告警（level=warn），不改变通过与否，避免超出本步判据。
+live 路径只读：open --headless → waitForReady → openDocument → invoke → close --destroy。
+min 若没有 PCB 侧数据（0 焊盘/0 覆铜/0 板框）则 G5.3/G5.4 skip 并注明，不当 0 处理。
+
+已知盲区：孤铜不可判，替代路径是 .epcb2 离线几何解析，暂不实现。
 
 命令：
   python g5/gate5.py --check [--root <path>]
@@ -24,7 +26,11 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
+import time
 from datetime import datetime
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,6 +43,17 @@ SEVERITIES = ("error", "warning", "info")
 PCB_CODE_ALIAS = {
     "Clearance Error|Slot Region to Track": "CLEARANCE_SLOT_REGION",
 }
+
+# G5.3 板框闭合容差。数据/bbox 单位为 mil（doc api 明确），1 mil = 0.0254 mm。
+OUTLINE_TOLERANCE_MM = 0.01
+MIL_TO_MM = 0.0254
+
+PCB_CLI_NAMES = ("lceda-pro", "easyeda-pro")
+PCB_CLI_DIRS = (
+    r"D:\lceda-pro",
+    r"C:\Program Files\easyeda-pro",
+    r"C:\Program Files\lceda-pro",
+)
 
 
 # ---------------------------------------------------------------- YAML 子集
@@ -593,7 +610,480 @@ def check_g52(sample, spec_path, spec, routes, spec_ok):
     return item
 
 
+# ---------------------------------------------------------------- PCB live 采集
+
+
+def _run(argv, timeout=180):
+    try:
+        p = subprocess.run(argv, capture_output=True, timeout=timeout)
+        return p.returncode, p.stdout or b"", p.stderr or b""
+    except FileNotFoundError:
+        return -1, b"", ("not found: %s" % argv[0]).encode()
+    except subprocess.TimeoutExpired:
+        return -2, b"", b"timeout"
+
+
+def _find_client():
+    for name in PCB_CLI_NAMES:
+        hit = shutil.which(name)
+        if hit:
+            return hit
+        for d in PCB_CLI_DIRS:
+            p = os.path.join(d, name + ".exe")
+            if os.path.exists(p):
+                return p
+    return None
+
+
+def _json_from_stdout(raw):
+    text = raw.decode("utf-8", "replace")
+    try:
+        return json.loads(text[text.index("{"):]), text
+    except Exception:
+        return None, text
+
+
+JS_PCB_SNAPSHOT = r"""
+const PP = __PROJECT_PATH__;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let state = "notLoaded";
+const deadline = Date.now() + 10000;
+while (Date.now() < deadline) {
+  state = await eda.dmt_Project.getReadyState(PP);
+  if (state === "ready" || state === "failed") break;
+  await sleep(250);
+}
+if (state !== "ready") return { ok: false, reason: "getReadyState=" + state };
+const treeReady = await eda.dmt_Project.waitForReady(PP, 30000);
+if (!treeReady) return { ok: false, reason: "waitForReady=false" };
+const boards = await eda.dmt_Board.getAllBoardsInfo() || [];
+let pcbUuid = boards[0] && boards[0].pcb && boards[0].pcb.uuid;
+if (!pcbUuid) {
+  const pcbs = await eda.dmt_Pcb.getAllPcbsInfo() || [];
+  pcbUuid = pcbs[0] && pcbs[0].uuid;
+}
+if (!pcbUuid) {
+  return { ok: true, empty: true, reason: "工程内无 PCB 文档",
+           pours: [], outlines: [], components: [], padApiCount: 0 };
+}
+const tabId = await eda.dmt_EditorControl.openDocument(pcbUuid);
+const docReady = tabId ? await eda.dmt_EditorControl.waitForDocumentReady(tabId, 30000) : false;
+if (!docReady) return { ok: false, reason: "PCB 文档未就绪", pcbUuid };
+const safe = (fn, d = null) => { try { return fn(); } catch (e) { return "ERR:" + String(e); } };
+
+function pointsFromSource(seq) {
+  const pts = [];
+  if (!Array.isArray(seq)) return pts;
+  let i = 0;
+  if (typeof seq[0] === "number" && typeof seq[1] === "number") { pts.push([seq[0], seq[1]]); i = 2; }
+  while (i < seq.length) {
+    const tok = seq[i];
+    if (tok === "L") {
+      i += 1;
+      while (i + 1 < seq.length && typeof seq[i] === "number" && typeof seq[i + 1] === "number") {
+        pts.push([seq[i], seq[i + 1]]); i += 2;
+        if (typeof seq[i] === "string") break;
+      }
+    } else if (tok === "ARC") {
+      i += 2;
+      if (i + 1 < seq.length) { pts.push([seq[i], seq[i + 1]]); i += 2; }
+    } else if (typeof tok === "number" && typeof seq[i + 1] === "number") {
+      pts.push([tok, seq[i + 1]]); i += 2;
+    } else { i += 1; }
+  }
+  return pts;
+}
+
+const pours = (await eda.pcb_PrimitivePour.getAll() || []).map((p) => ({
+  id: safe(() => p.getState_PrimitiveId()),
+  net: safe(() => p.getState_Net()) || "",
+  layer: safe(() => p.getState_Layer()),
+  name: safe(() => p.getState_PourName()),
+  preserveSilos: safe(() => p.getState_PreserveSilos()),
+}));
+
+const polylines = await eda.pcb_PrimitivePolyline.getAll() || [];
+const outlines = polylines.filter((p) => safe(() => p.getState_Layer()) === 11).map((p) => {
+  const src = safe(() => p.getState_Polygon().getSource());
+  const pts = pointsFromSource(src);
+  return {
+    id: safe(() => p.getState_PrimitiveId()),
+    pointCount: pts.length,
+    first: pts.length ? pts[0] : null,
+    last: pts.length ? pts[pts.length - 1] : null,
+    srcPreview: JSON.stringify(src).slice(0, 200),
+  };
+});
+
+const comps = await eda.pcb_PrimitiveComponent.getAll() || [];
+const components = comps.map((c) => ({
+  designator: safe(() => c.getState_Designator()) || "",
+  pads: (safe(() => c.getState_Pads()) || []).map((p) => ({
+    id: p.primitiveId, pin: p.padNumber, net: p.net,
+  })),
+}));
+
+const pads = await eda.pcb_PrimitivePad.getAll() || [];
+return { ok: true, pcbUuid, treeReady, pours, outlines, components, padApiCount: pads.length };
+"""
+
+
+def collect_pcb_snapshot(client, project_path):
+    """headless 打开样本工程，采集 pour / 板框 / component-pad-net；只读。"""
+    res = {"ok": False, "error": None, "value": None, "raw": "",
+           "projectPath": project_path, "sessionId": None}
+    if not project_path:
+        res["error"] = "样本无 .eprj3 工程文件"
+        return res
+    if not client:
+        res["error"] = "未定位到客户端（lceda-pro/easyeda-pro）"
+        return res
+
+    fd, js_path = tempfile.mkstemp(suffix=".js")
+    os.close(fd)
+    with open(js_path, "w", encoding="utf-8") as f:
+        f.write(JS_PCB_SNAPSHOT.replace("__PROJECT_PATH__", json.dumps(project_path)))
+
+    sid = None
+    try:
+        rc, out, err = _run([client, "open", "--path", project_path,
+                             "--headless", "true"], 180)
+        env, text = _json_from_stdout(out)
+        res["raw"] = text[:2000]
+        if not isinstance(env, dict) or not env.get("ok"):
+            res["error"] = "open 失败：%s" % (text.strip()[:300]
+                                              or err.decode("utf-8", "replace")[:300])
+            return res
+        sid = (env.get("value") or {}).get("sessionId")
+        res["sessionId"] = sid
+        if not sid:
+            res["error"] = "open 未返回 sessionId"
+            return res
+
+        rc2, out2, err2 = _run([client, "invoke", "--session", sid,
+                                "--code-file", js_path.replace("\\", "/"),
+                                "--timeout", "120000"], 180)
+        env2, text2 = _json_from_stdout(out2)
+        res["raw"] = text2[:6000]
+        if not isinstance(env2, dict) or not env2.get("ok"):
+            msg = text2.strip()[:300]
+            if isinstance(env2, dict) and isinstance(env2.get("error"), dict):
+                msg = "%s: %s" % (env2["error"].get("code"), env2["error"].get("message"))
+            res["error"] = "invoke 失败：%s" % msg
+            return res
+        value = env2.get("value") or {}
+        res["value"] = value
+        if not value.get("ok"):
+            res["error"] = "PCB 采集失败：%s" % (value.get("reason") or "未知")
+            return res
+        res["ok"] = True
+        return res
+    finally:
+        if sid:
+            _run([client, "session", "close", "--session", sid, "--destroy"], 120)
+        try:
+            os.remove(js_path)
+        except OSError:
+            pass
+
+
+# ---------------------------------------------------------------- G5.3 覆铜/板框
+
+
+def _norm_net(v):
+    return str(v or "").strip().upper()
+
+
+def _norm_ref(v):
+    s = str(v or "").strip().upper().replace(" ", "")
+    return s.lstrip("#$")
+
+
+def _norm_pin(v):
+    s = str(v or "").strip().upper()
+    if s.isdigit():
+        return str(int(s))
+    return s
+
+
+def check_g53(sample, snap):
+    item = {"id": "G5.3", "title": "覆铜与板框", "status": "pass", "level": "pass",
+            "detail": "", "evidence": {"sample": sample,
+                                       "toleranceMm": OUTLINE_TOLERANCE_MM},
+            "remedy": "", "code": None}
+    if not snap or not snap.get("ok"):
+        item["status"] = "skip"
+        item["level"] = "skip"
+        item["detail"] = "无 PCB 侧数据，skip：%s" % (
+            (snap or {}).get("error") or "未采集")
+        item["remedy"] = "确认客户端可用且样本 .eprj3 可打开；min 无 PCB 数据属预期 skip"
+        item["evidence"]["probe"] = {"ok": False, "error": (snap or {}).get("error"),
+                                     "projectPath": (snap or {}).get("projectPath")}
+        return item
+
+    value = snap.get("value") or {}
+    pours = value.get("pours") or []
+    raw_outlines = value.get("outlines") or []
+    item["evidence"].update({
+        "projectPath": snap.get("projectPath"),
+        "pcbUuid": value.get("pcbUuid"),
+        "padApiCount": value.get("padApiCount"),
+        "treeReady": value.get("treeReady"),
+        "probeRaw": (snap.get("raw") or "")[:3000],
+    })
+
+    if not pours and not raw_outlines:
+        item["status"] = "skip"
+        item["level"] = "skip"
+        item["detail"] = "PCB 侧无覆铜/板框数据（0 pour / 0 outline），skip"
+        item["remedy"] = "该样本没有可判的 PCB 覆铜/板框；若预期有，检查 pcb/*.epcb2"
+        item["evidence"]["pours"] = []
+        item["evidence"]["outlines"] = []
+        return item
+
+    outlines = []
+    for o in raw_outlines:
+        first, last = o.get("first"), o.get("last")
+        gap_mil = None
+        if (isinstance(first, list) and isinstance(last, list)
+                and len(first) >= 2 and len(last) >= 2):
+            gap_mil = ((first[0] - last[0]) ** 2 + (first[1] - last[1]) ** 2) ** 0.5
+        gap_mm = gap_mil * MIL_TO_MM if gap_mil is not None else None
+        row = dict(o)
+        row["gapMil"] = round(gap_mil, 4) if gap_mil is not None else None
+        row["gapMm"] = round(gap_mm, 5) if gap_mm is not None else None
+        row["closed"] = (gap_mm is not None
+                         and gap_mm <= OUTLINE_TOLERANCE_MM + 1e-9)
+        outlines.append(row)
+
+    empty = [p for p in pours if not _norm_net(p.get("net"))]
+    open_ = [o for o in outlines if not o["closed"]]
+    item["evidence"].update({"pours": pours, "emptyNetPours": empty,
+                             "outlines": outlines,
+                             "outlineCount": len(outlines)})
+
+    if empty:
+        item["status"] = "fail"
+        item["level"] = "fail"
+        item["code"] = "G5_POUR_NO_NET"
+        desc = "、".join("%s(%s/L%s)" % (p.get("id"), p.get("name"), p.get("layer"))
+                        for p in empty)
+        item["detail"] = "有 %d/%d 块覆铜 net 为空：%s" % (len(empty), len(pours), desc)
+        if open_:
+            item["detail"] += "；另有 %d 条板框未闭合" % len(open_)
+        item["remedy"] = "给覆铜指定网络后重建覆铜；无网络覆铜不允许过闸"
+        return item
+
+    if not outlines:
+        item["status"] = "fail"
+        item["level"] = "fail"
+        item["code"] = "G5_OUTLINE_OPEN"
+        item["detail"] = "层 11 无板框折线，无法证明板框闭合"
+        item["remedy"] = "在 Board Outline 层（11）补闭合板框折线后重跑"
+        return item
+
+    if open_:
+        item["status"] = "fail"
+        item["level"] = "fail"
+        item["code"] = "G5_OUTLINE_OPEN"
+        desc = "、".join("%s(gap=%smm)" % (o.get("id"), o.get("gapMm")) for o in open_)
+        item["detail"] = ("%d 条板框折线未闭合（容差 %.2fmm）：%s"
+                          % (len(open_), OUTLINE_TOLERANCE_MM, desc))
+        item["remedy"] = "闭合 Board Outline 层（11）折线，首尾点差需 ≤0.01mm"
+        return item
+
+    item["detail"] = ("覆铜 %d 块，net 均非空；板框 %d 条，闭合（容差 %.2fmm）"
+                      % (len(pours), len(outlines), OUTLINE_TOLERANCE_MM))
+    return item
+
+
+# ---------------------------------------------------------------- G5.4 pad→net
+
+
+def parse_netlist(path):
+    """Protel 2.0 网表：'(' 后一行是 net，条目 token 为 REF-PIN。"""
+    with open(path, "r", encoding="utf-8", errors="replace") as f:
+        lines = f.read().splitlines()
+    pins, duplicates, nets = {}, [], set()
+    i = 0
+    while i < len(lines):
+        if lines[i].strip() != "(":
+            i += 1
+            continue
+        j = i + 1
+        while j < len(lines) and not lines[j].strip():
+            j += 1
+        if j >= len(lines):
+            break
+        net = _norm_net(lines[j])
+        nets.add(net)
+        i = j + 1
+        while i < len(lines) and lines[i].strip() != ")":
+            tok = lines[i].strip().split()
+            if tok and "-" in tok[0]:
+                ref, pin = tok[0].split("-", 1)
+                key = (_norm_ref(ref), _norm_pin(pin))
+                if key in pins and pins[key] != net:
+                    duplicates.append({"ref": key[0], "pin": key[1],
+                                       "nets": [pins[key], net]})
+                pins[key] = net
+            i += 1
+    return {"path": path, "pins": pins, "nets": sorted(nets),
+            "duplicates": duplicates, "lineCount": len(lines)}
+
+
+def find_netlist(work_dir):
+    candidates = []
+    if os.path.isdir(work_dir):
+        for base, dirs, names in os.walk(work_dir):
+            dirs.sort()
+            for n in sorted(names):
+                if n.lower().endswith(".net"):
+                    candidates.append(os.path.join(base, n))
+    best = None
+    for p in candidates:
+        try:
+            parsed = parse_netlist(p)
+        except Exception:
+            continue
+        if best is None or len(parsed["pins"]) > len(best[1]["pins"]):
+            best = (p, parsed)
+    return (best[0], best[1], candidates) if best else (None, None, candidates)
+
+
+def check_g54(sample, snap, netlist_path, netlist, candidates, root):
+    item = {"id": "G5.4", "title": "pad→net 与网表一致",
+            "status": "pass", "level": "pass", "detail": "",
+            "evidence": {"sample": sample}, "remedy": "", "code": None}
+    if not snap or not snap.get("ok"):
+        item["status"] = "skip"
+        item["level"] = "skip"
+        item["detail"] = "无 PCB 侧数据，skip：%s" % (
+            (snap or {}).get("error") or "未采集")
+        item["remedy"] = "确认客户端可用且样本 .eprj3 可打开；min 无 PCB 数据属预期 skip"
+        return item
+
+    value = snap.get("value") or {}
+    components = value.get("components") or []
+    pad_count = sum(len(c.get("pads") or []) for c in components)
+    item["evidence"]["pcb"] = {
+        "components": len(components),
+        "pads": pad_count,
+        "padApiCount": value.get("padApiCount"),
+        "projectPath": snap.get("projectPath"),
+        "pcbUuid": value.get("pcbUuid"),
+    }
+    if pad_count == 0:
+        item["status"] = "skip"
+        item["level"] = "skip"
+        item["detail"] = "PCB 侧 0 焊盘（无 PCB 数据），skip"
+        item["remedy"] = "若该样本应有 PCB，检查 pcb/*.epcb2 是否为空"
+        return item
+    if not netlist_path or not netlist:
+        item["status"] = "skip"
+        item["level"] = "skip"
+        item["detail"] = "samples/%s/work 下无可用 *.net 网表，skip" % sample
+        item["remedy"] = "把导出的 Protel 网表放到 samples/%s/work/ 下" % sample
+        item["evidence"]["netlistCandidates"] = [_rel(p, root) for p in candidates]
+        return item
+
+    pcb = {}
+    dup_pads = []
+    for c in components:
+        ref = _norm_ref(c.get("designator"))
+        for p in c.get("pads") or []:
+            pin = _norm_pin(p.get("pin"))
+            if not ref or not pin:
+                continue
+            key = (ref, pin)
+            net = _norm_net(p.get("net"))
+            if key in pcb and pcb[key] != net:
+                dup_pads.append({"ref": ref, "pin": pin, "nets": [pcb[key], net]})
+            pcb[key] = net
+
+    net_pins = netlist["pins"]
+    missing = sorted(k for k in net_pins if k not in pcb)
+    diffs = sorted((k, net_pins[k], pcb[k]) for k in net_pins
+                   if k in pcb and pcb[k] != net_pins[k])
+    pcb_only = sorted(k for k, v in pcb.items() if v and k not in net_pins)
+    netlist_dups = netlist.get("duplicates") or []
+
+    mismatches = []
+    for k in missing:
+        mismatches.append({"kind": "missing_on_pcb", "ref": k[0], "pin": k[1],
+                           "netlist": net_pins[k], "pcb": None})
+    for k, want, got in diffs:
+        mismatches.append({"kind": "net_mismatch", "ref": k[0], "pin": k[1],
+                           "netlist": want, "pcb": got})
+    for d in netlist_dups:
+        mismatches.append({"kind": "netlist_duplicate", "ref": d["ref"],
+                           "pin": d["pin"], "netlist": "/".join(d["nets"]),
+                           "pcb": None})
+    for d in dup_pads:
+        mismatches.append({"kind": "pcb_duplicate_pad", "ref": d["ref"],
+                           "pin": d["pin"], "netlist": None,
+                           "pcb": "/".join(d["nets"])})
+
+    item["evidence"].update({
+        "netlist": {
+            "path": _rel(netlist_path, root),
+            "pins": len(net_pins),
+            "nets": len(netlist.get("nets") or []),
+            "candidates": [_rel(p, root) for p in candidates],
+        },
+        "normalization": {
+            "net": "strip + upper",
+            "ref": "strip + upper + 去 #/$ 前缀",
+            "pin": "strip + upper；纯数字去前导零",
+        },
+        "mappedPins": len(pcb),
+        "counts": {
+            "missingOnPcb": len(missing),
+            "netMismatch": len(diffs),
+            "pcbOnly": len(pcb_only),
+            "netlistDuplicates": len(netlist_dups),
+            "pcbDuplicatePads": len(dup_pads),
+        },
+        "mismatches": mismatches[:200],
+        "pcbOnly": [{"ref": k[0], "pin": k[1], "net": pcb[k]} for k in pcb_only[:200]],
+    })
+
+    if mismatches:
+        item["status"] = "fail"
+        item["level"] = "fail"
+        item["code"] = "G5_PCB_NETLIST_MISMATCH"
+        head = "；".join(
+            "%s-%s netlist=%s pcb=%s" % (m["ref"], m["pin"], m["netlist"], m["pcb"])
+            for m in mismatches[:10])
+        item["detail"] = ("网表 %d 个连接中 %d 个与 PCB 不一致（缺 %d / 网名差 %d）：%s%s"
+                          % (len(net_pins), len(mismatches), len(missing), len(diffs),
+                             head, "…" if len(mismatches) > 10 else ""))
+        item["remedy"] = ("按网表修正 PCB 网络（导入变更/重新布线）；"
+                          "不要手改 .eprj3 磁盘文件")
+        return item
+
+    item["detail"] = ("网表 %d 个连接与 PCB 完全一致（%d 器件 / %d 焊盘，"
+                      "mapped %d）；PCB 独有非空连接 %d"
+                      % (len(net_pins), len(components), pad_count, len(pcb),
+                         len(pcb_only)))
+    return item
+
+
 # ---------------------------------------------------------------- 样本装配
+
+
+def _sample_project_path(root, sample, spec):
+    p = os.path.join(root, "samples", sample, sample + ".eprj3")
+    if os.path.exists(p):
+        return p
+    proj = (spec or {}).get("project") or {}
+    sp = proj.get("project_path")
+    if sp:
+        p2 = str(sp).replace("/", os.sep)
+        if os.path.exists(p2):
+            return p2
+    return None
+
 
 
 def load_specs(root):
@@ -616,7 +1106,7 @@ def load_specs(root):
     return out
 
 
-def build_sample(root, sample, spec_map):
+def build_sample(root, sample, spec_map, client):
     work = os.path.join(root, "samples", sample, "work")
     found = discover_drc_files(work)
     routes = {
@@ -629,7 +1119,13 @@ def build_sample(root, sample, spec_map):
     rel_spec = _rel(spec_path, root) if spec_path else None
     g52 = check_g52(sample, rel_spec, spec, routes, spec_ok)
 
-    items = [g51, g52]
+    project_path = _sample_project_path(root, sample, spec)
+    snap = collect_pcb_snapshot(client, project_path)
+    netlist_path, netlist, netlist_candidates = find_netlist(work)
+    g53 = check_g53(sample, snap)
+    g54 = check_g54(sample, snap, netlist_path, netlist, netlist_candidates, root)
+
+    items = [g51, g52, g53, g54]
     summary = {"pass": 0, "fail": 0, "skip": 0, "warn": 0}
     for it in items:
         summary[it["status"]] = summary.get(it["status"], 0) + 1
@@ -639,6 +1135,10 @@ def build_sample(root, sample, spec_map):
         "sample": sample,
         "workDir": _rel(work, root),
         "spec": rel_spec,
+        "pcbProject": _rel(project_path, root) if project_path else None,
+        "pcbProbe": {"ok": bool(snap.get("ok")), "error": snap.get("error"),
+                     "sessionId": snap.get("sessionId")},
+        "netlist": _rel(netlist_path, root) if netlist_path else None,
         "drcFiles": {k: [_rel(p, root) for p in v] for k, v in found.items()},
         "items": items,
         "summary": summary,
@@ -654,13 +1154,14 @@ def main(argv=None):
 
     root = os.path.abspath(args.root or REPO_ROOT)
     spec_map = load_specs(root)
+    client = _find_client()
     samples_dir = os.path.join(root, "samples")
     names = []
     if os.path.isdir(samples_dir):
         names = sorted(n for n in os.listdir(samples_dir)
                        if os.path.isdir(os.path.join(samples_dir, n)))
 
-    samples = [build_sample(root, n, spec_map) for n in names]
+    samples = [build_sample(root, n, spec_map, client) for n in names]
 
     overall = {"pass": 0, "fail": 0, "skip": 0, "warn": 0}
     for s in samples:
@@ -670,9 +1171,10 @@ def main(argv=None):
     payload = {
         "gate": "G5",
         "version": "1",
-        "batch": "offline-g51-g52",
+        "batch": "drc+pcb-g51-g54",
         "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "root": root,
+        "client": client,
         "samples": samples,
         "summary": overall,
         "ok": overall.get("fail", 0) == 0,
@@ -683,7 +1185,7 @@ def main(argv=None):
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    lines = ["== G5 DRC 复核（G5.1 采集 / G5.2 阈值）==",
+    lines = ["== G5 DRC/PCB 复核（G5.1–G5.4）==",
              "  root=%s" % root]
     for s in samples:
         lines.append("  [%s]" % s["sample"])

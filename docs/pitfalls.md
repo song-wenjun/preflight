@@ -93,3 +93,12 @@ G0.5 因此假红一次。
 紧接着 commit，坏版本就进历史。
 **怎么发现**：改完立刻比行数与字节数；commit 前跑一次语法检查
 （python -m py_compile），并 git diff --stat 看改动规模是否合理。
+
+## 14. `git checkout` 会连同未提交的改动一起抹掉
+
+**现象**：为做负向测试临时改了 `spec/breath.yaml` 的阈值，改完用
+`git checkout -- spec/breath.yaml` 还原——结果连**之前未提交的 `drc:` 段**也一起消失了。
+**为什么危险**：`checkout` 还原的是 HEAD，不是"改之前"。未提交的改动不报错、不备份，
+直接没了；而且看起来"还原成功"。
+**怎么发现**：做破坏性测试前，先 `Copy-Item` 备份到 `%TEMP%`，
+还原用备份文件而不是 git；或者先 commit 再做测试。

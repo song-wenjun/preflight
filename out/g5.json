@@ -1,14 +1,22 @@
 {
   "gate": "G5",
   "version": "1",
-  "batch": "offline-g51-g52",
-  "generated_at": "2026-12-12T12:33:10+08:00",
+  "batch": "drc+pcb-g51-g54",
+  "generated_at": "2026-12-12T13:08:08+08:00",
   "root": "D:\\preflight-repo",
+  "client": "D:\\lceda-pro\\lceda-pro.EXE",
   "samples": [
     {
       "sample": "lceda-555-breath",
       "workDir": "samples/lceda-555-breath/work",
       "spec": "spec/breath.yaml",
+      "pcbProject": "samples/lceda-555-breath/lceda-555-breath.eprj3",
+      "pcbProbe": {
+        "ok": true,
+        "error": null,
+        "sessionId": "d2f6e2ea-4112-4669-91ee-9f48397318f7"
+      },
+      "netlist": "samples/lceda-555-breath/work/555breath.net",
       "drcFiles": {
         "sch": [
           "samples/lceda-555-breath/work/drc-sch-raw.json"
@@ -189,10 +197,106 @@
           },
           "remedy": "",
           "code": null
+        },
+        {
+          "id": "G5.3",
+          "title": "覆铜与板框",
+          "status": "pass",
+          "level": "pass",
+          "detail": "覆铜 2 块，net 均非空；板框 1 条，闭合（容差 0.01mm）",
+          "evidence": {
+            "sample": "lceda-555-breath",
+            "toleranceMm": 0.01,
+            "projectPath": "D:\\preflight-repo\\samples\\lceda-555-breath\\lceda-555-breath.eprj3",
+            "pcbUuid": "6f05938f8e74597f",
+            "padApiCount": 78,
+            "treeReady": true,
+            "probeRaw": "\r\n{\"ok\":true,\"value\":{\"ok\":true,\"pcbUuid\":\"6f05938f8e74597f\",\"treeReady\":true,\"pours\":[{\"id\":\"abd03005c737ff9a\",\"net\":\"GND\",\"layer\":1,\"name\":\"GND_POUR_L1\",\"preserveSilos\":false},{\"id\":\"d45cc89f55ef92c9\",\"net\":\"GND\",\"layer\":2,\"name\":\"GND_POUR_L2\",\"preserveSilos\":false}],\"outlines\":[{\"id\":\"65d35a0b4c74344c\",\"pointCount\":5,\"first\":[-80,-1330],\"last\":[-80,-1330],\"srcPreview\":\"[-80,-1330,\\\"L\\\",-80,-60,1620,-60,1620,-1330,-80,-1330]\"}],\"components\":[{\"designator\":\"C1\",\"pads\":[{\"id\":\"e14\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e15\",\"pin\":\"1\",\"net\":\"N_TRIG\"}]},{\"designator\":\"C2\",\"pads\":[{\"id\":\"e15\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e16\",\"pin\":\"1\",\"net\":\"N_CONT\"}]},{\"designator\":\"C3\",\"pads\":[{\"id\":\"e15\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e16\",\"pin\":\"1\",\"net\":\"VBUS\"}]},{\"designator\":\"C4\",\"pads\":[{\"id\":\"e14\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e15\",\"pin\":\"1\",\"net\":\"VBUS\"}]},{\"designator\":\"C5\",\"pads\":[{\"id\":\"e15\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e16\",\"pin\":\"1\",\"net\":\"BAT_P\"}]},{\"designator\":\"C6\",\"pads\":[{\"id\":\"e14\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e15\",\"pin\":\"1\",\"net\":\"BAT_P\"}]},{\"designator\":\"C7\",\"pads\":[{\"id\":\"e14\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e15\",\"pin\":\"1\",\"net\":\"BAT_P\"}]},{\"designator\":\"D1\",\"pads\":[{\"id\":\"e15\",\"pin\":\"2\",\"net\":\"LED_K\"},{\"id\":\"e16\",\"pin\":\"1\",\"net\":\"LED_A\"}]},{\"designator\":\"D2\",\"pads\":[{\"id\":\"e15\",\"pin\":\"2\",\"net\":\"N_CHRG\"},{\"id\":\"e16\",\"pin\":\"1\",\"net\":\"CHRG_A\"}]},{\"designator\":\"D3\",\"pads\":[{\"id\":\"e21\",\"pin\":\"2\",\"net\":\"STDBY_A\"},{\"id\":\"e22\",\"pin\":\"1\",\"net\":\"N_STDBY\"}]},{\"designator\":\"D4\",\"pads\":[{\"id\":\"e13\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e14\",\"pin\":\"1\",\"net\":\"VBUS\"}]},{\"designator\":\"J1\",\"pads\":[{\"id\":\"e27\",\"pin\":\"B8\",\"net\":\"\"},{\"id\":\"e28\",\"pin\":\"A5\",\"net\":\"N_CC1\"},{\"id\":\"e29\",\"pin\":\"B7\",\"net\":\"\"},{\"id\":\"e30\",\"pin\":\"A6\",\"net\":\"\"},{\"id\":\"e31\",\"pin\":\"A7\",\"net\":\"\"},{\"id\":\"e32\",\"pin\":\"B6\",\"net\":\"\"},{\"id\":\"e33\",\"pin\":\"A8\",\"net\":\"\"},{\"id\":\"e34\",\"pin\":\"B5\",\"net\":\"N_CC2\"},{\"id\":\"e35\",\"pin\":\"A1B12\",\"net\":\"GND\"},{\"id\":\"e36\",\"pin\":\"B1A12\",\"net\":\"GND\"},{\"id\":\"e37\",\"pin\":\"B4A9\",\"net\":\"VBUS\"},{\"id\":\"e38\",\"pin\":\"A4B9\",\"net\":\"VBUS\"},{\"id\":\"e57\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e58\",\"pin\":\"1\",\"net\":\"GND\"},{\"id\":\"e59\",\"pin\":\"4\",\"net\":\"GND\"},{\"id\":\"e60\",\"pin\":\"3\",\"net\":\"GND\"}]},{\"designator\":\"J2\",\"pads\":[{\"id\":\"e25\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e26\",\"pin\":\"1\",\"net\":\"BAT_P\"}]},{\"designator\":\"Q1\",\"pads\":[{\"id\":\"e9\",\"pin\":\"1\",\"net\":\"N_OUT\"},{\"id\":\"e10\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e11\",\"pin\":\"3\",\"net\":\"LED_K\"}]},{\"designator\":\"R1\",\"pads\":[{\"id\":\"e7\",\"pin\":\"2\",\"net\":\"N_DIS\"},{\"id\":\"e8\",\"pin\":\"1\",\"net\":\"BAT_P\"}]},{\"designator\":\"R2\",\"pads\":[{\"id\":\"e7\",\"pin\":\"2\",\"net\":\"N_TRIG\"},{\"id\":\"e8\",\"pin\":\"1\",\"net\":\"N_DIS\"}]},{\"designator\":\"R3\",\"pads\":[{\"id\":\"e7\",\"pin\":\"2\",\"net\":\"N_CONT\"},{\"id\":\"e8\",\"pin\":\"1\",\"net\":\"N_OUT\"}]},{\"designator\":\"R4\",\"pads\":[{\"id\":\"e7\",\"pin\":\"2\",\"net\":\"LED_A\"},{\"id\":\"e8\",\"pin\":\"1\",\"net\":\"BAT_P\"}]},{\"designator\":\"R5\",\"pads\":[{\"id\":\"e7\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e8\",\"pin\":\"1\",\"net\":\"N_PROG\"}]},{\"designator\":\"R6\",\"pads\":[{\"id\":\"e7\",\"pin\":\"2\",\"net\":\"CHRG_A\"},{\"id\":\"e8\",\"pin\":\"1\",\"n",
+            "pours": [
+              {
+                "id": "abd03005c737ff9a",
+                "net": "GND",
+                "layer": 1,
+                "name": "GND_POUR_L1",
+                "preserveSilos": false
+              },
+              {
+                "id": "d45cc89f55ef92c9",
+                "net": "GND",
+                "layer": 2,
+                "name": "GND_POUR_L2",
+                "preserveSilos": false
+              }
+            ],
+            "emptyNetPours": [],
+            "outlines": [
+              {
+                "id": "65d35a0b4c74344c",
+                "pointCount": 5,
+                "first": [
+                  -80,
+                  -1330
+                ],
+                "last": [
+                  -80,
+                  -1330
+                ],
+                "srcPreview": "[-80,-1330,\"L\",-80,-60,1620,-60,1620,-1330,-80,-1330]",
+                "gapMil": 0.0,
+                "gapMm": 0.0,
+                "closed": true
+              }
+            ],
+            "outlineCount": 1
+          },
+          "remedy": "",
+          "code": null
+        },
+        {
+          "id": "G5.4",
+          "title": "pad→net 与网表一致",
+          "status": "pass",
+          "level": "pass",
+          "detail": "网表 72 个连接与 PCB 完全一致（25 器件 / 78 焊盘，mapped 78）；PCB 独有非空连接 0",
+          "evidence": {
+            "sample": "lceda-555-breath",
+            "pcb": {
+              "components": 25,
+              "pads": 78,
+              "padApiCount": 78,
+              "projectPath": "D:\\preflight-repo\\samples\\lceda-555-breath\\lceda-555-breath.eprj3",
+              "pcbUuid": "6f05938f8e74597f"
+            },
+            "netlist": {
+              "path": "samples/lceda-555-breath/work/555breath.net",
+              "pins": 72,
+              "nets": 16,
+              "candidates": [
+                "samples/lceda-555-breath/work/555breath.net"
+              ]
+            },
+            "normalization": {
+              "net": "strip + upper",
+              "ref": "strip + upper + 去 #/$ 前缀",
+              "pin": "strip + upper；纯数字去前导零"
+            },
+            "mappedPins": 78,
+            "counts": {
+              "missingOnPcb": 0,
+              "netMismatch": 0,
+              "pcbOnly": 0,
+              "netlistDuplicates": 0,
+              "pcbDuplicatePads": 0
+            },
+            "mismatches": [],
+            "pcbOnly": []
+          },
+          "remedy": "",
+          "code": null
         }
       ],
       "summary": {
-        "pass": 2,
+        "pass": 4,
         "fail": 0,
         "skip": 0,
         "warn": 0
@@ -202,6 +306,13 @@
       "sample": "lceda-555-min",
       "workDir": "samples/lceda-555-min/work",
       "spec": "spec/min.yaml",
+      "pcbProject": "samples/lceda-555-min/lceda-555-min.eprj3",
+      "pcbProbe": {
+        "ok": true,
+        "error": null,
+        "sessionId": "541862be-6e87-41d1-ba09-71f473a13ce0"
+      },
+      "netlist": "samples/lceda-555-min/work/netlist/min-555.net",
       "drcFiles": {
         "sch": [
           "samples/lceda-555-min/work/drc/drc-sch-raw.json"
@@ -360,20 +471,59 @@
           },
           "remedy": "",
           "code": null
+        },
+        {
+          "id": "G5.3",
+          "title": "覆铜与板框",
+          "status": "skip",
+          "level": "skip",
+          "detail": "PCB 侧无覆铜/板框数据（0 pour / 0 outline），skip",
+          "evidence": {
+            "sample": "lceda-555-min",
+            "toleranceMm": 0.01,
+            "projectPath": "D:\\preflight-repo\\samples\\lceda-555-min\\lceda-555-min.eprj3",
+            "pcbUuid": "22b753b823750af0",
+            "padApiCount": 0,
+            "treeReady": true,
+            "probeRaw": "\r\n{\"ok\":true,\"value\":{\"ok\":true,\"pcbUuid\":\"22b753b823750af0\",\"treeReady\":true,\"pours\":[],\"outlines\":[],\"components\":[],\"padApiCount\":0},\"logs\":[],\"durationMs\":7877}\n",
+            "pours": [],
+            "outlines": []
+          },
+          "remedy": "该样本没有可判的 PCB 覆铜/板框；若预期有，检查 pcb/*.epcb2",
+          "code": null
+        },
+        {
+          "id": "G5.4",
+          "title": "pad→net 与网表一致",
+          "status": "skip",
+          "level": "skip",
+          "detail": "PCB 侧 0 焊盘（无 PCB 数据），skip",
+          "evidence": {
+            "sample": "lceda-555-min",
+            "pcb": {
+              "components": 0,
+              "pads": 0,
+              "padApiCount": 0,
+              "projectPath": "D:\\preflight-repo\\samples\\lceda-555-min\\lceda-555-min.eprj3",
+              "pcbUuid": "22b753b823750af0"
+            }
+          },
+          "remedy": "若该样本应有 PCB，检查 pcb/*.epcb2 是否为空",
+          "code": null
         }
       ],
       "summary": {
         "pass": 2,
         "fail": 0,
-        "skip": 0,
+        "skip": 2,
         "warn": 0
       }
     }
   ],
   "summary": {
-    "pass": 4,
+    "pass": 6,
     "fail": 0,
-    "skip": 0,
+    "skip": 2,
     "warn": 0
   },
   "ok": true
