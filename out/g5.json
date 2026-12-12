@@ -1,0 +1,380 @@
+{
+  "gate": "G5",
+  "version": "1",
+  "batch": "offline-g51-g52",
+  "generated_at": "2026-12-12T12:33:10+08:00",
+  "root": "D:\\preflight-repo",
+  "samples": [
+    {
+      "sample": "lceda-555-breath",
+      "workDir": "samples/lceda-555-breath/work",
+      "spec": "spec/breath.yaml",
+      "drcFiles": {
+        "sch": [
+          "samples/lceda-555-breath/work/drc-sch-raw.json"
+        ],
+        "pcb": [
+          "samples/lceda-555-breath/work/drc-pcb-raw.json"
+        ],
+        "unclassified": []
+      },
+      "items": [
+        {
+          "id": "G5.1",
+          "title": "DRC 结果采集与归集",
+          "status": "pass",
+          "level": "pass",
+          "detail": "sch: 1 文件，error 0 / warning 1 / info 0（ATTRMATCHCODE×1）；pcb: 1 文件，error 1 / warning 0 / info 0（CLEARANCE_SLOT_REGION×1）",
+          "evidence": {
+            "sample": "lceda-555-breath",
+            "routes": {
+              "sch": {
+                "status": "collected",
+                "files": [
+                  {
+                    "path": "samples/lceda-555-breath/work/drc-sch-raw.json",
+                    "sha256_16": "8f9aa99b767530a0",
+                    "hits": 1,
+                    "bySeverity": {
+                      "error": 0,
+                      "warning": 1,
+                      "info": 0
+                    },
+                    "byCode": {
+                      "error": {},
+                      "warning": {
+                        "ATTRMATCHCODE": 1
+                      },
+                      "info": {}
+                    }
+                  }
+                ],
+                "errors": [],
+                "bySeverity": {
+                  "error": 0,
+                  "warning": 1,
+                  "info": 0
+                },
+                "byCode": {
+                  "error": {},
+                  "warning": {
+                    "ATTRMATCHCODE": 1
+                  },
+                  "info": {}
+                },
+                "objectHits": {
+                  "ATTRMATCHCODE": 5
+                },
+                "violations": [
+                  {
+                    "severity": "warning",
+                    "code": "ATTRMATCHCODE",
+                    "objects": [
+                      "C4($1I4)",
+                      "R3($1I6)",
+                      "C6($1I21)",
+                      "C7($1I22)",
+                      "C1($1I25)"
+                    ],
+                    "rawType": "warn",
+                    "file": "samples/lceda-555-breath/work/drc-sch-raw.json"
+                  }
+                ],
+                "unknownTypes": []
+              },
+              "pcb": {
+                "status": "collected",
+                "files": [
+                  {
+                    "path": "samples/lceda-555-breath/work/drc-pcb-raw.json",
+                    "sha256_16": "6ab844066616b527",
+                    "hits": 1,
+                    "bySeverity": {
+                      "error": 1,
+                      "warning": 0,
+                      "info": 0
+                    },
+                    "byCode": {
+                      "error": {
+                        "CLEARANCE_SLOT_REGION": 1
+                      },
+                      "warning": {},
+                      "info": {}
+                    }
+                  }
+                ],
+                "errors": [],
+                "bySeverity": {
+                  "error": 1,
+                  "warning": 0,
+                  "info": 0
+                },
+                "byCode": {
+                  "error": {
+                    "CLEARANCE_SLOT_REGION": 1
+                  },
+                  "warning": {},
+                  "info": {}
+                },
+                "objectHits": {
+                  "CLEARANCE_SLOT_REGION": 2
+                },
+                "violations": [
+                  {
+                    "severity": "error",
+                    "code": "CLEARANCE_SLOT_REGION",
+                    "codeSource": "alias:Clearance Error|Slot Region to Track",
+                    "rawPath": "Clearance Error|Slot Region to Track",
+                    "objects": [
+                      "Track(VBUS): e335",
+                      "Slot Region: e11e56"
+                    ],
+                    "rawType": "Clearance Error",
+                    "file": "samples/lceda-555-breath/work/drc-pcb-raw.json"
+                  }
+                ],
+                "unknownTypes": []
+              }
+            },
+            "totals": {
+              "error": 1,
+              "warning": 1,
+              "info": 0
+            },
+            "collectedRoutes": [
+              "sch",
+              "pcb"
+            ],
+            "missingRoutes": [],
+            "failedRoutes": []
+          },
+          "remedy": "",
+          "code": null
+        },
+        {
+          "id": "G5.2",
+          "title": "DRC 阈值判定",
+          "status": "pass",
+          "level": "pass",
+          "detail": "hard_errors 1 / max 1；warnings 1 / max 200；error codes：CLEARANCE_SLOT_REGION×1；error code 均在 allowed_codes 内",
+          "evidence": {
+            "sample": "lceda-555-breath",
+            "spec": "spec/breath.yaml",
+            "specLoaded": true,
+            "thresholds": {
+              "max_hard_errors": 1,
+              "allowed_codes": [
+                "CLEARANCE_SLOT_REGION"
+              ],
+              "max_warnings": 200
+            },
+            "observed": {
+              "hard_errors": 1,
+              "warnings": 1,
+              "infos": 0,
+              "errors_by_code": {
+                "CLEARANCE_SLOT_REGION": 1
+              },
+              "routes_used": [
+                "sch",
+                "pcb"
+              ],
+              "routes_missing": [],
+              "routes_failed": []
+            },
+            "allowed_codes": [
+              "CLEARANCE_SLOT_REGION"
+            ],
+            "unexpected_codes": []
+          },
+          "remedy": "",
+          "code": null
+        }
+      ],
+      "summary": {
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "warn": 0
+      }
+    },
+    {
+      "sample": "lceda-555-min",
+      "workDir": "samples/lceda-555-min/work",
+      "spec": "spec/min.yaml",
+      "drcFiles": {
+        "sch": [
+          "samples/lceda-555-min/work/drc/drc-sch-raw.json"
+        ],
+        "pcb": [],
+        "unclassified": [
+          "samples/lceda-555-min/work/evidence/10-netlist-drc.json"
+        ]
+      },
+      "items": [
+        {
+          "id": "G5.1",
+          "title": "DRC 结果采集与归集",
+          "status": "pass",
+          "level": "pass",
+          "detail": "sch: 1 文件，error 0 / warning 1 / info 0（CHECKFLOATPIN×1）；pcb: skip（work 下没有 *drc*pcb*.json）；缺失路按 skip 处理，未当作 0",
+          "evidence": {
+            "sample": "lceda-555-min",
+            "routes": {
+              "sch": {
+                "status": "collected",
+                "files": [
+                  {
+                    "path": "samples/lceda-555-min/work/drc/drc-sch-raw.json",
+                    "sha256_16": "7d184ad6db9ade03",
+                    "hits": 1,
+                    "bySeverity": {
+                      "error": 0,
+                      "warning": 1,
+                      "info": 0
+                    },
+                    "byCode": {
+                      "error": {},
+                      "warning": {
+                        "CHECKFLOATPIN": 1
+                      },
+                      "info": {}
+                    }
+                  }
+                ],
+                "errors": [],
+                "bySeverity": {
+                  "error": 0,
+                  "warning": 1,
+                  "info": 0
+                },
+                "byCode": {
+                  "error": {},
+                  "warning": {
+                    "CHECKFLOATPIN": 1
+                  },
+                  "info": {}
+                },
+                "objectHits": {
+                  "CHECKFLOATPIN": 17
+                },
+                "violations": [
+                  {
+                    "severity": "warning",
+                    "code": "CHECKFLOATPIN",
+                    "objects": [
+                      "J1-B8",
+                      "J1-A5",
+                      "J1-B7",
+                      "J1-A6",
+                      "J1-A7",
+                      "J1-B6",
+                      "J1-A8",
+                      "J1-B5",
+                      "U2-1",
+                      "U2-2",
+                      "U2-7",
+                      "U2-6",
+                      "U1-2",
+                      "U1-4",
+                      "U1-5",
+                      "U1-6",
+                      "U1-7"
+                    ],
+                    "rawType": "warn",
+                    "file": "samples/lceda-555-min/work/drc/drc-sch-raw.json"
+                  }
+                ],
+                "unknownTypes": []
+              },
+              "pcb": {
+                "status": "skip",
+                "files": [],
+                "errors": [],
+                "bySeverity": {
+                  "error": 0,
+                  "warning": 0,
+                  "info": 0
+                },
+                "byCode": {
+                  "error": {},
+                  "warning": {},
+                  "info": {}
+                },
+                "objectHits": {},
+                "violations": [],
+                "unknownTypes": [],
+                "reason": "work 下没有 *drc*pcb*.json"
+              }
+            },
+            "totals": {
+              "error": 0,
+              "warning": 1,
+              "info": 0
+            },
+            "collectedRoutes": [
+              "sch"
+            ],
+            "missingRoutes": [
+              "pcb"
+            ],
+            "failedRoutes": []
+          },
+          "remedy": "",
+          "code": null
+        },
+        {
+          "id": "G5.2",
+          "title": "DRC 阈值判定",
+          "status": "pass",
+          "level": "pass",
+          "detail": "hard_errors 0 / max 1；warnings 1 / max 200；error codes：无；pcb 路缺失（skip，未计入）；未触发 allowed_codes",
+          "evidence": {
+            "sample": "lceda-555-min",
+            "spec": "spec/min.yaml",
+            "specLoaded": true,
+            "thresholds": {
+              "max_hard_errors": 1,
+              "allowed_codes": [
+                "CLEARANCE_SLOT_REGION"
+              ],
+              "max_warnings": 200
+            },
+            "observed": {
+              "hard_errors": 0,
+              "warnings": 1,
+              "infos": 0,
+              "errors_by_code": {},
+              "routes_used": [
+                "sch"
+              ],
+              "routes_missing": [
+                "pcb"
+              ],
+              "routes_failed": []
+            },
+            "allowed_codes": [
+              "CLEARANCE_SLOT_REGION"
+            ],
+            "unexpected_codes": []
+          },
+          "remedy": "",
+          "code": null
+        }
+      ],
+      "summary": {
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "warn": 0
+      }
+    }
+  ],
+  "summary": {
+    "pass": 4,
+    "fail": 0,
+    "skip": 0,
+    "warn": 0
+  },
+  "ok": true
+}

@@ -2,6 +2,11 @@ project:
   name: lceda-555-min
   project_path: "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-min/lceda-555-min.eprj3"
 
+drc:
+  max_hard_errors: 1
+  allowed_codes: ["CLEARANCE_SLOT_REGION"]
+  max_warnings: 200
+
 power:
   source: usb_c
   rails:

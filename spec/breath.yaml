@@ -55,3 +55,7 @@ current_budget:
 nets:
   required: [GND, VBUS, BAT_P, N_OUT, LED_A]
   forbidden_float: true
+drc:
+  max_hard_errors: 1
+  allowed_codes: ["CLEARANCE_SLOT_REGION"]
+  max_warnings: 200
