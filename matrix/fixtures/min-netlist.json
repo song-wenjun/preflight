@@ -1,0 +1,672 @@
+{
+    "version": "2.0.0",
+    "projectId": "0c5d9c6cb0f111b2e7e77dc0ce25caeefa2434e49238a74cea509fb085100380",
+    "components": {
+        "gge1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "fdfbe93c712423d4",
+                "Footprint": "2ea604bb59969175",
+                "PCB Layer": "Default",
+                "Symbol": "870ab040795202bb",
+                "Designator": "J1",
+                "Channel ID": "$1I2",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:16P;端口数量:1;额定电流 - 电源:5A;工作温度:-30℃~+80℃;",
+                "Name": "={Manufacturer Part}",
+                "Operating Temperature": "-30℃~+80℃",
+                "Length": "7.35mm",
+                "Connect-Disconnect Life": "1万次",
+                "Voltage Rating": "20V",
+                "Current Rating-Power": "5A",
+                "Number of Ports": "1",
+                "Number of Contacts": "16P",
+                "Mounting Type": "卧贴",
+                "Gender": "母",
+                "Protocol Standard": "-",
+                "Connector Type": "Type-C",
+                "3D Model Transform": "351.9678,311.023,0,180,0,0,0,-43.307,-33.465",
+                "3D Model Title": "USB-C_SMD-TYPE-C-31-M-12_1",
+                "3D Model": "2a22bb5af8894b85972aeeacf9cd92d0",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/TYPE-C-31-M-12/177331.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SMD",
+                "Manufacturer Part": "TYPE-C-31-M-12",
+                "Manufacturer": "韩国韩荣",
+                "Supplier Part": "C165948",
+                "LCSC Part Name": "Type-C 母 卧贴",
+                "Unique ID": "gge1",
+                "DeviceName": "TYPE-C-31-M-12",
+                "FootprintName": "USB-C_SMD-TYPE-C-31-M-12_1"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "EH",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "EH",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "EH",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "EH",
+                    "number": "4",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "A1B12": {
+                    "name": "GND",
+                    "number": "A1B12",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A1B12"
+                    }
+                },
+                "A4B9": {
+                    "name": "VBUS",
+                    "number": "A4B9",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A4B9"
+                    }
+                },
+                "B8": {
+                    "name": "SBU2",
+                    "number": "B8",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B8"
+                    }
+                },
+                "A5": {
+                    "name": "CC1",
+                    "number": "A5",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A5"
+                    }
+                },
+                "B7": {
+                    "name": "DN2",
+                    "number": "B7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B7"
+                    }
+                },
+                "A6": {
+                    "name": "DP1",
+                    "number": "A6",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A6"
+                    }
+                },
+                "A7": {
+                    "name": "DN1",
+                    "number": "A7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A7"
+                    }
+                },
+                "B6": {
+                    "name": "DP2",
+                    "number": "B6",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B6"
+                    }
+                },
+                "A8": {
+                    "name": "SBU1",
+                    "number": "A8",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "A8"
+                    }
+                },
+                "B5": {
+                    "name": "CC2",
+                    "number": "B5",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B5"
+                    }
+                },
+                "B4A9": {
+                    "name": "VBUS",
+                    "number": "B4A9",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B4A9"
+                    }
+                },
+                "B1A12": {
+                    "name": "GND",
+                    "number": "B1A12",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "B1A12"
+                    }
+                }
+            }
+        },
+        "gge2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "90b3460b7db316f7",
+                "Footprint": "4d3b29b73721c2f7",
+                "PCB Layer": "Default",
+                "Symbol": "9dbf1fd8d5162eef",
+                "Designator": "U2",
+                "Channel ID": "$1I3",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "工作电压:4V~8V;最大充电电流:1A;电池类型:锂电池;电池节数:1;",
+                "Name": "={Manufacturer Part}",
+                "Features": "恒压充电；恒流充电；自动再充电；充电终止；软启动；可编程充电电流；欠压锁定；涓流充电",
+                "Interface": "-",
+                "Balance Current": "-",
+                "Supply Current (Iq)": "2uA",
+                "0V Battery Charge": "-",
+                "Battery Temperature Detection": "支持",
+                "Operating Temperature": "-40℃~+85℃",
+                "Number of Cells": "1",
+                "Type of Battery": "锂电池",
+                "End-Off Voltage": "-",
+                "Charging Saturation Voltage": "4.2V",
+                "Charge Current - Max": "1A",
+                "Voltage - Supply": "4V~8V",
+                "The Chip Type": "充电芯片",
+                "3D Model Transform": "240.157,192.913,0,90,0,0,0,0,0",
+                "3D Model Title": "ESOP-8_L4.9-W3.9-H1.6-LS6.0-P1.27",
+                "3D Model": "d3e00daa36c445139c055a3b9efb85d2",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/TP4056-42-ESOP8/17264.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "ESOP-8",
+                "Manufacturer Part": "TP4056-42-ESOP8",
+                "Manufacturer": "TOPPOWER(南京拓微)",
+                "Supplier Part": "C16581",
+                "LCSC Part Name": "1A线性锂离子电池充电器",
+                "Unique ID": "gge2",
+                "DeviceName": "TP4056-42-ESOP8",
+                "FootprintName": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "TEMP",
+                    "number": "1",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "PROG",
+                    "number": "2",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "GND",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "VCC",
+                    "number": "4",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "BAT",
+                    "number": "5",
+                    "net": "BAT_P",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "STDBY#",
+                    "number": "6",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "CHRG#",
+                    "number": "7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "CE",
+                    "number": "8",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                },
+                "9": {
+                    "name": "EP",
+                    "number": "9",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "9"
+                    }
+                }
+            }
+        },
+        "gge3": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "71d725bbeb999bbc",
+                "Footprint": "2b54480d4a3bdb11",
+                "PCB Layer": "Default",
+                "Symbol": "8f184b9d996a05a5",
+                "Designator": "U1",
+                "Channel ID": "$1I4",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "TLC555 2.1MHz、250μA、低功耗计时器",
+                "Name": "={Manufacturer Part}",
+                "Features": "复位功能",
+                "Operating Temperature": "0℃~+70℃",
+                "Supply Current": "170uA",
+                "Output Current": "-",
+                "Voltage - Supply": "2V~15V",
+                "Timer Number": "1",
+                "3D Model Transform": "192.913,236.22,0,0,0,0,0,0,0",
+                "3D Model Title": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+                "3D Model": "a0552642c23948a584f046f4d7c959d4",
+                "Supplier": "LCSC",
+                "Datasheet": "https://www.ti.com/cn/lit/gpn/tlc555",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SOIC-8",
+                "Manufacturer Part": "TLC555CDR",
+                "Manufacturer": "TI(德州仪器)",
+                "Supplier Part": "C6986",
+                "LCSC Part Name": "单片计时电路",
+                "Unique ID": "gge3",
+                "DeviceName": "TLC555CDR",
+                "FootprintName": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "GND",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "TRIG",
+                    "number": "2",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "OUT",
+                    "number": "3",
+                    "net": "N_OUT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "RESET",
+                    "number": "4",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "CONT",
+                    "number": "5",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "THRES",
+                    "number": "6",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "DISCH",
+                    "number": "7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "VDD",
+                    "number": "8",
+                    "net": "BAT_P",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                }
+            }
+        },
+        "gge4": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "dc76d95cac8df1a3",
+                "Footprint": "e33a0b0f90c6583a",
+                "PCB Layer": "Default",
+                "Symbol": "636baeb192f17377",
+                "Designator": "R1",
+                "Channel ID": "$1I5",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "电阻类型:厚膜电阻;阻值:1kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+                "Name": "={Value}",
+                "Operating Temperature": "-55℃~+155℃",
+                "Temperature Coefficient": "±100ppm/℃",
+                "Voltage-Supply(Max)": "75V",
+                "Power(Watts)": "100mW",
+                "Tolerance": "±1%",
+                "Value": "1kΩ",
+                "Type": "厚膜电阻",
+                "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+                "3D Model Title": "R0603",
+                "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html",
+                "JLCPCB Part Class": "Basic Part",
+                "Supplier Footprint": "0603",
+                "Manufacturer Part": "0603WAF1001T5E",
+                "Manufacturer": "UNI-ROYAL(厚声)",
+                "Supplier Part": "C21190",
+                "LCSC Part Name": "1kΩ ±1% 100mW 厚膜电阻",
+                "Unique ID": "gge4",
+                "DeviceName": "0603WAF1001T5E",
+                "FootprintName": "R0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "N_OUT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "LED_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge5": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "32f911bbad115901",
+                "Footprint": "8fa24f170c1296d5",
+                "PCB Layer": "Default",
+                "Symbol": "83121ec38748f6e8",
+                "Designator": "D1",
+                "Channel ID": "$1I6",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "灯头类型:1.6mmx0.8mm方形灯头;发光颜色:红色;正向压降(Vf):1.8V~2.4V;功率:40mW;正向电流:20mA;波长:615nm~630nm;二极管配置:独立二极管;透镜颜色:无色透明透镜;色温:-;发光强度:300mcd;发光角度:120°;载带方式:-;工作温度:-40℃~+85℃;",
+                "Name": "={Manufacturer Part}",
+                "Operating Temperature": "-40℃~+85℃",
+                "Mounting Style": "-",
+                "Viewing Angle": "120°",
+                "Luminous Intensity": "300mcd",
+                "Color Temperature": "-",
+                "Lens Color": "无色透明透镜",
+                "Diode Configuration": "独立二极管",
+                "Peak Wavelength": "645nm",
+                "Wavelength - Dominant": "615nm~630nm",
+                "Forward Current": "20mA",
+                "Power(Watts)": "40mW",
+                "Voltage - Forward(Vf)": "1.8V~2.4V",
+                "Illumination Color": "红色",
+                "Lamp Holder Type": "1.6mmx0.8mm方形灯头",
+                "3D Model Transform": "63.7794,31.496,0,0,0,0,-4.528,0,0",
+                "3D Model Title": "LED0603_L1.6-W0.8-H0.6",
+                "3D Model": "866a33bb88064d05820867a448e6f5fc",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/KT-0603R/2659.html",
+                "JLCPCB Part Class": "Basic Part",
+                "Supplier Footprint": "0603",
+                "Manufacturer Part": "KT-0603R",
+                "Manufacturer": "KENTO",
+                "Supplier Part": "C2286",
+                "LCSC Part Name": "0603 红灯 高亮",
+                "Unique ID": "gge5",
+                "DeviceName": "KT-0603R",
+                "FootprintName": "LED-SMD_L1.6-W0.8-R-RD"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "A",
+                    "number": "1",
+                    "net": "LED_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "K",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        }
+    },
+    "designRule": {
+        "trackPhysics": {
+            "copperThickness1oz": {
+                "name": "copperThickness1oz",
+                "isDefault": true,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.127,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            },
+            "copperThickness2oz": {
+                "name": "copperThickness2oz",
+                "isDefault": false,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.203,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            }
+        },
+        "netRule": {
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VBUS": {
+                "net": "VBUS",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "BAT_P": {
+                "net": "BAT_P",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "N_OUT": {
+                "net": "N_OUT",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "LED_A": {
+                "net": "LED_A",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            }
+        }
+    },
+    "differentialPair": {},
+    "netClass": {},
+    "equalLengthNetGroup": {},
+    "differentialPairGroups": {}
+}

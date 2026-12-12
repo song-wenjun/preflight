@@ -1,0 +1,30 @@
+# 交接卡（电脑端 · preflight）
+
+读完这一页再动手。仓库 https://github.com/song-wenjun/preflight
+
+## 现状
+- G1 意图闸：R1–R6 全实现，R2 双通道（引脚差集 + DRC 交叉校验）
+- G0 环境闸：第一批 6 判据 / 7 项 + G0.5 改造 + G0.6 绑定 + G0.9 卫生 + G0.10 可重开
+- selftest 指纹 6 件：netlist/drc/attrs/pinmap/pinmanifest/spec
+- 样本 min（6 红）/ breath（1 红，R4 低电不导通，真缺陷，不许修）
+
+## 下一步
+G0.7 工程已落盘（磁盘 + getPersistState 双证）
+G0.8 无并行写盘（锁 + 进程检查）
+两项一起做，都要碰工程目录。
+
+## 必须记住
+- mode query 返回 HALF_OFFLINE（大写）
+- session.path 只在 open --path 后有值；createProject 不绑会话
+- getPersistState 查“打开着的工程写没写盘”，不是“磁盘上有没有”
+- CLI 中文输出是 GBK 误读，属显示层；一律 UTF-8 严格解码
+- 悬空脚不在网表里，R2 靠 pin_manifest + DRC 交叉
+- close --destroy 留墓碑，abort 才移除；abort 仅限 opened_by_gate + origin=cli + headless
+
+## 禁忌
+1. 不改 config.json
+2. 不改 lceda-555-breath / min，不往 samples 写
+3. 不导出 Gerber / 制造 BOM / 贴装 / 钢网；不下单不付费
+4. 不直改磁盘上的 .eprj3，改动一律 invoke
+5. 缺数据报 missing_data，不放宽判据
+6. 改 gate.py 前先过 --selftest

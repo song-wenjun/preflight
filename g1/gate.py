@@ -231,7 +231,30 @@ def lookup_attr(by_lcsc, by_mpn, mpn):
     return None
 
 
+
+def parse_netlist_json(text):
+    """EDA JSON netlist (sch_Netlist.getNetlist) -> (comps, nets, pin_net)."""
+    data = json.loads(text)
+    comps, nets, pin_net = {}, {}, {}
+    for uid, c in (data.get("components") or {}).items():
+        pr = c.get("props") or {}
+        ref = pr.get("Designator") or c.get("designator") or uid
+        comps[ref] = {"ref": ref,
+                      "footprint": pr.get("Footprint") or "",
+                      "mpn": pr.get("Manufacturer Part") or pr.get("Device") or ""}
+        for _k, pin in (c.get("pinInfoMap") or {}).items():
+            num = str(pin.get("number") or _k or "").strip()
+            net = (pin.get("net") or "").strip()
+            if not num or not net:
+                continue
+            pin_net[(ref, num)] = net
+            nets.setdefault(net, []).append((ref, num))
+    return comps, nets, pin_net
+
+
 def parse_netlist(text):
+    if text.lstrip().startswith("{"):
+        return parse_netlist_json(text)
     comps = {}
     for m in re.finditer(
         r"DESIGNATOR\s*\r?\n(\S+)\s*\r?\nFOOTPRINT\s*\r?\n(\S+)\s*\r?\nPARTTYPE\s*\r?\n(\S+)",

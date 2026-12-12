@@ -14,12 +14,12 @@
   ],
   "warn_channel": true,
   "sample": "_baseline",
-  "generated_at": "2026-12-10T22:30:58+08:00",
+  "generated_at": "2026-12-12T17:05:09+08:00",
   "inputs": {
     "spec": {
       "path": "D:\\preflight-repo\\spec\\breath.yaml",
-      "sha256_16": "8b3453ab5ad8adb8",
-      "fingerprint": "7208ddf5ac558a8a"
+      "sha256_16": "f9fd87454ba58a1b",
+      "fingerprint": "fb914760e0210a22"
     },
     "netlist": {
       "path": "D:\\preflight-repo\\out\\_mut\\_baseline\\net.net",

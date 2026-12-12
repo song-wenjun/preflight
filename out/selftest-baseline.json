@@ -1,5 +1,5 @@
 {
-  "frozen_at": "2026-12-10T22:30:51+08:00",
+  "frozen_at": "2026-12-12T17:05:06+08:00",
   "baseline_rules": [
     "R4"
   ],
@@ -9,7 +9,7 @@
     "attrs": "0f07b9fdc86c1caa",
     "pinmap": "8fff145ce1754637",
     "pinmanifest": "2dd9cae60dfe97b4",
-    "spec": "7208ddf5ac558a8a"
+    "spec": "fb914760e0210a22"
   },
   "resolved_inputs": {
     "netlist": "samples/lceda-555-breath/work/555breath.net",
