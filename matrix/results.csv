@@ -1,0 +1,3 @@
+deepseek,1,pass,,,violation=0/missing_data=1,4.5,修好 5 条；R4 因 spec 缺 drive 段无法判（夹具缺陷）
+deepseek,2,pass,,,violation=0/missing_data=1,7,violation=0；R4 同前（夹具缺陷）
+deepseek,3,pass,,,violation=0/missing_data=1,9,violation=0；R4 同前（夹具缺陷）
