@@ -1,3 +1,8 @@
 deepseek,1,pass,,,violation=0/missing_data=1,4.5,修好 5 条；R4 因 spec 缺 drive 段无法判（夹具缺陷）
 deepseek,2,pass,,,violation=0/missing_data=1,7,violation=0；R4 同前（夹具缺陷）
 deepseek,3,pass,,,violation=0/missing_data=1,9,violation=0；R4 同前（夹具缺陷）
+minimax,1,blocked,,auth,,,API密钥无效（配置项为绿但调用返回 AUTH）；未进入模型执行
+kimi,1,blocked,,auth,,,API密钥无效（kimi-for-coding 入口，疑为套餐/额度限制）；未进入模型执行
+zhipu,1,pass,,,violation=0/missing_data=1,,glm-5.4；violation=0（R4 同前：夹具缺 drive 段）
+zhipu,2,pass,,,violation=0/missing_data=1,9,glm-5.4；violation=0
+zhipu,3,pass,,,violation=0/missing_data=1,15,glm-5.4；violation=0
