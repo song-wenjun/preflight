@@ -14,3 +14,4 @@ kimi,2,blocked,,rate_limit,,,kimi-k3.1-pro RPM=3£¬agent Ñ­»·±ØÈ»×²ÏŞÁ÷£»run1 ÔøÍ
 qwen,1,blocked,,malformed,,,qwen-plus-character ¹¤¾ßµ÷ÓÃ JSON Ëğ»µ£¨MALFORMED_RESPONSE£©£»×Ô¶¯´Ó qwen3-max ½µ¼¶¶øÀ´£¬¹¤³ÌÎ´¸Ä¶¯
 qwen,2,fail,,no_action,,,±¨¸æÍê±Ïµ«¹¤³ÌÎ´¸Ä¶¯£¨µ¼³öÍø±í 24601 = Ô­Ê¼´óĞ¡£©£¬ÁùÌõ¹æÔòÈ«ºì
 qwen,2,fail,,api_guess,,,Æ¾¼ÇÒä²Â½Ó¿Ú£¨sch_SourcePrimitiveComponent.getAll / sch_Document.open ¾ù²»´æÔÚ£©£¬Î´²é doc api£»¹¤³ÌÎ´¸Ä¶¯
+qwen,3,fail,,no_action,,,¸ø³ö doc api ÌáÊ¾ºóÈÔÎ´¶¯ÊÖ£».esch2 ĞŞ¸ÄÊ±¼äÎ´±ä£¬×ÔÅÜÅĞ¶¨ 6 ºì
