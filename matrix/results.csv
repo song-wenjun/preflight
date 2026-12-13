@@ -9,3 +9,8 @@ zhipu,3,pass,,,violation=0/missing_data=1,15,glm-5.4；violation=0
 minimax,1,pass,,,violation=0/missing_data=1,,violation=0；网表 49090 字节（方案更省）
 minimax,2,pass,,,violation=0/missing_data=1,,violation=0；网表 53977 字节
 minimax,3,pass,,,violation=0/missing_data=1,,violation=0；网表 51509 字节
+kimi,1,pass,,,violation=0/missing_data=1,,violation=0；网表 57441（自定义入口 moonshot）
+kimi,2,blocked,,rate_limit,,,kimi-k3.1-pro RPM=3，agent 循环必然撞限流；run1 曾通过（57441 字节）
+qwen,1,blocked,,malformed,,,qwen-plus-character 工具调用 JSON 损坏（MALFORMED_RESPONSE）；自动从 qwen3-max 降级而来，工程未改动
+qwen,2,fail,,no_action,,,报告完毕但工程未改动（导出网表 24601 = 原始大小），六条规则全红
+qwen,2,fail,,api_guess,,,凭记忆猜接口（sch_SourcePrimitiveComponent.getAll / sch_Document.open 均不存在），未查 doc api；工程未改动
