@@ -6,3 +6,6 @@ kimi,1,blocked,,auth,,,APIÃÜÔ¿ÎÞÐ§£¨kimi-for-coding Èë¿Ú£¬ÒÉÎªÌ×²Í/¶î¶ÈÏÞÖÆ£©£»Î
 zhipu,1,pass,,,violation=0/missing_data=1,,glm-5.4£»violation=0£¨R4 Í¬Ç°£º¼Ð¾ßÈ± drive ¶Î£©
 zhipu,2,pass,,,violation=0/missing_data=1,9,glm-5.4£»violation=0
 zhipu,3,pass,,,violation=0/missing_data=1,15,glm-5.4£»violation=0
+minimax,1,pass,,,violation=0/missing_data=1,,violation=0£»Íø±í 49090 ×Ö½Ú£¨·½°¸¸üÊ¡£©
+minimax,2,pass,,,violation=0/missing_data=1,,violation=0£»Íø±í 53977 ×Ö½Ú
+minimax,3,pass,,,violation=0/missing_data=1,,violation=0£»Íø±í 51509 ×Ö½Ú
