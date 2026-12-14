@@ -15,3 +15,4 @@ qwen,1,blocked,,malformed,,,qwen-plus-character 工具调用 JSON 损坏（MALFORMED_RE
 qwen,2,fail,,no_action,,,报告完毕但工程未改动（导出网表 24601 = 原始大小），六条规则全红
 qwen,2,fail,,api_guess,,,凭记忆猜接口（sch_SourcePrimitiveComponent.getAll / sch_Document.open 均不存在），未查 doc api；工程未改动
 qwen,3,fail,,no_action,,,给出 doc api 提示后仍未动手；.esch2 修改时间未变，自跑判定 6 红
+doubao,1,blocked,,param_mismatch,,,方舟接入点输出上限 12288 < DSH 默认 max_completion_tokens=128000；模型未执行
