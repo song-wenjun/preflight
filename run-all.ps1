@@ -91,6 +91,116 @@ function Read-JsonFile {
   }
 }
 
+# Copy one sample to a staging dir and verify every file by SHA256 against the
+# source. Any unreadable file or mismatch leaves verified=false; G6 then refuses
+# to run on a snapshot that is not proven identical to the repo sample.
+function New-SampleSnapshot {
+  param([string]$SrcDir, [string]$StageSample)
+  $snap = [ordered]@{
+    taken_at = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz')
+    source = $SrcDir
+    staged = $StageSample
+    verified = $false
+    file_count = 0
+    files = @()
+    mismatches = @()
+    error = $null
+    recovery = $null
+  }
+  try {
+    $parent = Split-Path -Parent $StageSample
+    if (-not (Test-Path -LiteralPath $parent -PathType Container)) {
+      New-Item -ItemType Directory -Path $parent -Force | Out-Null
+    }
+    if (Test-Path -LiteralPath $StageSample) {
+      Remove-Item -LiteralPath $StageSample -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    Copy-Item -LiteralPath $SrcDir -Destination $StageSample -Recurse -Force
+
+    $srcFiles = @(Get-ChildItem -LiteralPath $SrcDir -Recurse -File -Force)
+    $dstFiles = @(Get-ChildItem -LiteralPath $StageSample -Recurse -File -Force)
+    $manifest = @()
+    $bad = @()
+    if ($srcFiles.Count -ne $dstFiles.Count) {
+      $bad += [ordered]@{ path = '(tree)'; reason = 'file count mismatch' }
+    }
+    foreach ($f in $srcFiles) {
+      $rel = ($f.FullName.Substring($SrcDir.Length) -replace '^[\\/]+', '')
+      $dstFile = Join-Path $StageSample $rel
+      if (-not (Test-File $dstFile)) {
+        $bad += [ordered]@{ path = $rel; reason = 'missing in snapshot' }
+        continue
+      }
+      $h1 = ''
+      $h2 = ''
+      try {
+        $h1 = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash
+        $h2 = (Get-FileHash -LiteralPath $dstFile -Algorithm SHA256).Hash
+      } catch {
+        $bad += [ordered]@{ path = $rel; reason = $_.Exception.Message }
+        continue
+      }
+      if ($h1 -ne $h2) {
+        $bad += [ordered]@{ path = $rel; reason = 'sha256 mismatch'; source = $h1; snapshot = $h2 }
+      } else {
+        $manifest += [ordered]@{ path = $rel; bytes = $f.Length; sha256 = $h1 }
+      }
+    }
+    $snap.files = $manifest
+    $snap.file_count = $manifest.Count
+    $snap.mismatches = $bad
+    if ($bad.Count -eq 0 -and $srcFiles.Count -gt 0) {
+      $snap.verified = $true
+    } else {
+      $snap.error = 'snapshot verification failed'
+    }
+  } catch {
+    $snap.error = $_.Exception.Message
+  }
+  return $snap
+}
+
+function Get-LockedFiles {
+  param([string]$Dir)
+  $locked = @()
+  foreach ($f in @(Get-ChildItem -LiteralPath $Dir -Recurse -File -Force)) {
+    try {
+      $h = [System.IO.File]::Open($f.FullName, 'Open', 'Read', 'Read')
+      $h.Close()
+    } catch {
+      $locked += $f.FullName
+    }
+  }
+  return $locked
+}
+
+# Number of alive origin=user sessions, or -1 when the list cannot be read.
+function Get-AliveUserSessions {
+  try {
+    $text = (& lceda-pro session list 2>&1 | Out-String)
+  } catch {
+    return -1
+  }
+  if ([string]::IsNullOrWhiteSpace($text)) { return -1 }
+  $n = 0
+  foreach ($m in [regex]::Matches($text, '\{[^{}]*\}')) {
+    if ($m.Value -match '"origin"\s*:\s*"user"' -and $m.Value -match '"status"\s*:\s*"alive"') {
+      $n++
+    }
+  }
+  return $n
+}
+
+function Stop-Editor {
+  $sw = [System.Diagnostics.Stopwatch]::StartNew()
+  try { & lceda-pro stop *> $null } catch { }
+  for ($i = 0; $i -lt 40; $i++) {
+    if (@(Get-Process lceda-pro -ErrorAction SilentlyContinue).Count -eq 0) { break }
+    Start-Sleep -Milliseconds 250
+  }
+  return [int]$sw.ElapsedMilliseconds
+}
+
 function New-Row {
   param(
     [string]$Id,
@@ -237,67 +347,22 @@ if (Test-File $pinManifest) {
 }
 
 # --------------------------------------------------------- sample snapshot
-# G5 opens samples/<sample> headless and the editor keeps a lock on
-# eprj3-intro.md after session close --destroy. Snapshot the sample before any
-# gate runs and let G6 copy this byte-verified snapshot instead of the live
-# directory. Every file is checked against the source; a mismatch fails G6.
+# G5 opens samples/<sample> headless and the editor can keep a lock on
+# eprj3-intro.md even after session close --destroy (server-level project cache).
+# Snapshot the sample before G1/G5 and let G6 copy this byte-verified snapshot.
+# Every file is checked against the source; a mismatch fails G6. If files are
+# locked at run start, retry after G0 (read-only) once the editor can be stopped.
 $stageRoot = Join-Path $env:TEMP ('run-all-snapshot-' + [guid]::NewGuid().ToString('N'))
 $stageSample = Join-Path (Join-Path $stageRoot 'samples') $Sample
-$snapshot = [ordered]@{
-  taken_at = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz')
-  source = $sampleDir
-  staged = $stageSample
-  verified = $false
-  file_count = 0
-  files = @()
-  mismatches = @()
-  error = $null
-}
-try {
-  New-Item -ItemType Directory -Path (Join-Path $stageRoot 'samples') -Force | Out-Null
-  Copy-Item -LiteralPath $sampleDir -Destination $stageSample -Recurse -Force
-  $srcFiles = @(Get-ChildItem -LiteralPath $sampleDir -Recurse -File -Force)
-  $dstFiles = @(Get-ChildItem -LiteralPath $stageSample -Recurse -File -Force)
-  $manifest = @()
-  $bad = @()
-  if ($srcFiles.Count -ne $dstFiles.Count) {
-    $bad += [ordered]@{ path = '(tree)'; reason = 'file count mismatch' }
-  }
-  foreach ($f in $srcFiles) {
-    $rel = ($f.FullName.Substring($sampleDir.Length) -replace '^[\\/]+', '')
-    $dstFile = Join-Path $stageSample $rel
-    if (-not (Test-File $dstFile)) {
-      $bad += [ordered]@{ path = $rel; reason = 'missing in snapshot' }
-      continue
-    }
-    $h1 = ''
-    $h2 = ''
-    try {
-      $h1 = (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash
-      $h2 = (Get-FileHash -LiteralPath $dstFile -Algorithm SHA256).Hash
-    } catch {
-      $bad += [ordered]@{ path = $rel; reason = $_.Exception.Message }
-      continue
-    }
-    if ($h1 -ne $h2) {
-      $bad += [ordered]@{ path = $rel; reason = 'sha256 mismatch'; source = $h1; snapshot = $h2 }
-    } else {
-      $manifest += [ordered]@{ path = $rel; bytes = $f.Length; sha256 = $h1 }
-    }
-  }
-  $snapshot.files = $manifest
-  $snapshot.file_count = $manifest.Count
-  $snapshot.mismatches = $bad
-  if ($bad.Count -eq 0 -and $srcFiles.Count -gt 0) {
-    $snapshot.verified = $true
-  } else {
-    $snapshot.error = 'snapshot verification failed'
-  }
-} catch {
-  $snapshot.error = $_.Exception.Message
+$snapshot = New-SampleSnapshot -SrcDir $sampleDir -StageSample $stageSample
+$snapshotLockedAtStart = @()
+if (-not $snapshot.verified) {
+  $snapshotLockedAtStart = @(Get-LockedFiles -Dir $sampleDir)
 }
 if ($snapshot.verified) {
-  Write-Output ('snapshot    : ' + $snapshot.file_count + ' files verified at run start')
+  Write-Output ('snapshot    : ' + $snapshot.file_count + ' files verified')
+} elseif ($snapshotLockedAtStart.Count -gt 0) {
+  Write-Output ('snapshot    : ' + $snapshotLockedAtStart.Count + ' file(s) locked at run start; retry after G0')
 } else {
   Write-Output ('snapshot    : FAILED (' + $snapshot.error + '); G6 will not run')
 }
@@ -346,6 +411,46 @@ try {
   }
 } catch {
   $rows += New-Row 'G0' 'global' 0 1 0 $g0Exit $false ('error: ' + $_.Exception.Message) $g0LogRel
+}
+
+# Snapshot retry after G0. G0 is read-only, so the sample content is unchanged.
+# Stop the editor only when files are locked AND no origin=user session is
+# alive; a user session is never closed by this script.
+if (-not $snapshot.verified -and $snapshotLockedAtStart.Count -gt 0) {
+  $userAlive = Get-AliveUserSessions
+  if ($userAlive -eq 0) {
+    Write-Output ('snapshot    : no live user session; stopping editor to release the lock')
+    $stopMs = Stop-Editor
+    $stillLocked = @(Get-LockedFiles -Dir $sampleDir)
+    $snapshot = New-SampleSnapshot -SrcDir $sampleDir -StageSample $stageSample
+    $snapshot.recovery = [ordered]@{
+      reason = 'sample files locked at run start'
+      locked_files = $snapshotLockedAtStart
+      user_sessions_alive = 0
+      action = 'lceda-pro stop'
+      stop_ms = $stopMs
+      locked_after_stop = $stillLocked.Count
+      verified_after_retry = [bool]$snapshot.verified
+    }
+    if ($snapshot.verified) {
+      Write-Output ('snapshot    : ' + $snapshot.file_count + ' files verified after stopping the editor (' + $stopMs + ' ms)')
+    } else {
+      Write-Output ('snapshot    : still FAILED after stop (' + $snapshot.error + '); G6 will not run')
+    }
+  } else {
+    $why = 'origin=user session alive'
+    if ($userAlive -lt 0) { $why = 'session list unreadable' }
+    $snapshot.recovery = [ordered]@{
+      reason = 'sample files locked at run start'
+      locked_files = $snapshotLockedAtStart
+      user_sessions_alive = $userAlive
+      action = 'none'
+      verified_after_retry = $false
+    }
+    $snapshot.error = 'sample locked and ' + $why + '; refusing to stop the editor'
+    Write-Output ('snapshot    : locked and ' + $why + '; not stopping the editor')
+    Write-Output ('snapshot    : FAILED (' + $snapshot.error + '); G6 will not run')
+  }
 }
 
 # -------------------------------------------------------------------- G1
@@ -540,7 +645,7 @@ foreach ($r in $rows) {
   Write-Output ('{0,-5}{1,-9}{2,5}{3,6}{4,6}{5,6}  {6,-8}{7}' -f $r.Id, $r.Scope, $r.Pass, $r.Fail, $r.Skip, $r.Exit, $verdict, $r.Metrics)
 }
 Write-Output ''
-Write-Output 'note: G6 verifies the byte-verified snapshot taken at run start (hash manifest in out/run-all.json snapshot.files), not the live sample dir.'
+Write-Output 'note: G6 verifies the SHA256-verified sample snapshot (taken before G1/G5; G0 is read-only), not the live sample dir. Manifest: out/run-all.json snapshot.files.'
 Write-Output ('json: ' + $runAllJson)
 if ($allPass) {
   Write-Output 'RESULT: PASS (exit 0)'

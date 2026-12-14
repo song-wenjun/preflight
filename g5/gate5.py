@@ -780,7 +780,12 @@ def collect_pcb_snapshot(client, project_path):
         return res
     finally:
         if sid:
-            _run([client, "session", "close", "--session", sid, "--destroy"], 120)
+            # sid was opened by this function with --headless, so origin=cli + headless=true.
+            # abort is the strongest session teardown. NOTE (tested 2026-12-14): neither
+            # close --destroy nor abort releases the server-level lock on
+            # samples/<sample>/eprj3-intro.md; the lock lives in the lceda-pro server
+            # process. run-all therefore takes a verified snapshot before G5.
+            _run([client, "session", "abort", "--session", sid], 120)
         try:
             os.remove(js_path)
         except OSError:

@@ -1,7 +1,7 @@
 {
   "gate": "G0",
   "batch": "first-readonly",
-  "generated_at": "2026-12-14T17:33:22+08:00",
+  "generated_at": "2026-12-14T17:40:37+08:00",
   "root": "D:\\preflight-repo",
   "expect_root": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects",
   "project_path": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3",
@@ -44,7 +44,7 @@
           "doctor"
         ],
         "exit": 0,
-        "stdout": "{\"ok\":true,\"value\":{\"endpoint\":\"JLCEDAPro671f1d50\",\"connected\":true,\"bridgeVersion\":\"4.1.128.eafc08c8\",\"versionMatch\":true,\"resultChannel\":null},\"logs\":[],\"durationMs\":49}",
+        "stdout": "{\"ok\":true,\"value\":{\"endpoint\":\"JLCEDAPro671f1d50\",\"connected\":true,\"bridgeVersion\":\"4.1.128.eafc08c8\",\"versionMatch\":true,\"resultChannel\":null},\"logs\":[],\"durationMs\":55}",
         "stderr": "",
         "decode_ok": true,
         "decode_why": ""
@@ -64,7 +64,7 @@
           "query"
         ],
         "exit": 0,
-        "stdout": "{\"ok\":true,\"value\":{\"mode\":\"HALF_OFFLINE\"},\"logs\":[],\"durationMs\":1}",
+        "stdout": "{\"ok\":true,\"value\":{\"mode\":\"HALF_OFFLINE\"},\"logs\":[],\"durationMs\":0}",
         "decode_ok": true
       },
       "remedy": ""
@@ -109,10 +109,10 @@
       "title": "工程根",
       "status": "pass",
       "level": "pass",
-      "detail": "工程根包含期望值：D:/Users/宋文峻/Documents/LCEDA-Pro/projects（临时会话 8dace76c-f976-49c4-b63a-4dae41a4bda1）",
+      "detail": "工程根包含期望值：D:/Users/宋文峻/Documents/LCEDA-Pro/projects（临时会话 e5d484b8-c1f8-41ad-b5a3-e8e603b7a567）",
       "evidence": {
         "opened_by_gate": true,
-        "sessionId": "8dace76c-f976-49c4-b63a-4dae41a4bda1",
+        "sessionId": "e5d484b8-c1f8-41ad-b5a3-e8e603b7a567",
         "teardown": {
           "action": "abort",
           "removed_from_list": true,
@@ -122,13 +122,13 @@
             "headless_is_true": true
           },
           "session": {
-            "sessionId": "8dace76c-f976-49c4-b63a-4dae41a4bda1",
-            "renderId": 2,
+            "sessionId": "e5d484b8-c1f8-41ad-b5a3-e8e603b7a567",
+            "renderId": 4,
             "status": "alive",
             "headless": true,
             "origin": "cli",
             "path": null,
-            "title": "JLCEDA Pro"
+            "title": "嘉立创EDA(专业版) - V4.1.128"
           }
         },
         "expected": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects",
@@ -138,7 +138,7 @@
         ],
         "decode_ok": true,
         "gate_sessions": [
-          "8dace76c-f976-49c4-b63a-4dae41a4bda1"
+          "e5d484b8-c1f8-41ad-b5a3-e8e603b7a567"
         ]
       },
       "remedy": ""
@@ -148,7 +148,7 @@
       "title": "会话绑定",
       "status": "pass",
       "level": "pass",
-      "detail": "会话 63d3e2cb-496d-4b82-ba36-539e788ebb07 绑定到 D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3，status=alive",
+      "detail": "会话 d954f1ea-a4a2-47cc-b7aa-9021ec4d4c49 绑定到 D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3，status=alive",
       "evidence": {
         "argv": [
           "D:\\lceda-pro\\lceda-pro.EXE",
@@ -158,12 +158,12 @@
           "--headless",
           "true"
         ],
-        "open_stdout_raw": "{\"ok\":true,\"value\":{\"sessionId\":\"63d3e2cb-496d-4b82-ba36-539e788ebb07\",\"renderId\":3,\"path\":\"D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3\",\"headless\":true},\"logs\":[],\"durationMs\":456}",
+        "open_stdout_raw": "{\"ok\":true,\"value\":{\"sessionId\":\"d954f1ea-a4a2-47cc-b7aa-9021ec4d4c49\",\"renderId\":5,\"path\":\"D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3\",\"headless\":true},\"logs\":[],\"durationMs\":441}",
         "decode_ok": true,
         "decode_why": "",
         "session": {
-          "sessionId": "63d3e2cb-496d-4b82-ba36-539e788ebb07",
-          "renderId": 3,
+          "sessionId": "d954f1ea-a4a2-47cc-b7aa-9021ec4d4c49",
+          "renderId": 5,
           "status": "alive",
           "headless": true,
           "origin": "cli",
@@ -182,8 +182,8 @@
             "headless_is_true": true
           },
           "session": {
-            "sessionId": "63d3e2cb-496d-4b82-ba36-539e788ebb07",
-            "renderId": 3,
+            "sessionId": "d954f1ea-a4a2-47cc-b7aa-9021ec4d4c49",
+            "renderId": 5,
             "status": "alive",
             "headless": true,
             "origin": "cli",
@@ -229,7 +229,7 @@
         ],
         "diskProof": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3 存在；清单 lceda-555-breath.eprj3(2491)，共 2491 字节",
         "sessions": {
-          "raw": "{\"ok\":true,\"value\":[{\"sessionId\":\"2a7253da-c320-4555-b883-807a29df3380\",\"renderId\":1,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":\"C:\\\\Users\\\\宋文峻\\\\AppData\\\\Local\\\\Temp\\\\g6-173030\\\\lceda-555-breath.eprj3\",\"title\":null}],\"logs\":[],\"durationMs\":0}",
+          "raw": "{\"ok\":true,\"value\":[{\"sessionId\":\"18cc9a18-3794-40fc-ba9e-fafbf301bd4b\",\"renderId\":3,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":\"C:\\\\Users\\\\宋文峻\\\\AppData\\\\Local\\\\Temp\\\\g6-174013\\\\lceda-555-breath.eprj3\",\"title\":null}],\"logs\":[],\"durationMs\":0}",
           "decode_ok": true,
           "decode_why": "",
           "parsed": true,
@@ -256,8 +256,8 @@
         "holderAgeSeconds": null,
         "rawLock": null,
         "content": {
-          "pid": 6460,
-          "at": "2026-12-14T17:33:21+08:00",
+          "pid": 45524,
+          "at": "2026-12-14T17:40:36+08:00",
           "projectPath": "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3",
           "tool": "preflight/g0/gate0.py",
           "ttlSeconds": 1800
@@ -292,7 +292,7 @@
           "list"
         ],
         "exit": 0,
-        "raw": "{\"ok\":true,\"value\":[{\"sessionId\":\"2a7253da-c320-4555-b883-807a29df3380\",\"renderId\":1,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":\"C:\\\\Users\\\\宋文峻\\\\AppData\\\\Local\\\\Temp\\\\g6-173030\\\\lceda-555-breath.eprj3\",\"title\":null}],\"logs\":[],\"durationMs\":0}",
+        "raw": "{\"ok\":true,\"value\":[{\"sessionId\":\"18cc9a18-3794-40fc-ba9e-fafbf301bd4b\",\"renderId\":3,\"status\":\"closed\",\"headless\":true,\"origin\":\"cli\",\"path\":\"C:\\\\Users\\\\宋文峻\\\\AppData\\\\Local\\\\Temp\\\\g6-174013\\\\lceda-555-breath.eprj3\",\"title\":null}],\"logs\":[],\"durationMs\":0}",
         "decode_ok": true,
         "decode_why": "",
         "counts": {
@@ -305,8 +305,8 @@
         },
         "cli_sessions": [
           {
-            "sessionId": "2a7253da-c320-4555-b883-807a29df3380",
-            "renderId": 1,
+            "sessionId": "18cc9a18-3794-40fc-ba9e-fafbf301bd4b",
+            "renderId": 3,
             "headless": true,
             "status": "closed"
           }
@@ -322,35 +322,35 @@
       "level": "warn",
       "detail": "重开方式不确定（父进程为 WmiPrvSE.exe（非 explorer.exe，可能由守护进程拉起）），G6 只能用 session close + open --path，不能靠杀进程",
       "evidence": {
-        "ps_stdout": "[{\"pid\":38564,\"ppid\":31556,\"parent\":\"WmiPrvSE.exe\"},{\"pid\":2328,\"ppid\":38564,\"parent\":\"lceda-pro.exe\"},{\"pid\":47336,\"ppid\":38564,\"parent\":\"lceda-pro.exe\"},{\"pid\":47872,\"ppid\":38564,\"parent\":\"lceda-pro.exe\"},{\"pid\":46748,\"ppid\":38564,\"parent\":\"lceda-pro.exe\"}]",
+        "ps_stdout": "[{\"pid\":47256,\"ppid\":42024,\"parent\":\"WmiPrvSE.exe\"},{\"pid\":39776,\"ppid\":47256,\"parent\":\"lceda-pro.exe\"},{\"pid\":9664,\"ppid\":47256,\"parent\":\"lceda-pro.exe\"},{\"pid\":46484,\"ppid\":47256,\"parent\":\"lceda-pro.exe\"},{\"pid\":29608,\"ppid\":47256,\"parent\":\"lceda-pro.exe\"}]",
         "ps_stderr": "",
         "argv": [
           "Get-CimInstance Win32_Process -Filter \"Name='lceda-pro.exe'\""
         ],
         "processes": [
           {
-            "pid": 38564,
-            "ppid": 31556,
+            "pid": 47256,
+            "ppid": 42024,
             "parent": "WmiPrvSE.exe"
           },
           {
-            "pid": 2328,
-            "ppid": 38564,
+            "pid": 39776,
+            "ppid": 47256,
             "parent": "lceda-pro.exe"
           },
           {
-            "pid": 47336,
-            "ppid": 38564,
+            "pid": 9664,
+            "ppid": 47256,
             "parent": "lceda-pro.exe"
           },
           {
-            "pid": 47872,
-            "ppid": 38564,
+            "pid": 46484,
+            "ppid": 47256,
             "parent": "lceda-pro.exe"
           },
           {
-            "pid": 46748,
-            "ppid": 38564,
+            "pid": 29608,
+            "ppid": 47256,
             "parent": "lceda-pro.exe"
           }
         ],

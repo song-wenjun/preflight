@@ -2,7 +2,7 @@
   "gate": "G5",
   "version": "1",
   "batch": "drc+pcb-g51-g54",
-  "generated_at": "2026-12-14T17:33:44+08:00",
+  "generated_at": "2026-12-14T17:42:14+08:00",
   "root": "D:\\preflight-repo",
   "client": "D:\\lceda-pro\\lceda-pro.EXE",
   "samples": [
@@ -14,7 +14,7 @@
       "pcbProbe": {
         "ok": true,
         "error": null,
-        "sessionId": "3dc9664b-adbf-4425-a57b-d4bb9b4e3f3f"
+        "sessionId": "7851c66e-a0ec-4ba1-ad18-b078c11dbd02"
       },
       "netlist": "samples/lceda-555-breath/work/555breath.net",
       "drcFiles": {
@@ -310,7 +310,7 @@
       "pcbProbe": {
         "ok": true,
         "error": null,
-        "sessionId": "5744d00e-040a-4577-97f3-cd7f358f2573"
+        "sessionId": "de38c0bb-8b5a-4e55-ba14-de4a53f45d61"
       },
       "netlist": "samples/lceda-555-min/work/netlist/min-555.net",
       "drcFiles": {
@@ -485,7 +485,7 @@
             "pcbUuid": "22b753b823750af0",
             "padApiCount": 0,
             "treeReady": true,
-            "probeRaw": "\r\n{\"ok\":true,\"value\":{\"ok\":true,\"pcbUuid\":\"22b753b823750af0\",\"treeReady\":true,\"pours\":[],\"outlines\":[],\"components\":[],\"padApiCount\":0},\"logs\":[],\"durationMs\":7757}\n",
+            "probeRaw": "\r\n{\"ok\":true,\"value\":{\"ok\":true,\"pcbUuid\":\"22b753b823750af0\",\"treeReady\":true,\"pours\":[],\"outlines\":[],\"components\":[],\"padApiCount\":0},\"logs\":[],\"durationMs\":7624}\n",
             "pours": [],
             "outlines": []
           },

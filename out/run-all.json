@@ -1,7 +1,7 @@
 {
     "gate":  "RUN-ALL",
     "version":  "1",
-    "generated_at":  "2026-12-14T17:33:48+08:00",
+    "generated_at":  "2026-12-14T17:41:08+08:00",
     "root":  "D:\\preflight-repo",
     "sample":  "lceda-555-breath",
     "inputs":  {
@@ -12,9 +12,9 @@
                    "pinmanifest_exists":  true
                },
     "snapshot":  {
-                     "taken_at":  "2026-12-14T17:33:08+08:00",
+                     "taken_at":  "2026-12-14T17:40:39+08:00",
                      "source":  "D:\\preflight-repo\\samples\\lceda-555-breath",
-                     "staged":  "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\run-all-snapshot-8029c7cee8934dceb6b226b8fdc2cdb3\\samples\\lceda-555-breath",
+                     "staged":  "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\run-all-snapshot-49d7ff77373741c58d50b70fe30d9cc2\\samples\\lceda-555-breath",
                      "verified":  true,
                      "file_count":  12,
                      "files":  [
@@ -82,7 +82,18 @@
                      "mismatches":  [
 
                                     ],
-                     "error":  null
+                     "error":  null,
+                     "recovery":  {
+                                      "reason":  "sample files locked at run start",
+                                      "locked_files":  [
+                                                           "D:\\preflight-repo\\samples\\lceda-555-breath\\eprj3-intro.md"
+                                                       ],
+                                      "user_sessions_alive":  0,
+                                      "action":  "lceda-pro stop",
+                                      "stop_ms":  1120,
+                                      "locked_after_stop":  0,
+                                      "verified_after_retry":  true
+                                  }
                  },
     "gates":  [
                   {
