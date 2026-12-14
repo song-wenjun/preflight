@@ -739,6 +739,18 @@ def collect_pcb_snapshot(client, project_path):
         res["error"] = "未定位到客户端（lceda-pro/easyeda-pro）"
         return res
 
+    # Gate must not touch the live sample: open a staged copy instead.
+    # lceda-pro keeps file handles on the opened project until the main process exits,
+    # so opening samples/ directly locks them for every later gate.
+    import shutil as _shutil
+    _src_dir = os.path.dirname(os.path.abspath(project_path))
+    _stage_root = tempfile.mkdtemp(prefix="g5-live-")
+    _stage_dir = os.path.join(_stage_root, os.path.basename(_src_dir))
+    _shutil.copytree(_src_dir, _stage_dir)
+    res["sourcePath"] = project_path
+    project_path = os.path.join(_stage_dir, os.path.basename(project_path))
+    res["projectPath"] = project_path
+
     fd, js_path = tempfile.mkstemp(suffix=".js")
     os.close(fd)
     with open(js_path, "w", encoding="utf-8") as f:
@@ -789,6 +801,10 @@ def collect_pcb_snapshot(client, project_path):
         try:
             os.remove(js_path)
         except OSError:
+            pass
+        try:
+            _shutil.rmtree(_stage_root, ignore_errors=True)
+        except Exception:
             pass
 
 
