@@ -14,7 +14,7 @@
   ],
   "warn_channel": true,
   "sample": "_baseline",
-  "generated_at": "2026-12-12T17:05:09+08:00",
+  "generated_at": "2026-12-14T17:21:33+08:00",
   "inputs": {
     "spec": {
       "path": "D:\\preflight-repo\\spec\\breath.yaml",
