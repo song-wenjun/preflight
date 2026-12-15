@@ -25,8 +25,8 @@ PINMAP = os.path.join(BASE, "data", "pinmap.csv")
 NET = os.path.join(BASE, "samples", "lceda-555-breath", "work", "555breath.net")
 DRC = os.path.join(BASE, "samples", "lceda-555-breath", "work", "drc-sch-raw.json")
 
-WORK = os.path.join(BASE, "out", "_mut")
-OUTDIR = os.path.join(BASE, "out", "mutation")
+WORK = os.environ.get("PF_MUTATION_WORK") or os.path.join(BASE, "out", "_mut")
+OUTDIR = os.environ.get("PF_MUTATION_OUT") or os.path.join(BASE, "out", "mutation")
 
 
 

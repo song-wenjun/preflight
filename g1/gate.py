@@ -24,6 +24,12 @@ import json
 import os
 import re
 import sys
+
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(errors="replace")
+    except Exception:
+        pass
 from datetime import datetime
 
 # ---------------------------------------------------------------- YAML 子集
@@ -1102,10 +1108,23 @@ def selftest(root=None):
           % (mf["fail"], mf["violation"], bf["fail"], bf["violation"]))
 
     # 3) 8 例变异全部重跑
-    r = subprocess_run([sys.executable, os.path.join(root, "g1", "mutation_test.py")])
+    # selftest must not dirty the working tree: write mutation outputs to a temp dir
+    import tempfile as _tf
+    _mut_tmp = _tf.mkdtemp(prefix="pf-selftest-mut-")
+    _saved_env = {k: os.environ.get(k) for k in ("PF_MUTATION_OUT", "PF_MUTATION_WORK")}
+    os.environ["PF_MUTATION_OUT"] = _mut_tmp
+    os.environ["PF_MUTATION_WORK"] = os.path.join(_mut_tmp, "_mut")
+    try:
+        r = subprocess_run([sys.executable, os.path.join(root, "g1", "mutation_test.py")])
+    finally:
+        for _k, _v in _saved_env.items():
+            if _v is None:
+                os.environ.pop(_k, None)
+            else:
+                os.environ[_k] = _v
     if r.returncode != 0:
         fails.append("变异套件退出码 %s：%s" % (r.returncode, r.stderr.decode("utf-8", "replace")[-300:]))
-    with open(os.path.join(outdir, "mutation", "summary.json"), "r", encoding="utf-8") as f:
+    with open(os.path.join(_mut_tmp, "summary.json"), "r", encoding="utf-8") as f:
         ms = json.load(f)
     bad = [row["case"] for row in ms["rows"]
            if not (row["hit"] and row["clean_hit"])]
@@ -1178,8 +1197,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", required=True)
     ap.add_argument("--netlist", required=True)
-    ap.add_argument("--drc", required=True,
-                    help="DRC 原始 JSON（R2 的主源，v0.2 §2）")
+    ap.add_argument("--drc", default="",
+                    help="DRC 原始 JSON（可选；R2 的交叉校验源，缺省时 R2 走 pin_manifest 单通道）")
     ap.add_argument("--root", default=None,
                     help="仓库根目录，默认取 gate.py 所在仓库，不写死盘符")
     ap.add_argument("--attrs", default=None, help="默认 <root>/data/attrs.csv")
@@ -1191,9 +1210,15 @@ def main(argv=None):
     ap.add_argument("--selftest", action="store_true",
                     help="改过 gate.py 必须先跑：恒等 + 8 例变异 + 基线")
     args = ap.parse_args(argv)
+    if not args.sample:
+        _parts = os.path.normpath(os.path.abspath(args.netlist)).split(os.sep)
+        if "samples" in _parts:
+            _i = _parts.index("samples")
+            if _i + 1 < len(_parts):
+                args.sample = _parts[_i + 1]
 
     # --- fail-closed input guard: missing inputs end with a clear message, not a traceback ---
-    for _k, _p in (("spec", args.spec), ("netlist", args.netlist), ("drc", args.drc)):
+    for _k, _p in (("spec", args.spec), ("netlist", args.netlist)):
         if not _p or not os.path.isfile(_p):
             sys.stderr.write("G1 INPUT ERROR: %s not found: %s\n" % (_k, _p))
             return 2
@@ -1342,7 +1367,18 @@ def main(argv=None):
                   "> 这些器件在 attrs.csv 里没有对应行，涉及它们的规则必须报红而不能猜。", ""]
     lines += ["## 失败项：%d 条" % len(fails), ""]
     for r in fails:
-        loc = "，".join("%s/%s" % (d.get("ref"), d.get("pin")) for d in r["details"]) or "-"
+        _locs = []
+        for d in r["details"]:
+            if not isinstance(d, dict):
+                continue
+            if d.get("ref"):
+                _locs.append("%s/%s" % (d.get("ref"), d.get("pin") or "-"))
+            else:
+                for _k in ("net", "nets", "name", "iface", "floating", "why", "kind"):
+                    if d.get(_k):
+                        _locs.append("%s=%s" % (_k, d[_k]))
+                        break
+        loc = "，".join(_locs) or "-"
         lines += ["**[%s] %s**（%s）" % (r["rule"], r["human"], r["reason_kind"]),
                   "",
                   "     位置：%s" % loc,

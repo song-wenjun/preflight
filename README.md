@@ -22,7 +22,7 @@
 
 ## 现在能做到什么
 
-意图闸 **R1–R6** 全部实现，输入只有导出的网表与器件属性表，不依赖 DRC：
+意图闸 **R1–R6** 全部实现。R1/R3–R6 只用导出的网表与器件属性表；R2 的引脚全集来自 `pin_manifest`，DRC 仅作交叉校验（可用 `--drc` 传入，也可省略）：
 
 | 规则 | 判什么 |
 |---|---|
@@ -48,9 +48,30 @@
 
 ## 60 秒上手
 
-```bash
-python g1/gate.py --selftest          # 恒等 + 8 例变异 + 基线，全绿才动代码
-python g1/gate.py --spec spec/breath.yaml --project <工程目录> --json
+### 跑 G1（不需要 EDA 客户端）
+
+```powershell
+$env:PYTHONIOENCODING = "utf-8"      # Windows 控制台建议先设；不设也不会崩，但中文可能显示为乱码
+
+# 回归：恒等 + 8 例变异 + 基线
+python g1/gate.py --selftest
+
+# 对 breath 样本跑 G1（需要 --netlist / --drc / --out，缺省 --drc 也可以）
+python g1/gate.py --spec spec/breath.yaml ^
+  --netlist samples/lceda-555-breath/work/555breath.net ^
+  --drc samples/lceda-555-breath/work/drc-sch-raw.json ^
+  --out out/breath.json --sample lceda-555-breath
+```
+
+退出码：0 = 无 fail，1 = 有 fail，2 = 输入错误。
+
+### 跑四道门（需要 Windows + 嘉立创EDA客户端）
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run-all.ps1 -Sample lceda-555-breath
+# 期望 RESULT: PASS (exit 0)   四门：G0 11/0/0 · G1 6/0/0 · G5 4/0/0 · G6 1/0/0
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run-all.ps1 -Sample lceda-555-min
+# 期望 RESULT: FAIL (exit 2)   G1 6 条红（结构缺失样本）
 ```
 
 输出每条都给三件套：
