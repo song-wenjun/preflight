@@ -45,10 +45,10 @@ current_budget:
     net: LED_A
     path: [D1, R4]
     drive:
-      source: "U1.OUT"
-      v_at_bat_min: 1.5
-      v_at_bat_max: 2.7
-      basis: "TLC555 手册 VOH ≈ VDD-1.5V @5mA；VDD 取自 BAT_P 区间 3.0-4.2V，故驱动端 1.5-2.7V"
+      source: "BAT_P (R4 -> D1 -> Q1 drain; Q1 gate driven by U1.OUT)"
+      v_at_bat_min: 3.0
+      v_at_bat_max: 4.2
+      basis: "netlist: BAT_P - R4 - D1 - Q1(drain) - GND; Q1 gate from U1.OUT. LED current set by BAT_P and R4, so VDD 3.0-4.2V. (was wrongly U1.OUT/VOH; corrected 2026-12-15)"
     min_ma: 1.0
     max_ma: 15.0
 

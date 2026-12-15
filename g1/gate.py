@@ -1082,14 +1082,14 @@ def selftest(root=None):
               % ([r for r in baseline_rules if r not in frozen["baseline_rules"]] or "[]",
                  not drift))
 
-    # 2) 基线：min 6 红全 violation、breath 1 红
+    # 2) 基线：min 6 红全 violation、breath 全绿（spec drive 段 2026-12-15 修正后）
     mf = minp["summary"]
     if mf["fail"] != 6 or mf["violation"] != 6:
         fails.append("min 基线：期望 fail=6/violation=6，实际 fail=%s/violation=%s"
                      % (mf["fail"], mf["violation"]))
     bf = breath["summary"]
-    if bf["fail"] != 1 or bf["violation"] != 1:
-        fails.append("breath 基线：期望 fail=1/violation=1，实际 fail=%s/violation=%s"
+    if bf["fail"] != 0 or bf["violation"] != 0:
+        fails.append("breath 基线：期望 fail=0/violation=0，实际 fail=%s/violation=%s"
                      % (bf["fail"], bf["violation"]))
     print("  基线：min fail=%s violation=%s ｜ breath fail=%s violation=%s"
           % (mf["fail"], mf["violation"], bf["fail"], bf["violation"]))

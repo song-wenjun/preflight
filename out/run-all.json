@@ -1,7 +1,7 @@
 {
     "gate":  "RUN-ALL",
     "version":  "1",
-    "generated_at":  "2026-12-14T18:07:18+08:00",
+    "generated_at":  "2026-12-15T17:02:33+08:00",
     "root":  "D:\\preflight-repo",
     "sample":  "lceda-555-breath",
     "inputs":  {
@@ -12,9 +12,9 @@
                    "pinmanifest_exists":  true
                },
     "snapshot":  {
-                     "taken_at":  "2026-12-14T18:06:30+08:00",
+                     "taken_at":  "2026-12-15T17:01:44+08:00",
                      "source":  "D:\\preflight-repo\\samples\\lceda-555-breath",
-                     "staged":  "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\run-all-snapshot-0537219997144438b0e9f8c05451a694\\samples\\lceda-555-breath",
+                     "staged":  "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\run-all-snapshot-2e00c3bcfd55456b8fee3a259b9f4bd0\\samples\\lceda-555-breath",
                      "verified":  true,
                      "file_count":  12,
                      "files":  [
@@ -100,12 +100,12 @@
                   {
                       "Id":  "G1",
                       "Scope":  "sample",
-                      "Pass":  5,
-                      "Fail":  1,
+                      "Pass":  6,
+                      "Fail":  0,
                       "Skip":  0,
-                      "Exit":  1,
-                      "Ok":  false,
-                      "Metrics":  "fail=1 violation=1 missing_data=0 rules=R4",
+                      "Exit":  0,
+                      "Ok":  true,
+                      "Metrics":  "fail=0 violation=0 missing_data=0 rules=-",
                       "Log":  "out/run-all/g1.log"
                   },
                   {
@@ -152,26 +152,26 @@
                                "warn_items":  [
                                                   {
                                                       "id":  "G0.10",
-                                                      "detail":  "重开方式不确定（主进程的父进程已退出（ParentProcessId 查不到名字），无法判断启动方式），G6 只能用 session close + open --path，不能靠杀进程"
+                                                      "detail":  "重开方式不确定（父进程为 WmiPrvSE.exe（非 explorer.exe，可能由守护进程拉起）），G6 只能用 session close + open --path，不能靠杀进程"
                                                   }
                                               ],
                                "output":  "out/g0.json",
                                "log":  "out/run-all/g0.log"
                            },
                     "g1":  {
-                               "ok":  false,
+                               "ok":  true,
                                "summary":  {
-                                               "fail":  1,
-                                               "pass":  5,
+                                               "fail":  0,
+                                               "pass":  6,
                                                "by_rule":  {
                                                                "R2":  "pass",
                                                                "R1":  "pass",
                                                                "R3":  "pass",
-                                                               "R4":  "fail",
+                                                               "R4":  "pass",
                                                                "R5":  "pass",
                                                                "R6":  "pass"
                                                            },
-                                               "violation":  1,
+                                               "violation":  0,
                                                "missing_data":  0,
                                                "missing_attrs":  [
 
@@ -179,13 +179,13 @@
                                            },
                                "r2_channel":  "dual",
                                "failed_rules":  [
-                                                    "R4"
+
                                                 ],
                                "inputs":  {
                                               "spec":  {
                                                            "path":  "D:\\preflight-repo\\spec\\breath.yaml",
-                                                           "sha256_16":  "f9fd87454ba58a1b",
-                                                           "fingerprint":  "fb914760e0210a22"
+                                                           "sha256_16":  "4ae94fae34a5cdfd",
+                                                           "fingerprint":  "66556e187eeda334"
                                                        },
                                               "netlist":  {
                                                               "path":  "D:\\preflight-repo\\samples\\lceda-555-breath\\work\\555breath.net",
@@ -333,6 +333,6 @@
                            }
                 },
     "scope_note":  "G0 is global; G1/G5/G6 are sample-scoped. G5 executes all samples (verdict follows the G5 process exit); its table row counts only the target sample.",
-    "ok":  false,
-    "exit_code":  2
+    "ok":  true,
+    "exit_code":  0
 }
