@@ -169,7 +169,14 @@ class _Y:
 
 def load_spec(path):
     with open(path, "r", encoding="utf-8") as f:
-        return _Y(f.read()).parse()
+        d = _Y(f.read()).parse()
+    # fail-closed: a spec missing required sections would otherwise make every
+    # rule vacuously pass ("no requirement = satisfied").
+    required = ("power", "interfaces", "ics", "functions", "current_budget")
+    missing = [k for k in required if not isinstance(d, dict) or k not in d or d.get(k) is None]
+    if missing:
+        raise ValueError("spec missing required section(s): " + ", ".join(missing))
+    return d
 
 # ---------------------------------------------------------------- CSV / 网表
 
@@ -1145,7 +1152,11 @@ def fingerprint(path, root):
     """
     if not path or not os.path.exists(path):
         return None
-    rel = os.path.relpath(os.path.abspath(path), root).replace("\\", "/")
+    try:
+        rel = os.path.relpath(os.path.abspath(path), root).replace("\\", "/")
+    except ValueError:
+        # different drive (e.g. input on C:, repo on D:)
+        rel = os.path.abspath(path).replace("\\", "/")
     content = hashlib.sha256()
     with open(path, "rb") as f:
         content.update(f.read())
@@ -1179,6 +1190,12 @@ def main(argv=None):
                     help="改过 gate.py 必须先跑：恒等 + 8 例变异 + 基线")
     args = ap.parse_args(argv)
 
+    # --- fail-closed input guard: missing inputs end with a clear message, not a traceback ---
+    for _k, _p in (("spec", args.spec), ("netlist", args.netlist), ("drc", args.drc)):
+        if not _p or not os.path.isfile(_p):
+            sys.stderr.write("G1 INPUT ERROR: %s not found: %s\n" % (_k, _p))
+            return 2
+
     root = os.path.abspath(args.root or REPO_ROOT)
     if args.attrs is None:
         args.attrs = os.path.join(root, "data", "attrs.csv")
@@ -1191,12 +1208,20 @@ def main(argv=None):
 
     with open(args.netlist, "r", encoding="utf-8", errors="replace") as f:
         ntext = f.read()
-    comps, nets, pin_net = parse_netlist(ntext)
+    try:
+        comps, nets, pin_net = parse_netlist(ntext)
+    except Exception as _e:
+        sys.stderr.write("G1 INPUT ERROR: cannot parse netlist: %s\n" % _e)
+        return 2
     drc_floating, drc_ok = parse_drc_floating(args.drc)
 
     manifest_pins, manifest_ok = load_pin_manifest(args.pinmanifest)
 
-    spec = load_spec(args.spec)
+    try:
+        spec = load_spec(args.spec)
+    except Exception as _e:
+        sys.stderr.write("G1 INPUT ERROR: cannot parse spec: %s\n" % _e)
+        return 2
     by_lcsc, by_mpn, invalid_attrs = load_attrs(args.attrs)
     pinmap = load_pinmap(args.pinmap)
 
