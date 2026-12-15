@@ -72,3 +72,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run-all.ps1 -Sample lceda-
 | 日期 | 客户端版本 | mode | selftest | run-all (breath) | versionMatch 备注 |
 |---|---|---|---|---|---|
 | 2026-12-15 | 4.1.128.eafc08c8 | HALF_OFFLINE | PASSED | PASS exit 0 | — |
+| 2026-12-16 | 3.2.215.975a0177 | —（无 CLI） | PASSED（离线 G1） | 不适用 | 实测无 `lceda-pro` CLI；`--help` 只打印版本表，`doctor`/`mode query` 被忽略并直接开 GUI |
+
+## 六、版本结论（2026-12-16 实测 3.2.215）
+
+- **CLI 桥接是 4.x 才有的**。3.2.215 运行 `--help` 只打印 Electron/版本表；
+  `doctor`、`mode query` 被忽略，直接启动 GUI。**G0 / G5 / G6 / 网表导出在此版本上不适用。**
+- **G1 是离线闸门**（输入是已导出的网表 + DRC + attrs），不依赖 EDA 版本：
+  装旧版后 `python g1\gate.py --selftest` 仍 `SELFTEST PASSED`。
+- 因此兼容性边界是清楚的：**要跑 G0/G5/G6，需要带 CLI 的 4.x 客户端；
+  只看意图闸（G1），任何版本导出的网表都能判。**
+
+复现步骤同第二节；3.2.215 这行按"CLI 不存在"记录即可。
