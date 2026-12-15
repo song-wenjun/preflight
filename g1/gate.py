@@ -1159,7 +1159,9 @@ def fingerprint(path, root):
         rel = os.path.abspath(path).replace("\\", "/")
     content = hashlib.sha256()
     with open(path, "rb") as f:
-        content.update(f.read())
+        data = f.read()
+    # LF-normalize: CRLF vs LF must not change the fingerprint (checkout settings differ by platform)
+    content.update(data.replace(b"\r\n", b"\n"))
     return hashlib.sha256((rel + "|" + content.hexdigest()).encode("utf-8")).hexdigest()[:16]
 
 

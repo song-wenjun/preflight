@@ -1,13 +1,13 @@
 {
-  "frozen_at": "2026-12-15T16:59:19+08:00",
+  "frozen_at": "2026-12-15T17:10:31+08:00",
   "baseline_rules": [],
   "inputs": {
-    "netlist": "1b5022aa41ab702a",
+    "netlist": "331f808bcdd5d43b",
     "drc": "6124e18d6b071bde",
     "attrs": "0f07b9fdc86c1caa",
     "pinmap": "8fff145ce1754637",
-    "pinmanifest": "2dd9cae60dfe97b4",
-    "spec": "66556e187eeda334"
+    "pinmanifest": "7ef156c1feedf70f",
+    "spec": "962a71077bb54ae8"
   },
   "resolved_inputs": {
     "netlist": "samples/lceda-555-breath/work/555breath.net",

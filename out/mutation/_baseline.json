@@ -14,17 +14,17 @@
   ],
   "warn_channel": true,
   "sample": "_baseline",
-  "generated_at": "2026-12-15T17:06:55+08:00",
+  "generated_at": "2026-12-15T17:10:32+08:00",
   "inputs": {
     "spec": {
       "path": "D:\\preflight-repo\\spec\\breath.yaml",
       "sha256_16": "4ae94fae34a5cdfd",
-      "fingerprint": "66556e187eeda334"
+      "fingerprint": "962a71077bb54ae8"
     },
     "netlist": {
       "path": "D:\\preflight-repo\\out\\_mut\\_baseline\\net.net",
       "sha256_16": "984583a0cf3b6eec",
-      "fingerprint": "7c7378a3540bdf9c"
+      "fingerprint": "10f1e742b3bd27f1"
     },
     "drc": {
       "path": "D:\\preflight-repo\\out\\_mut\\_baseline\\drc.json",
