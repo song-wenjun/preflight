@@ -102,3 +102,46 @@ G0.5 因此假红一次。
 直接没了；而且看起来"还原成功"。
 **怎么发现**：做破坏性测试前，先 `Copy-Item` 备份到 `%TEMP%`，
 还原用备份文件而不是 git；或者先 commit 再做测试。
+
+## 15. 闸门自己把被测样本锁住
+
+**现象**：G5 用 headless 打开 `samples/` 里的工程，会话关了、0 个 alive，
+但 `samples/lceda-555-breath/eprj3-intro.md` 仍被占用，随后 G6 复制样本 `Get-FileHash` 报 ReadError。
+**为什么危险**：表现为"复制丢字节"或"文件被占用"，很难联想到是上一道门干的；
+`close --destroy` 与 `abort` 都不可靠，锁在 `lceda-pro` **主进程**上。
+**怎么发现**：跨门跑时检查有无存活的 cli 会话；**任何闸门只打开暂存副本**，
+不打开 live 样本；`run-all` 里的 `lceda-pro stop` 兜底应永不触发。
+
+## 16. 指纹算了字节形态，换台机器就变
+
+**现象**：`git clone` 到另一目录后 `--selftest` 失败——三个输入指纹变化。
+原因是 Windows 上 `core.autocrlf=true` 让 checkout 出的文件从 LF 变 CRLF，字节变了。
+**为什么危险**：评审 clone 下去第一件事就是跑 selftest，直接挂；
+且"内容没变但指纹变了"看起来像判据出问题。
+**怎么发现**：指纹先 `\r\n → \n` 归一化再哈希（算内容语义，不算字节形态）；
+`.gitattributes` 写 `* text=auto eol=lf`，注意 PowerShell 不认 `\n` 转义。
+
+## 17. 空 spec 让六条规则全过（fail-open）
+
+**现象**：一个只有 `project:` 的 spec 交给 `gate.py`，exit 0、六条规则全绿。
+**为什么危险**：`all([])==True` 的变体——缺的段被当成"没有要求"，没有要求等于全部满足。
+**怎么发现**：`load_spec()` 校验必填段（power / interfaces / ics / functions / current_budget），
+缺失就 `G1 INPUT ERROR` + exit 2；边界用例 `g1/test_edge.py` 覆盖。
+
+## 18. 判据的物理依据写错，把好板判红
+
+**现象**：`spec/breath.yaml` 的 `current_budget.drive.source` 写成 `U1.OUT`（1.5–2.7V），
+但网表是 `BAT_P → R4 → D1 → Q1(漏极) → GND`，Q1 栅极才由 U1.OUT 驱动。
+于是 R4 被判"最坏情况不导通"——**假阳性**，错在 spec 不在板子。
+**为什么危险**：依据引的是 TLC555 的 VOH，但这条路径根本不经过 555 输出；
+若不回头查网表，一条"真实缺陷"会一直挂在文档里。
+**怎么发现**：判据里的物理依据必须能从网表复验（跟一遍 net 表），
+不能凭"看起来该由谁驱动"填；改 spec 后 selftest 期望随之改并注明原因。
+
+## 19. 自己的 README 命令没自己跑过
+
+**现象**：陌生人复现时按 README 第一条 G1 命令跑，直接报错——
+写了不存在的 `--project` / `--json`；GBK 控制台打印 `−` 崩 `UnicodeEncodeError`；
+`--sample` 漏传会静默降级 R2。
+**为什么危险**：自己按自己文档跑永远跑得通，因为脑子里有没写下来的前提。
+**怎么发现**：让一个完全没上下文的会话/人只照 README 跑一遍，记录所有卡点与耗时。

@@ -56,7 +56,7 @@ $env:PYTHONIOENCODING = "utf-8"      # Windows 控制台建议先设；不设也
 # 回归：恒等 + 8 例变异 + 基线
 python g1/gate.py --selftest
 
-# 对 breath 样本跑 G1（需要 --netlist / --drc / --out，缺省 --drc 也可以）
+# 对 breath 样本跑 G1（--spec / --netlist / --out 必填；--drc 可省略）
 python g1/gate.py --spec spec/breath.yaml ^
   --netlist samples/lceda-555-breath/work/555breath.net ^
   --drc samples/lceda-555-breath/work/drc-sch-raw.json ^
@@ -70,6 +70,7 @@ python g1/gate.py --spec spec/breath.yaml ^
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\run-all.ps1 -Sample lceda-555-breath
 # 期望 RESULT: PASS (exit 0)   四门：G0 11/0/0 · G1 6/0/0 · G5 4/0/0 · G6 1/0/0
+# 需要带 CLI 的 4.x 客户端（3.2.x 没有 CLI，见 docs/compat.md）
 powershell -NoProfile -ExecutionPolicy Bypass -File .\run-all.ps1 -Sample lceda-555-min
 # 期望 RESULT: FAIL (exit 2)   G1 6 条红（结构缺失样本）
 ```
@@ -95,6 +96,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run-all.ps1 -Sample lceda-
 | MiniMax | MiniMax-M2 | **3/3** | — |
 | Kimi | kimi-k3.1-pro | 1 过 / 1 限流 | 组织 RPM=3，agent 循环必然撞限流 |
 | 千问 | qwen-max | 0/3 | 猜接口 1 次、未动手 2 次 |
+| 豆包 | 方舟接入点 | blocked | 接入点输出上限 12288 < DSH 默认 128000（工具链参数冲突） |
 
 ### 三条结论
 
@@ -119,11 +121,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run-all.ps1 -Sample lceda-
 ## 目录
 
 ```
-g1/        gate.py（R1–R6 + --selftest）、mutation_test.py
+run-all.ps1   四门串联：G0 → G1 → G5 → G6，带 scope 列与 exit code
+g0/        gate0.py（环境闸 G0.1–G0.11）
+g1/        gate.py（R1–R6 + --selftest）、mutation_test.py、export_pins.py、test_edge.py
+g5/        gate5.py（DRC 复核 G5.1–G5.4）
+g6/        run-g6.ps1（交付闸）
 data/      attrs.csv（C 号 → 数值/类别，带 provenance）、pinmap.csv
 spec/      breath.yaml、min.yaml；fixtures/ 为临时夹具
-docs/      gates/G0.md、gates/G1.md
-samples/   两个真实工程样本（见下）
+docs/      gates/G0,G1,G5,G6.md；pitfalls.md；compat.md；dev-setup.md；目标验收表.md
+samples/   两个真实工程样本（只读，见下）
+matrix/    多模型实测：make-l1.ps1 / judge-l1.ps1 / results.csv
 journal/   开发记录
 out/       判定结果（随版本冻结）
 ```
@@ -141,10 +148,22 @@ out/       判定结果（随版本冻结）
 
 - 2026-12-09：摸 CLI、跑通练习提示词、做出两份样本、实现 G1 的 R1–R6 与 8 例变异
 - 2026-12-10：报名立项通过，建立本仓库
+- 2026-12-11：G5 DRC 复核（4 项）完成
+- 2026-12-12：G6 交付闸 PASS；基线 v5
+- 2026-12-13：多模型实测矩阵（DeepSeek / 智谱 / MiniMax 各 3/3）
+- 2026-12-14：`run-all.ps1` 串联四门；G5 改为打开副本（不再锁 live 样本）
+- 2026-12-15：修正 spec 驱动源 → breath 全绿、run-all PASS exit 0；边界用例、换目录复现、陌生人复现
+- 2026-12-16：换版本复现（3.2.215 无 CLI）→ 兼容边界见 `docs/compat.md`
 
 ## License
 
 MIT
+
+## 兼容性
+
+- **G1 意图闸是离线的**：输入是已导出的网表 / DRC / attrs，不依赖 EDA 客户端版本
+- **G0 / G5 / G6 需要带 CLI 的 4.x 客户端**；实测 3.2.215 没有 `lceda-pro` CLI
+- 依赖的 API 清单、换版本复现步骤、降级规矩：[docs/compat.md](docs/compat.md)
 
 ## 开发环境（不构成产品功能）
 
