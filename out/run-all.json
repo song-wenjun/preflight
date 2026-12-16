@@ -1,7 +1,7 @@
 {
     "gate":  "RUN-ALL",
     "version":  "1",
-    "generated_at":  "2026-12-15T17:02:33+08:00",
+    "generated_at":  "2026-12-16T11:25:58+08:00",
     "root":  "D:\\preflight-repo",
     "sample":  "lceda-555-breath",
     "inputs":  {
@@ -12,9 +12,9 @@
                    "pinmanifest_exists":  true
                },
     "snapshot":  {
-                     "taken_at":  "2026-12-15T17:01:44+08:00",
+                     "taken_at":  "2026-12-16T11:25:15+08:00",
                      "source":  "D:\\preflight-repo\\samples\\lceda-555-breath",
-                     "staged":  "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\run-all-snapshot-2e00c3bcfd55456b8fee3a259b9f4bd0\\samples\\lceda-555-breath",
+                     "staged":  "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\run-all-snapshot-95d7cdae758046558b891958af255ada\\samples\\lceda-555-breath",
                      "verified":  true,
                      "file_count":  12,
                      "files":  [
@@ -152,7 +152,7 @@
                                "warn_items":  [
                                                   {
                                                       "id":  "G0.10",
-                                                      "detail":  "重开方式不确定（父进程为 WmiPrvSE.exe（非 explorer.exe，可能由守护进程拉起）），G6 只能用 session close + open --path，不能靠杀进程"
+                                                      "detail":  "重开方式不确定（父进程为 powershell.exe（非 explorer.exe，可能由守护进程拉起）），G6 只能用 session close + open --path，不能靠杀进程"
                                                   }
                                               ],
                                "output":  "out/g0.json",
@@ -185,12 +185,12 @@
                                               "spec":  {
                                                            "path":  "D:\\preflight-repo\\spec\\breath.yaml",
                                                            "sha256_16":  "4ae94fae34a5cdfd",
-                                                           "fingerprint":  "66556e187eeda334"
+                                                           "fingerprint":  "962a71077bb54ae8"
                                                        },
                                               "netlist":  {
                                                               "path":  "D:\\preflight-repo\\samples\\lceda-555-breath\\work\\555breath.net",
                                                               "sha256_16":  "984583a0cf3b6eec",
-                                                              "fingerprint":  "1b5022aa41ab702a"
+                                                              "fingerprint":  "331f808bcdd5d43b"
                                                           },
                                               "drc":  {
                                                           "path":  "D:\\preflight-repo\\samples\\lceda-555-breath\\work\\drc-sch-raw.json",
@@ -210,7 +210,7 @@
                                               "pinmanifest":  {
                                                                   "path":  "D:\\preflight-repo\\out\\pin_manifest-lceda-555-breath.json",
                                                                   "sha256_16":  "696baf3506530798",
-                                                                  "fingerprint":  "2dd9cae60dfe97b4",
+                                                                  "fingerprint":  "7ef156c1feedf70f",
                                                                   "used":  true,
                                                                   "channel":  "dual"
                                                               },

@@ -14,17 +14,17 @@
   ],
   "warn_channel": true,
   "sample": "lceda-555-breath",
-  "generated_at": "2026-12-15T17:02:00+08:00",
+  "generated_at": "2026-12-16T11:25:27+08:00",
   "inputs": {
     "spec": {
       "path": "D:\\preflight-repo\\spec\\breath.yaml",
       "sha256_16": "4ae94fae34a5cdfd",
-      "fingerprint": "66556e187eeda334"
+      "fingerprint": "962a71077bb54ae8"
     },
     "netlist": {
       "path": "D:\\preflight-repo\\samples\\lceda-555-breath\\work\\555breath.net",
       "sha256_16": "984583a0cf3b6eec",
-      "fingerprint": "1b5022aa41ab702a"
+      "fingerprint": "331f808bcdd5d43b"
     },
     "drc": {
       "path": "D:\\preflight-repo\\samples\\lceda-555-breath\\work\\drc-sch-raw.json",
@@ -42,7 +42,7 @@
     "pinmanifest": {
       "path": "D:\\preflight-repo\\out\\pin_manifest-lceda-555-breath.json",
       "sha256_16": "696baf3506530798",
-      "fingerprint": "2dd9cae60dfe97b4",
+      "fingerprint": "7ef156c1feedf70f",
       "used": true,
       "channel": "dual"
     },
