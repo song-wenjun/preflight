@@ -1,7 +1,7 @@
 {
     "gate":  "RUN-ALL",
     "version":  "1",
-    "generated_at":  "2026-12-16T11:25:58+08:00",
+    "generated_at":  "2026-12-16T18:19:16+08:00",
     "root":  "D:\\preflight-repo",
     "sample":  "lceda-555-breath",
     "inputs":  {
@@ -12,9 +12,9 @@
                    "pinmanifest_exists":  true
                },
     "snapshot":  {
-                     "taken_at":  "2026-12-16T11:25:15+08:00",
+                     "taken_at":  "2026-12-16T18:18:31+08:00",
                      "source":  "D:\\preflight-repo\\samples\\lceda-555-breath",
-                     "staged":  "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\run-all-snapshot-95d7cdae758046558b891958af255ada\\samples\\lceda-555-breath",
+                     "staged":  "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\run-all-snapshot-382c4fc8b19141bbbf522978e655ba6b\\samples\\lceda-555-breath",
                      "verified":  true,
                      "file_count":  12,
                      "files":  [
@@ -89,12 +89,12 @@
                   {
                       "Id":  "G0",
                       "Scope":  "global",
-                      "Pass":  11,
-                      "Fail":  0,
+                      "Pass":  10,
+                      "Fail":  1,
                       "Skip":  0,
-                      "Exit":  0,
-                      "Ok":  true,
-                      "Metrics":  "client=4.1.128.eafc08c8 mode=HALF_OFFLINE warn=1",
+                      "Exit":  2,
+                      "Ok":  false,
+                      "Metrics":  "client=4.1.128.eafc08c8 mode=HALF_OFFLINE warn=1 fail_items=G0.2",
                       "Log":  "out/run-all/g0.log"
                   },
                   {
@@ -133,10 +133,10 @@
               ],
     "details":  {
                     "g0":  {
-                               "ok":  true,
+                               "ok":  false,
                                "summary":  {
-                                               "pass":  11,
-                                               "fail":  0,
+                                               "pass":  10,
+                                               "fail":  1,
                                                "skip":  0,
                                                "warn":  1
                                            },
@@ -147,12 +147,16 @@
                                           },
                                "project_path":  "D:/Users/宋文峻/Documents/LCEDA-Pro/projects/lceda-555-breath/lceda-555-breath.eprj3",
                                "failed_items":  [
-
+                                                    {
+                                                        "id":  "G0.2",
+                                                        "detail":  "connected=false，没有运行中的编辑器窗口",
+                                                        "remedy":  "打开嘉立创EDA专业版，或用 lceda-pro open --headless true 起一个会话"
+                                                    }
                                                 ],
                                "warn_items":  [
                                                   {
                                                       "id":  "G0.10",
-                                                      "detail":  "重开方式不确定（父进程为 powershell.exe（非 explorer.exe，可能由守护进程拉起）），G6 只能用 session close + open --path，不能靠杀进程"
+                                                      "detail":  "重开方式不确定（父进程为 WmiPrvSE.exe（非 explorer.exe，可能由守护进程拉起）），G6 只能用 session close + open --path，不能靠杀进程"
                                                   }
                                               ],
                                "output":  "out/g0.json",
@@ -333,6 +337,6 @@
                            }
                 },
     "scope_note":  "G0 is global; G1/G5/G6 are sample-scoped. G5 executes all samples (verdict follows the G5 process exit); its table row counts only the target sample.",
-    "ok":  true,
-    "exit_code":  0
+    "ok":  false,
+    "exit_code":  2
 }

@@ -14,7 +14,7 @@
   ],
   "warn_channel": true,
   "sample": "lceda-555-breath",
-  "generated_at": "2026-12-16T11:25:27+08:00",
+  "generated_at": "2026-12-16T18:18:49+08:00",
   "inputs": {
     "spec": {
       "path": "D:\\preflight-repo\\spec\\breath.yaml",

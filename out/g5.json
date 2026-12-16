@@ -2,7 +2,7 @@
   "gate": "G5",
   "version": "1",
   "batch": "drc+pcb-g51-g54",
-  "generated_at": "2026-12-16T11:25:54+08:00",
+  "generated_at": "2026-12-16T18:19:12+08:00",
   "root": "D:\\preflight-repo",
   "client": "D:\\lceda-pro\\lceda-pro.EXE",
   "samples": [
@@ -14,7 +14,7 @@
       "pcbProbe": {
         "ok": true,
         "error": null,
-        "sessionId": "665ba455-fda0-4554-ab70-729bbbdb072a"
+        "sessionId": "44a23dad-6b8f-435e-9325-75097684be58"
       },
       "netlist": "samples/lceda-555-breath/work/555breath.net",
       "drcFiles": {
@@ -207,7 +207,7 @@
           "evidence": {
             "sample": "lceda-555-breath",
             "toleranceMm": 0.01,
-            "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-8t6a0fwb\\lceda-555-breath\\lceda-555-breath.eprj3",
+            "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-klvq7txa\\lceda-555-breath\\lceda-555-breath.eprj3",
             "pcbUuid": "6f05938f8e74597f",
             "padApiCount": 78,
             "treeReady": true,
@@ -264,7 +264,7 @@
               "components": 25,
               "pads": 78,
               "padApiCount": 78,
-              "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-8t6a0fwb\\lceda-555-breath\\lceda-555-breath.eprj3",
+              "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-klvq7txa\\lceda-555-breath\\lceda-555-breath.eprj3",
               "pcbUuid": "6f05938f8e74597f"
             },
             "netlist": {
@@ -310,7 +310,7 @@
       "pcbProbe": {
         "ok": true,
         "error": null,
-        "sessionId": "b28abba3-f6e8-45d8-95d6-5e9b258dfa64"
+        "sessionId": "19136a0d-2fe0-4c73-a1ff-e3ea8823bd2d"
       },
       "netlist": "samples/lceda-555-min/work/netlist/min-555.net",
       "drcFiles": {
@@ -481,11 +481,11 @@
           "evidence": {
             "sample": "lceda-555-min",
             "toleranceMm": 0.01,
-            "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-8cl2315k\\lceda-555-min\\lceda-555-min.eprj3",
+            "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-j9zrmjch\\lceda-555-min\\lceda-555-min.eprj3",
             "pcbUuid": "22b753b823750af0",
             "padApiCount": 0,
             "treeReady": true,
-            "probeRaw": "\r\n{\"ok\":true,\"value\":{\"ok\":true,\"pcbUuid\":\"22b753b823750af0\",\"treeReady\":true,\"pours\":[],\"outlines\":[],\"components\":[],\"padApiCount\":0},\"logs\":[],\"durationMs\":7106}\n",
+            "probeRaw": "\r\n{\"ok\":true,\"value\":{\"ok\":true,\"pcbUuid\":\"22b753b823750af0\",\"treeReady\":true,\"pours\":[],\"outlines\":[],\"components\":[],\"padApiCount\":0},\"logs\":[],\"durationMs\":8170}\n",
             "pours": [],
             "outlines": []
           },
@@ -504,7 +504,7 @@
               "components": 0,
               "pads": 0,
               "padApiCount": 0,
-              "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-8cl2315k\\lceda-555-min\\lceda-555-min.eprj3",
+              "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-j9zrmjch\\lceda-555-min\\lceda-555-min.eprj3",
               "pcbUuid": "22b753b823750af0"
             }
           },

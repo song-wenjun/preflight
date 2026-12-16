@@ -1,0 +1,150 @@
+{
+  "gate": "G1",
+  "version": "0.1",
+  "implemented_rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "reserved_rules": [
+    "R7"
+  ],
+  "warn_channel": true,
+  "sample": "video",
+  "generated_at": "2026-12-16T18:14:00+08:00",
+  "inputs": {
+    "spec": {
+      "path": "spec\\breath.yaml",
+      "sha256_16": "4ae94fae34a5cdfd",
+      "fingerprint": "962a71077bb54ae8"
+    },
+    "netlist": {
+      "path": "out\\video-net.json",
+      "sha256_16": "524da03401047b58",
+      "fingerprint": "f524c4d4f9c62e5e"
+    },
+    "drc": {
+      "path": "",
+      "sha256_16": null,
+      "fingerprint": null,
+      "parsed": false,
+      "floating_pins": 0
+    },
+    "attrs": {
+      "path": "D:\\preflight-repo\\data\\attrs.csv",
+      "sha256_16": "b8bb2d7ccf1eea4d",
+      "fingerprint": "0f07b9fdc86c1caa",
+      "invalid_rows": []
+    },
+    "pinmanifest": {
+      "path": "D:\\preflight-repo\\out\\pin_manifest-video.json",
+      "sha256_16": "0a94509066559e16",
+      "fingerprint": "90f4e97417a6e2f8",
+      "used": true,
+      "channel": "dual"
+    },
+    "pinmap": {
+      "path": "D:\\preflight-repo\\data\\pinmap.csv",
+      "sha256_16": "b77563f479f174ee",
+      "fingerprint": "8fff145ce1754637"
+    },
+    "bom": {
+      "path": "out\\video-run1.json.bom.csv",
+      "sha256_16": "b944237f2b783612"
+    }
+  },
+  "results": [
+    {
+      "rule": "R2",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "spec 列出的 16 个 IC 引脚都不悬空（manifest 引脚 72，悬空 0，DRC 报 0，有效 NC 6）。",
+      "basis": "spec.ics[*].required_pins ∩ (manifest 引脚全集 − 网表成员 − 生效 NC)",
+      "fix": "",
+      "details": []
+    },
+    {
+      "rule": "R1",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "CC1 经 R8 下拉到 GND，5100Ω，符合 5.1k±10%；CC2 经 R9 下拉到 GND，5100Ω，符合 5.1k±10%。",
+      "basis": "spec.interfaces[*].role=sink 要求 CC1/CC2 各一只 5.1k 下拉",
+      "fix": "",
+      "details": []
+    },
+    {
+      "rule": "R3",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "时基共网 N_TRIG 落在定时脚网络 N_CONT/N_DIS/N_TRIG 上，R(R1/R2)/C(C1) 齐备。",
+      "basis": "§5 R3：N_common ∩ nets_of(timer_pins) ≠ ∅",
+      "fix": "",
+      "details": []
+    },
+    {
+      "rule": "R4",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "led_forward 1.40–5.58mA ∈ [1.0, 15.0]（BAT_P (R4 -> D1 -> Q1 drain; Q1 gate driven by U1.OUT)）。",
+      "basis": "§5 R4：电流区间落在 spec 声明的 window 内",
+      "fix": "",
+      "details": []
+    },
+    {
+      "rule": "R5",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "BAT_P 10uF（C5=10uF）≥ 1uF；VBUS 10uF（C3=10uF）≥ 1uF。",
+      "basis": "§5 R5：require_decoupling 各网络电容总量达标",
+      "fix": "",
+      "details": []
+    },
+    {
+      "rule": "R6",
+      "level": "fail",
+      "status": "pass",
+      "reason_kind": null,
+      "human": "usb_c_in 的 VBUS 上有 TVS（D4）。",
+      "basis": "§5 R6：接口电源网络上有 class=tvs 的器件",
+      "fix": "",
+      "details": []
+    }
+  ],
+  "warn": [],
+  "r2_channel": "dual",
+  "fail_closed_policy": "enabled",
+  "blocked_by_missing": [],
+  "native_nc": {
+    "available": false,
+    "checked": [
+      "SCH_SourcePin",
+      "ISCH_SourcePinGeometryItem",
+      "ISCH_SourcePrimitiveComponentPinItem"
+    ],
+    "finding": "源数据层无 NC 读取接口；noConnected 只在画布图元 ISCH_PrimitiveComponentPin 上可写/可读，需要活会话，离线闸门取不到",
+    "fallback": "spec.ics[*].exempt_pins（每项必须带 reason + ref_doc）"
+  },
+  "summary": {
+    "fail": 0,
+    "pass": 6,
+    "by_rule": {
+      "R2": "pass",
+      "R1": "pass",
+      "R3": "pass",
+      "R4": "pass",
+      "R5": "pass",
+      "R6": "pass"
+    },
+    "violation": 0,
+    "missing_data": 0,
+    "missing_attrs": []
+  }
+}
