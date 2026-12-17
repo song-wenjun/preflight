@@ -1,0 +1,60 @@
+project:
+  name: vague-1
+  project_path: "D:/preflight-repo/matrix/work/vague-1/vague-1.eprj3"
+
+power:
+  source: usb_c
+  rails:
+    - { name: VBUS,  nominal: 5.0, tolerance: [4.75, 5.25] }
+    - { name: BAT_P, nominal: 3.7, tolerance: [3.0, 4.2] }
+  require_decoupling:
+    - { on: BAT_P, min_uf: 1.0 }
+    - { on: VBUS,  min_uf: 1.0 }
+
+interfaces:
+  - name: usb_c_in
+    kind: usb_c
+    role: sink
+    cc_pulldown_kohm: 5.1
+    protection: { tvs: required }
+
+ics:
+  - { ref: U1, lcsc: C6986,  kind: timer,   required_pins: [1,2,3,4,5,6,7,8] }
+  - { ref: U2, lcsc: C16581, kind: charger, required_pins: [1,2,3,4,5,6,7,8,9] }
+  - ref: J1
+    lcsc: C165948
+    kind: usb_c
+    required_pins: []
+    exempt_pins:
+      - { pin: A6, reason: "USB-C D+ 未使用（只取电）", ref_doc: "USB Type-C Spec R2.0 §4.5.1.1" }
+      - { pin: A7, reason: "USB-C D- 未使用（只取电）", ref_doc: "USB Type-C Spec R2.0 §4.5.1.1" }
+      - { pin: A8, reason: "SBU1 未使用（只取电）", ref_doc: "USB Type-C Spec R2.0 §4.5.2" }
+      - { pin: B6, reason: "USB-C D+ 未使用（只取电）", ref_doc: "USB Type-C Spec R2.0 §4.5.1.1" }
+      - { pin: B7, reason: "USB-C D- 未使用（只取电）", ref_doc: "USB Type-C Spec R2.0 §4.5.1.1" }
+      - { pin: B8, reason: "SBU2 未使用（只取电）", ref_doc: "USB Type-C Spec R2.0 §4.5.2" }
+
+functions:
+  - name: breathing_led
+    kind: oscillator
+    timing_parts: { r: [R1, R2], c: [C1, C6] }
+    drive: { ref: Q1, led: D1, series_r: R4 }
+
+current_budget:
+  - name: led_forward
+    net: LED_A
+    path: [D1, R4]
+    drive:
+      source: "BAT_P (R4 -> D1 -> Q1 drain; Q1 gate driven by U1.OUT)"
+      v_at_bat_min: 3.0
+      v_at_bat_max: 4.2
+      basis: "netlist: BAT_P - R4 - D1 - Q1(drain) - GND; Q1 gate via R3 from U1.OUT. LED current set by BAT_P and R4."
+    min_ma: 1.0
+    max_ma: 15.0
+
+nets:
+  required: [GND, VBUS, BAT_P, N_OUT, LED_A]
+  forbidden_float: true
+drc:
+  max_hard_errors: 1
+  allowed_codes: []
+  max_warnings: 200
