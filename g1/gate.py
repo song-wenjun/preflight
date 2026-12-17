@@ -606,6 +606,12 @@ def rule_R3(spec, ctx):
     只判"有共网"会假通过（上拉电阻 + 去耦电容同挂 GND），必须落在定时脚上。
     """
     FUNCS = ("TRIG", "THRES", "DISCH", "CONT")
+    _funcs = spec.get("functions") or []
+    if not any(isinstance(f, dict) and f.get("kind") == "oscillator" for f in _funcs):
+        return [result(
+            "R3", "fail", "pass",
+            "spec 没有声明 kind=oscillator 的功能，本条不适用。",
+            "§5 R3 只判 spec.functions 里 kind=oscillator 的项", "")]
     timers = [ref for ref, c in ctx["class_of"].items() if c["class"] == "timer"]
     if not timers:
         return [result(

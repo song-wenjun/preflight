@@ -1,0 +1,925 @@
+{
+  "generated_at": "2026-12-17T22:48:56+08:00",
+  "editor_version": "4.1.128",
+  "cli_version": null,
+  "sample": "complex-1",
+  "project": "D:/preflight-repo/matrix/work/complex-1/complex-1.eprj3",
+  "via": "canvas",
+  "pages": [
+    {
+      "schematic": "Schematic1",
+      "page": "P1",
+      "components": 36
+    }
+  ],
+  "parts": [
+    {
+      "ref": "BT1",
+      "lcsc": "C2988620",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "C1",
+      "lcsc": "C15850",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "C10",
+      "lcsc": "C14663",
+      "pins": [
+        {
+          "num": "1",
+          "name": "1"
+        },
+        {
+          "num": "2",
+          "name": "2"
+        }
+      ]
+    },
+    {
+      "ref": "C11",
+      "lcsc": "C14663",
+      "pins": [
+        {
+          "num": "1",
+          "name": "1"
+        },
+        {
+          "num": "2",
+          "name": "2"
+        }
+      ]
+    },
+    {
+      "ref": "C2",
+      "lcsc": "C15850",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "C3",
+      "lcsc": "C14663",
+      "pins": [
+        {
+          "num": "1",
+          "name": "1"
+        },
+        {
+          "num": "2",
+          "name": "2"
+        }
+      ]
+    },
+    {
+      "ref": "C4",
+      "lcsc": "C15849",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "C5",
+      "lcsc": "C15849",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "C6",
+      "lcsc": "C15850",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "C7",
+      "lcsc": "C14663",
+      "pins": [
+        {
+          "num": "1",
+          "name": "1"
+        },
+        {
+          "num": "2",
+          "name": "2"
+        }
+      ]
+    },
+    {
+      "ref": "C8",
+      "lcsc": "C15849",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "C9",
+      "lcsc": "C14663",
+      "pins": [
+        {
+          "num": "1",
+          "name": "1"
+        },
+        {
+          "num": "2",
+          "name": "2"
+        }
+      ]
+    },
+    {
+      "ref": "D1",
+      "lcsc": "C55109522",
+      "pins": [
+        {
+          "num": "1",
+          "name": "DO"
+        },
+        {
+          "num": "2",
+          "name": "GND"
+        },
+        {
+          "num": "3",
+          "name": "DI"
+        },
+        {
+          "num": "4",
+          "name": "VDD"
+        }
+      ]
+    },
+    {
+      "ref": "J1",
+      "lcsc": "C165948",
+      "pins": [
+        {
+          "num": "A1B12",
+          "name": "GND"
+        },
+        {
+          "num": "A4B9",
+          "name": "VBUS"
+        },
+        {
+          "num": "B8",
+          "name": "SBU2"
+        },
+        {
+          "num": "A5",
+          "name": "CC1"
+        },
+        {
+          "num": "B7",
+          "name": "DN2"
+        },
+        {
+          "num": "A6",
+          "name": "DP1"
+        },
+        {
+          "num": "A7",
+          "name": "DN1"
+        },
+        {
+          "num": "B6",
+          "name": "DP2"
+        },
+        {
+          "num": "A8",
+          "name": "SBU1"
+        },
+        {
+          "num": "B5",
+          "name": "CC2"
+        },
+        {
+          "num": "B4A9",
+          "name": "VBUS"
+        },
+        {
+          "num": "B1A12",
+          "name": "GND"
+        },
+        {
+          "num": "4",
+          "name": "EH"
+        },
+        {
+          "num": "3",
+          "name": "EH"
+        },
+        {
+          "num": "2",
+          "name": "EH"
+        },
+        {
+          "num": "1",
+          "name": "EH"
+        }
+      ]
+    },
+    {
+      "ref": "J2",
+      "lcsc": "C492405",
+      "pins": [
+        {
+          "num": "1",
+          "name": "1"
+        },
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "3",
+          "name": "3"
+        },
+        {
+          "num": "4",
+          "name": "4"
+        },
+        {
+          "num": "5",
+          "name": "5"
+        },
+        {
+          "num": "6",
+          "name": "6"
+        }
+      ]
+    },
+    {
+      "ref": "Q1",
+      "lcsc": "C16052",
+      "pins": [
+        {
+          "num": "1",
+          "name": "D12"
+        },
+        {
+          "num": "2",
+          "name": "S1"
+        },
+        {
+          "num": "3",
+          "name": "S1"
+        },
+        {
+          "num": "4",
+          "name": "G1"
+        },
+        {
+          "num": "5",
+          "name": "G2"
+        },
+        {
+          "num": "6",
+          "name": "S2"
+        },
+        {
+          "num": "7",
+          "name": "S2"
+        },
+        {
+          "num": "8",
+          "name": "D12"
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "lcsc": "C23186",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "R10",
+      "lcsc": "C21190",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "R11",
+      "lcsc": "C25804",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "lcsc": "C23186",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "R3",
+      "lcsc": "C22975",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "R4",
+      "lcsc": "C23162",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "R5",
+      "lcsc": "C23162",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "R6",
+      "lcsc": "C25804",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "R7",
+      "lcsc": "C25804",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "R8",
+      "lcsc": "C23138",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "R9",
+      "lcsc": "C21190",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
+        }
+      ]
+    },
+    {
+      "ref": "SW1",
+      "lcsc": "C318884",
+      "pins": [
+        {
+          "num": "2",
+          "name": "B"
+        },
+        {
+          "num": "1",
+          "name": "A"
+        },
+        {
+          "num": "4",
+          "name": "D"
+        },
+        {
+          "num": "3",
+          "name": "C"
+        }
+      ]
+    },
+    {
+      "ref": "SW2",
+      "lcsc": "C318884",
+      "pins": [
+        {
+          "num": "2",
+          "name": "B"
+        },
+        {
+          "num": "1",
+          "name": "A"
+        },
+        {
+          "num": "4",
+          "name": "D"
+        },
+        {
+          "num": "3",
+          "name": "C"
+        }
+      ]
+    },
+    {
+      "ref": "U1",
+      "lcsc": "C16581",
+      "pins": [
+        {
+          "num": "5",
+          "name": "BAT"
+        },
+        {
+          "num": "1",
+          "name": "TEMP"
+        },
+        {
+          "num": "2",
+          "name": "PROG"
+        },
+        {
+          "num": "3",
+          "name": "GND"
+        },
+        {
+          "num": "4",
+          "name": "VCC"
+        },
+        {
+          "num": "8",
+          "name": "CE"
+        },
+        {
+          "num": "7",
+          "name": "CHRG#"
+        },
+        {
+          "num": "6",
+          "name": "STDBY#"
+        },
+        {
+          "num": "9",
+          "name": "EP"
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "lcsc": "C2927799",
+      "pins": [
+        {
+          "num": "1",
+          "name": "OD"
+        },
+        {
+          "num": "2",
+          "name": "CSI"
+        },
+        {
+          "num": "3",
+          "name": "OC"
+        },
+        {
+          "num": "4",
+          "name": "NC"
+        },
+        {
+          "num": "5",
+          "name": "VDD"
+        },
+        {
+          "num": "6",
+          "name": "VSS"
+        }
+      ]
+    },
+    {
+      "ref": "U3",
+      "lcsc": "C82942",
+      "pins": [
+        {
+          "num": "1",
+          "name": "VIN"
+        },
+        {
+          "num": "2",
+          "name": "VSS"
+        },
+        {
+          "num": "3",
+          "name": "CE"
+        },
+        {
+          "num": "4",
+          "name": "NC"
+        },
+        {
+          "num": "5",
+          "name": "VOUT"
+        }
+      ]
+    },
+    {
+      "ref": "U4",
+      "lcsc": "C2838502",
+      "pins": [
+        {
+          "num": "1",
+          "name": "GND"
+        },
+        {
+          "num": "2",
+          "name": "GND"
+        },
+        {
+          "num": "3",
+          "name": "3V3"
+        },
+        {
+          "num": "4",
+          "name": "NC"
+        },
+        {
+          "num": "5",
+          "name": "IO2"
+        },
+        {
+          "num": "6",
+          "name": "IO3"
+        },
+        {
+          "num": "7",
+          "name": "NC"
+        },
+        {
+          "num": "8",
+          "name": "EN"
+        },
+        {
+          "num": "9",
+          "name": "NC"
+        },
+        {
+          "num": "10",
+          "name": "NC"
+        },
+        {
+          "num": "11",
+          "name": "GND"
+        },
+        {
+          "num": "12",
+          "name": "IO0"
+        },
+        {
+          "num": "13",
+          "name": "IO1"
+        },
+        {
+          "num": "14",
+          "name": "GND"
+        },
+        {
+          "num": "15",
+          "name": "NC"
+        },
+        {
+          "num": "16",
+          "name": "IO10"
+        },
+        {
+          "num": "17",
+          "name": "NC"
+        },
+        {
+          "num": "18",
+          "name": "IO4"
+        },
+        {
+          "num": "19",
+          "name": "IO5"
+        },
+        {
+          "num": "20",
+          "name": "IO6"
+        },
+        {
+          "num": "21",
+          "name": "IO7"
+        },
+        {
+          "num": "22",
+          "name": "IO8"
+        },
+        {
+          "num": "23",
+          "name": "IO9"
+        },
+        {
+          "num": "24",
+          "name": "NC"
+        },
+        {
+          "num": "25",
+          "name": "NC"
+        },
+        {
+          "num": "26",
+          "name": "IO18"
+        },
+        {
+          "num": "27",
+          "name": "IO19"
+        },
+        {
+          "num": "28",
+          "name": "NC"
+        },
+        {
+          "num": "29",
+          "name": "NC"
+        },
+        {
+          "num": "30",
+          "name": "RXD0"
+        },
+        {
+          "num": "31",
+          "name": "TXD0"
+        },
+        {
+          "num": "32",
+          "name": "NC"
+        },
+        {
+          "num": "33",
+          "name": "NC"
+        },
+        {
+          "num": "34",
+          "name": "NC"
+        },
+        {
+          "num": "35",
+          "name": "NC"
+        },
+        {
+          "num": "36",
+          "name": "GND"
+        },
+        {
+          "num": "37",
+          "name": "GND"
+        },
+        {
+          "num": "38",
+          "name": "GND"
+        },
+        {
+          "num": "39",
+          "name": "GND"
+        },
+        {
+          "num": "40",
+          "name": "GND"
+        },
+        {
+          "num": "41",
+          "name": "GND"
+        },
+        {
+          "num": "42",
+          "name": "GND"
+        },
+        {
+          "num": "43",
+          "name": "GND"
+        },
+        {
+          "num": "44",
+          "name": "GND"
+        },
+        {
+          "num": "45",
+          "name": "GND"
+        },
+        {
+          "num": "46",
+          "name": "GND"
+        },
+        {
+          "num": "47",
+          "name": "GND"
+        },
+        {
+          "num": "48",
+          "name": "GND"
+        },
+        {
+          "num": "49",
+          "name": "GND"
+        },
+        {
+          "num": "50",
+          "name": "GND"
+        },
+        {
+          "num": "51",
+          "name": "GND"
+        },
+        {
+          "num": "52",
+          "name": "GND"
+        },
+        {
+          "num": "53",
+          "name": "GND"
+        }
+      ]
+    },
+    {
+      "ref": "U5",
+      "lcsc": "C77361",
+      "pins": [
+        {
+          "num": "1",
+          "name": "SDA"
+        },
+        {
+          "num": "2",
+          "name": "ADDR"
+        },
+        {
+          "num": "3",
+          "name": "ALERT"
+        },
+        {
+          "num": "4",
+          "name": "SCL"
+        },
+        {
+          "num": "5",
+          "name": "VDD"
+        },
+        {
+          "num": "6",
+          "name": "nRESET"
+        },
+        {
+          "num": "7",
+          "name": "R"
+        },
+        {
+          "num": "8",
+          "name": "VSS"
+        },
+        {
+          "num": "9",
+          "name": "EPAD"
+        }
+      ]
+    },
+    {
+      "ref": "U6",
+      "lcsc": "C5248080",
+      "pins": [
+        {
+          "num": "1",
+          "name": "GND"
+        },
+        {
+          "num": "2",
+          "name": "VCC"
+        },
+        {
+          "num": "3",
+          "name": "SCL"
+        },
+        {
+          "num": "4",
+          "name": "SDA"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "duplicate_refs": []
+}

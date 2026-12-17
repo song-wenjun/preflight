@@ -1,0 +1,55 @@
+project:
+  name: complex-1
+  project_path: "D:/preflight-repo/matrix/work/complex-1/complex-1.eprj3"
+
+power:
+  source: usb_c
+  rails:
+    - { name: VBUS,  nominal: 5.0, tolerance: [4.75, 5.25] }
+    - { name: BAT_P, nominal: 3.7, tolerance: [3.0, 4.2] }
+    - { name: 3V3,   nominal: 3.3, tolerance: [3.15, 3.45] }
+  require_decoupling:
+    - { on: VBUS, min_uf: 1.0 }
+    - { on: BAT_P, min_uf: 1.0 }
+    - { on: 3V3,  min_uf: 1.0 }
+
+interfaces:
+  - name: usb_c_in
+    kind: usb_c
+    role: sink
+    cc_pulldown_kohm: 5.1
+    protection: { tvs: required }
+
+ics:
+  - { ref: U1, lcsc: C16581,   kind: charger,   required_pins: [1,2,3,4,5,6,7,8,9] }
+  - { ref: U2, lcsc: C2927799, kind: protect,   required_pins: [1,2,3,5,6] }
+  - { ref: U3, lcsc: C82942,   kind: ldo,       required_pins: [1,2,3,5] }
+  - { ref: U4, lcsc: C2838502, kind: mcu,       required_pins: [1,2,3,8,11,14,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53] }
+  - { ref: U5, lcsc: C77361,   kind: sensor,    required_pins: [1,4,5,6,8] }
+  - { ref: U6, lcsc: C5248080, kind: oled,      required_pins: [1,2,3,4] }
+  - ref: J1
+    lcsc: C165948
+    kind: usb_c
+    required_pins: []
+    exempt_pins:
+      - { pin: A6, reason: "USB-C D+ 未使用（只取电）", ref_doc: "USB Type-C Spec R2.0 §4.5.1.1" }
+      - { pin: A7, reason: "USB-C D- 未使用（只取电）", ref_doc: "USB Type-C Spec R2.0 §4.5.1.1" }
+      - { pin: A8, reason: "SBU1 未使用（只取电）", ref_doc: "USB Type-C Spec R2.0 §4.5.2" }
+      - { pin: B6, reason: "USB-C D+ 未使用（只取电）", ref_doc: "USB Type-C Spec R2.0 §4.5.1.1" }
+      - { pin: B7, reason: "USB-C D- 未使用（只取电）", ref_doc: "USB Type-C Spec R2.0 §4.5.1.1" }
+      - { pin: B8, reason: "SBU2 未使用（只取电）", ref_doc: "USB Type-C Spec R2.0 §4.5.2" }
+
+functions:
+  - name: night_light
+    kind: indicator
+    drive: { ref: D1 }
+
+current_budget: []
+
+nets:
+  required: [GND, VBUS, BAT_P, 3V3, I2C_SCL, I2C_SDA]
+  forbidden_float: true
+drc:
+  max_hard_errors: 1
+  allowed_codes: []
+  max_warnings: 200
