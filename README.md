@@ -177,6 +177,7 @@ out/       判定结果（随版本冻结）
 - 2026-12-16：换版本复现（3.2.215 无 CLI）→ 兼容边界见 `docs/compat.md`
 - 2026-12-17：模糊提示词实验（vague-1）；R3 改为按 spec.functions 判定适用范围
 - 2026-12-18：complex-1 端到端全绿（C3 达成）；attrs 补 15 个料号；G5 4/4
+- 2026-12-18：演示视频发布 B 站 https://www.bilibili.com/video/BV1g2mXzBEkJ （98.8 秒）
 
 ## License
 
