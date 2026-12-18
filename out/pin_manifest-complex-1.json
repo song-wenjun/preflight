@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T22:48:56+08:00",
+  "generated_at": "2026-12-18T20:41:36+08:00",
   "editor_version": "4.1.128",
   "cli_version": null,
   "sample": "complex-1",
@@ -9,7 +9,7 @@
     {
       "schematic": "Schematic1",
       "page": "P1",
-      "components": 36
+      "components": 37
     }
   ],
   "parts": [
@@ -200,6 +200,20 @@
         {
           "num": "4",
           "name": "VDD"
+        }
+      ]
+    },
+    {
+      "ref": "D2",
+      "lcsc": "C964889",
+      "pins": [
+        {
+          "num": "2",
+          "name": "2"
+        },
+        {
+          "num": "1",
+          "name": "1"
         }
       ]
     },

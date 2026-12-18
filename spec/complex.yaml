@@ -21,7 +21,13 @@ interfaces:
     protection: { tvs: required }
 
 ics:
-  - { ref: U1, lcsc: C16581,   kind: charger,   required_pins: [1,2,3,4,5,6,7,8,9] }
+  - ref: U1
+    lcsc: C16581
+    kind: charger
+    required_pins: [1,2,3,4,5,6,7,8,9]
+    exempt_pins:
+      - { pin: "6", reason: "CHRG# 状态输出未使用（省略状态 LED）", ref_doc: "TP4056 datasheet: CHRG#/STDBY# are open-drain status outputs" }
+      - { pin: "7", reason: "STDBY# 状态输出未使用（省略状态 LED）", ref_doc: "TP4056 datasheet: CHRG#/STDBY# are open-drain status outputs" }
   - { ref: U2, lcsc: C2927799, kind: protect,   required_pins: [1,2,3,5,6] }
   - { ref: U3, lcsc: C82942,   kind: ldo,       required_pins: [1,2,3,5] }
   - { ref: U4, lcsc: C2838502, kind: mcu,       required_pins: [1,2,3,8,11,14,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53] }
