@@ -2,6 +2,8 @@
 
 **给 AI 画的电路板加一道验收链。**
 
+> 参赛话题：**#嘉立创EDA AI生态热身赛**
+
 嘉立创 EDA 的 DRC 判的是「有没有连」，不判「连得对不对」。preflight 补这一层：把板级意图写成可判定的约束，在原理图到 PCB 的每个里程碑上逐段过闸，失败时给出「哪错了 / 凭什么 / 怎么改」。
 
 > 它不替代 DRC。DRC 管连通性，preflight 管意图。
@@ -102,6 +104,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run-all.ps1 -Sample lceda-
      依据：drive.basis = …；Vf=1.8~2.4V；R=430Ω
      改法：降低串联电阻或改用其他驱动方式
 ```
+
+
+## 复现说明：三个可运行测试案例
+
+环境：Python 3.10+（纯标准库，无第三方依赖）；Windows 上跑 G0/G5/G6 需带 CLI 的嘉立创EDA 4.x 客户端。
+
+| # | 命令 | 预期结果 |
+|---|---|---|
+| C1 回归 | `python g1/gate.py --selftest` | 打印 `SELFTEST PASSED`；变异 主召回 5/5、全召回 7/7、clean 8/8；min 6 红 / breath 0 红 |
+| C2 边界 | `python g1/test_edge.py` | 5 个坏输入全部**无 traceback**：缺文件 exit 2、坏 JSON 正常报缺失、空 spec exit 2 |
+| C3 四门 | `powershell -File .\run-all.ps1 -Sample lceda-555-breath` | `RESULT: PASS (exit 0)`（G0 11/0/0 · G1 6/0/0 · G5 4/0/0 · G6 1/0/0）；`complex-1` 同样 PASS |
+
+（`run-all.ps1` 需要 Windows + 嘉立创EDA 客户端；文件在 `samples/` 下，样本只读。）
 
 ## 多模型实测（2026-12-13）
 
