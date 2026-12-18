@@ -1,0 +1,125 @@
+{
+ "@context": "http://schema.org",
+ "@type": "Product",
+ "name": "XFCN PZ254V-11-06P",
+ "sku": "C492405",
+ "mpn": "PZ254V-11-06P",
+ "brand": {
+  "@type": "Brand",
+  "name": "XFCN"
+ },
+ "description": "Pin Header 6 Position 2.54mm Pitch Single Row Through Hole -40℃~+105℃",
+ "image": [
+  "https://assets.lcsc.com/images/lcsc/900x900/20240304_XFCN-PZ254V-11-06P_C492405_front.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20240304_XFCN-PZ254V-11-06P_C492405_back.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20240304_XFCN-PZ254V-11-06P_C492405_blank.jpg"
+ ],
+ "category": "Connectors/Headers, Male Pins",
+ "offers": {
+  "@type": "Offer",
+  "url": "https://www.lcsc.com/product-detail/C492405.html",
+  "priceCurrency": "USD",
+  "price": 0.022,
+  "itemCondition": "http://schema.org/NewCondition",
+  "availability": "http://schema.org/InStock",
+  "inventoryLevel": 105620,
+  "seller": {
+   "@type": "Organization",
+   "name": "LCSC Electronics",
+   "url": "https://www.lcsc.com/"
+  },
+  "description": ""
+ },
+ "additionalProperty": [
+  {
+   "@type": "PropertyValue",
+   "name": "Package",
+   "value": "Through Hole,P=2.54mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Connector Type",
+   "value": "Through Hole"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Voltage Rating (Max)",
+   "value": "250V"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Contact Material",
+   "value": "Brass"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Number of Rows",
+   "value": "1"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Pitch",
+   "value": "2.54mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Circluar Pins/Square Pins",
+   "value": "Square pin"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Current Rating",
+   "value": "3A"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Insulation Height",
+   "value": "2.5mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Length of Mating Pin",
+   "value": "6.1mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Number of PINs",
+   "value": "6P"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Operating Temperature",
+   "value": "-40℃~+105℃"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Length of End Connection Pin",
+   "value": "3mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Contact Plating",
+   "value": "Gold"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Color",
+   "value": "Black"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Pin Structure",
+   "value": "1x6P"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Row Spacing",
+   "value": "-"
+  }
+ ],
+ "subjectOf": {
+  "@type": "DigitalDocument",
+  "name": "Datasheet",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/3b85a1cdf6ed945f2e278f00c1e42442.pdf?productCode=C492405"
+ }
+}

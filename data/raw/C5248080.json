@@ -1,0 +1,95 @@
+{
+ "@context": "http://schema.org",
+ "@type": "Product",
+ "name": "HS HS96L03W2C03",
+ "sku": "C5248080",
+ "mpn": "HS96L03W2C03",
+ "brand": {
+  "@type": "Brand",
+  "name": "HS"
+ },
+ "description": "0.96 128x64 SSD1315 chip I2C LCD, OLED, Graphic ",
+ "image": [
+  "https://assets.lcsc.com/images/lcsc/900x900/20230703_HS-HS96L03W2C03_C5248080_front.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20230703_HS-HS96L03W2C03_C5248080_back.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20230703_HS-HS96L03W2C03_C5248080_blank.jpg"
+ ],
+ "category": "Displays/LCD, OLED, Graphic",
+ "offers": {
+  "@type": "Offer",
+  "url": "https://www.lcsc.com/product-detail/C5248080.html",
+  "priceCurrency": "USD",
+  "price": 1.2967,
+  "itemCondition": "http://schema.org/NewCondition",
+  "availability": "http://schema.org/InStock",
+  "inventoryLevel": 3574,
+  "seller": {
+   "@type": "Organization",
+   "name": "LCSC Electronics",
+   "url": "https://www.lcsc.com/"
+  },
+  "description": ""
+ },
+ "additionalProperty": [
+  {
+   "@type": "PropertyValue",
+   "name": "Package",
+   "value": "-"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Display Range",
+   "value": "21.744x10.864mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Function",
+   "value": "-"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Quiescent Current",
+   "value": "-"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Operating Temperature",
+   "value": "-40℃~+70℃"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Size",
+   "value": "0.96"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Dot Pixels",
+   "value": "128x64"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Controller Type",
+   "value": "SSD1315 chip"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Display Color",
+   "value": "White"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Type of Drive",
+   "value": "Passive (PMOLED)"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Interface",
+   "value": "I2C"
+  }
+ ],
+ "subjectOf": {
+  "@type": "DigitalDocument",
+  "name": "Datasheet",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/4cfb1fe29ff7e4fbff30eb4e2a452c3a.pdf?productCode=C5248080"
+ }
+}

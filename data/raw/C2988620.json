@@ -1,0 +1,70 @@
+{
+ "@context": "http://schema.org",
+ "@type": "Product",
+ "name": "MYOUNG BH-18650-B1BA002",
+ "sku": "C2988620",
+ "mpn": "BH-18650-B1BA002",
+ "brand": {
+  "@type": "Brand",
+  "name": "MYOUNG"
+ },
+ "description": "Battery Holder BH-Au Compatible with 18650 Battery Horizontal SMT 180 Degree",
+ "image": [
+  "https://assets.lcsc.com/images/lcsc/900x900/20230801_MYOUNG-BH-18650-B1BA002_C2988620_front.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20230801_MYOUNG-BH-18650-B1BA002_C2988620_back.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20230801_MYOUNG-BH-18650-B1BA002_C2988620_blank.jpg"
+ ],
+ "category": "Industrial control electrical/Battery Holders, Clips, Contacts",
+ "offers": {
+  "@type": "Offer",
+  "url": "https://www.lcsc.com/product-detail/C2988620.html",
+  "priceCurrency": "USD",
+  "price": 0.9457,
+  "itemCondition": "http://schema.org/NewCondition",
+  "availability": "http://schema.org/InStock",
+  "inventoryLevel": 818,
+  "seller": {
+   "@type": "Organization",
+   "name": "LCSC Electronics",
+   "url": "https://www.lcsc.com/"
+  },
+  "description": ""
+ },
+ "additionalProperty": [
+  {
+   "@type": "PropertyValue",
+   "name": "Package",
+   "value": "-"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Applicable battery specifications",
+   "value": "18650"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Contact coating",
+   "value": "Gold plating"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Contact material",
+   "value": "Phosphor Bronze"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Operating Temperature",
+   "value": "-25~85℃"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Type",
+   "value": "Battery holder"
+  }
+ ],
+ "subjectOf": {
+  "@type": "DigitalDocument",
+  "name": "Datasheet",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/5f2599547507c2c2cd861970e69d32be.pdf?productCode=C2988620"
+ }
+}

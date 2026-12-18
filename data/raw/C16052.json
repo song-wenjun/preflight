@@ -1,0 +1,104 @@
+{
+ "@context": "http://schema.org",
+ "@type": "Product",
+ "name": "Fortune Semicon FS8205A",
+ "sku": "C16052",
+ "mpn": "FS8205A",
+ "brand": {
+  "@type": "Brand",
+  "name": "Fortune Semicon"
+ },
+ "description": "N-Channel Array 20V 9A 1W Surface Mount TSSOP-8",
+ "image": [
+  "https://assets.lcsc.com/images/lcsc/900x900/20180914_Fortune-Semicon-FS8205A_C16052_front.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20180914_Fortune-Semicon-FS8205A_C16052_back.jpg"
+ ],
+ "category": "Transistors/Thyristors/Single FETs, MOSFETs",
+ "offers": {
+  "@type": "Offer",
+  "url": "https://www.lcsc.com/product-detail/C16052.html",
+  "priceCurrency": "USD",
+  "price": 0.181,
+  "itemCondition": "http://schema.org/NewCondition",
+  "availability": "http://schema.org/OutOfStock",
+  "inventoryLevel": 0,
+  "seller": {
+   "@type": "Organization",
+   "name": "LCSC Electronics",
+   "url": "https://www.lcsc.com/"
+  },
+  "description": ""
+ },
+ "additionalProperty": [
+  {
+   "@type": "PropertyValue",
+   "name": "Package",
+   "value": "TSSOP-8"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Configuration",
+   "value": "-"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Operating Temperature",
+   "value": "-55℃~+150℃"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Drain to Source Voltage",
+   "value": "20V"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Output Capacitance(Coss)",
+   "value": "-"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Current - Continuous Drain(Id)",
+   "value": "9A"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Pd - Power Dissipation",
+   "value": "1W"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "RDS(on)",
+   "value": "35mΩ@2.5V"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Number",
+   "value": "2 N-Channel"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Gate Charge(Qg)",
+   "value": "-"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Vgs",
+   "value": "±12V"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Gate Threshold Voltage (Vgs(th))",
+   "value": "1V"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Type",
+   "value": "N-Channel"
+  }
+ ],
+ "subjectOf": {
+  "@type": "DigitalDocument",
+  "name": "Datasheet",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/36a54836e5c348019e2245591dab54ff.pdf?productCode=C16052"
+ }
+}

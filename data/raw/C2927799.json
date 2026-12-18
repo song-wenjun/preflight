@@ -1,0 +1,95 @@
+{
+ "@context": "http://schema.org",
+ "@type": "Product",
+ "name": "YONGYUTAI DW01A",
+ "sku": "C2927799",
+ "mpn": "DW01A",
+ "brand": {
+  "@type": "Brand",
+  "name": "YONGYUTAI"
+ },
+ "description": "Battery Protection IC Lithium-ion/Polymer SOT-23-6",
+ "image": [
+  "https://assets.lcsc.com/images/lcsc/900x900/20250816_YONGYUTAI-DW01A_C2927799_front.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20250816_YONGYUTAI-DW01A_C2927799_back.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20250816_YONGYUTAI-DW01A_C2927799_blank.jpg"
+ ],
+ "category": "Power Management (PMIC)/Battery Management",
+ "offers": {
+  "@type": "Offer",
+  "url": "https://www.lcsc.com/product-detail/C2927799.html",
+  "priceCurrency": "USD",
+  "price": 0.0125,
+  "itemCondition": "http://schema.org/NewCondition",
+  "availability": "http://schema.org/InStock",
+  "inventoryLevel": 10060,
+  "seller": {
+   "@type": "Organization",
+   "name": "LCSC Electronics",
+   "url": "https://www.lcsc.com/"
+  },
+  "description": ""
+ },
+ "additionalProperty": [
+  {
+   "@type": "PropertyValue",
+   "name": "Package",
+   "value": "SOT-23-6"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Operating Temperature",
+   "value": "-40℃~+85℃"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Interface",
+   "value": "-"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Quiescent Current",
+   "value": "4uA"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "0V Battery Charge",
+   "value": "Support"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Operating Voltage",
+   "value": "1.5V~8V"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Type of Battery",
+   "value": "Lithium Battery"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Features",
+   "value": "Overcharge protection;Over-discharge protection;Overcurrent Protection;Short-Circuit  Protection"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "The Chip Type",
+   "value": "Protection IC"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Balance Current",
+   "value": "-"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Charge Current - Max",
+   "value": "-"
+  }
+ ],
+ "subjectOf": {
+  "@type": "DigitalDocument",
+  "name": "Datasheet",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/21e4aea302d2085d70caa9efa31f6a51.pdf?productCode=C2927799"
+ }
+}

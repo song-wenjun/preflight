@@ -14,7 +14,7 @@
   ],
   "warn_channel": true,
   "sample": "complex-1",
-  "generated_at": "2026-12-18T20:41:36+08:00",
+  "generated_at": "2026-12-18T20:44:51+08:00",
   "inputs": {
     "spec": {
       "path": "spec\\complex.yaml",
@@ -35,8 +35,8 @@
     },
     "attrs": {
       "path": "D:\\preflight-repo\\data\\attrs.csv",
-      "sha256_16": "b8bb2d7ccf1eea4d",
-      "fingerprint": "0f07b9fdc86c1caa",
+      "sha256_16": "59e2616c37e8e928",
+      "fingerprint": "5bfeacb79b70e4fd",
       "invalid_rows": []
     },
     "pinmanifest": {
@@ -53,7 +53,7 @@
     },
     "bom": {
       "path": "out\\complex-1.bom.csv",
-      "sha256_16": "ea915320ee9aa972"
+      "sha256_16": "b81d29ff8600622e"
     }
   },
   "results": [
@@ -102,7 +102,7 @@
       "level": "fail",
       "status": "pass",
       "reason_kind": null,
-      "human": "VBUS 10uF（C1=10uF）≥ 1uF；BAT_P 10uF（C2=10uF）≥ 1uF；3V3 10.4uF（C6=10uF/C7=0.1uF/C9=0.1uF/C10=0.1uF/C11=0.1uF）≥ 1uF。",
+      "human": "VBUS 10uF（C1=10uF）≥ 1uF；BAT_P 11uF（C2=10uF/C4=1uF）≥ 1uF；3V3 11.4uF（C5=1uF/C6=10uF/C7=0.1uF/C9=0.1uF/C10=0.1uF/C11=0.1uF）≥ 1uF。",
       "basis": "§5 R5：require_decoupling 各网络电容总量达标",
       "fix": "",
       "details": []
@@ -248,134 +248,7 @@
   ],
   "r2_channel": "dual",
   "fail_closed_policy": "enabled",
-  "blocked_by_missing": [
-    {
-      "kind": "attrs_missing",
-      "ref": "BT1",
-      "mpn": "BH-18650-B1BA002",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "C4",
-      "mpn": "CL10A105KB8NNNC",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "C5",
-      "mpn": "CL10A105KB8NNNC",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "C8",
-      "mpn": "CL10A105KB8NNNC",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "D1",
-      "mpn": "WS2812C-2020-V6",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "J2",
-      "mpn": "PZ254V-11-06P",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "Q1",
-      "mpn": "FS8205A",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "R11",
-      "mpn": "0603WAF1002T5E",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "R3",
-      "mpn": "0603WAF2001T5E",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "R4",
-      "mpn": "0603WAF4701T5E",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "R5",
-      "mpn": "0603WAF4701T5E",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "R6",
-      "mpn": "0603WAF1002T5E",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "R7",
-      "mpn": "0603WAF1002T5E",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "R8",
-      "mpn": "0603WAF3300T5E",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "SW1",
-      "mpn": "TS-1187A-B-A-B",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "SW2",
-      "mpn": "TS-1187A-B-A-B",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "U2",
-      "mpn": "DW01A",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "U3",
-      "mpn": "ME6211C33M5G-N",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "U4",
-      "mpn": "ESP32-C3-MINI-1-N4",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "U5",
-      "mpn": "SHT30-DIS-B2.5KS",
-      "reason": "attrs.csv 无对应行"
-    },
-    {
-      "kind": "attrs_missing",
-      "ref": "U6",
-      "mpn": "HS96L03W2C03",
-      "reason": "attrs.csv 无对应行"
-    }
-  ],
+  "blocked_by_missing": [],
   "native_nc": {
     "available": false,
     "checked": [
@@ -399,112 +272,6 @@
     },
     "violation": 0,
     "missing_data": 0,
-    "missing_attrs": [
-      {
-        "ref": "BT1",
-        "mpn": "BH-18650-B1BA002",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "C4",
-        "mpn": "CL10A105KB8NNNC",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "C5",
-        "mpn": "CL10A105KB8NNNC",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "C8",
-        "mpn": "CL10A105KB8NNNC",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "D1",
-        "mpn": "WS2812C-2020-V6",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "J2",
-        "mpn": "PZ254V-11-06P",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "Q1",
-        "mpn": "FS8205A",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "R11",
-        "mpn": "0603WAF1002T5E",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "R3",
-        "mpn": "0603WAF2001T5E",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "R4",
-        "mpn": "0603WAF4701T5E",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "R5",
-        "mpn": "0603WAF4701T5E",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "R6",
-        "mpn": "0603WAF1002T5E",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "R7",
-        "mpn": "0603WAF1002T5E",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "R8",
-        "mpn": "0603WAF3300T5E",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "SW1",
-        "mpn": "TS-1187A-B-A-B",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "SW2",
-        "mpn": "TS-1187A-B-A-B",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "U2",
-        "mpn": "DW01A",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "U3",
-        "mpn": "ME6211C33M5G-N",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "U4",
-        "mpn": "ESP32-C3-MINI-1-N4",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "U5",
-        "mpn": "SHT30-DIS-B2.5KS",
-        "reason": "attrs.csv 无对应行"
-      },
-      {
-        "ref": "U6",
-        "mpn": "HS96L03W2C03",
-        "reason": "attrs.csv 无对应行"
-      }
-    ]
+    "missing_attrs": []
   }
 }

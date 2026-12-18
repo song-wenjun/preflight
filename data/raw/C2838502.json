@@ -1,0 +1,45 @@
+{
+ "@context": "http://schema.org",
+ "@type": "Product",
+ "name": "ESPRESSIF ESP32-C3-MINI-1-N4",
+ "sku": "C2838502",
+ "mpn": "ESP32-C3-MINI-1-N4",
+ "brand": {
+  "@type": "Brand",
+  "name": "ESPRESSIF"
+ },
+ "description": "SMD,16.6x13.2mm RF Transceiver Modules and Modems RoHS",
+ "image": [
+  "https://assets.lcsc.com/images/lcsc/900x900/20230120_Espressif-Systems-ESP32-C3-MINI-1-N4_C2838502_front.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20230120_Espressif-Systems-ESP32-C3-MINI-1-N4_C2838502_back.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20230120_Espressif-Systems-ESP32-C3-MINI-1-N4_C2838502_blank.jpg"
+ ],
+ "category": "IoT/Communication Modules/RF Transceiver Modules and Modems",
+ "offers": {
+  "@type": "Offer",
+  "url": "https://www.lcsc.com/product-detail/C2838502.html",
+  "priceCurrency": "USD",
+  "price": 2.0912,
+  "itemCondition": "http://schema.org/NewCondition",
+  "availability": "http://schema.org/InStock",
+  "inventoryLevel": 4207,
+  "seller": {
+   "@type": "Organization",
+   "name": "LCSC Electronics",
+   "url": "https://www.lcsc.com/"
+  },
+  "description": ""
+ },
+ "additionalProperty": [
+  {
+   "@type": "PropertyValue",
+   "name": "Package",
+   "value": "SMD,16.6x13.2mm"
+  }
+ ],
+ "subjectOf": {
+  "@type": "DigitalDocument",
+  "name": "Datasheet",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/b85cefb63b123fbd56d526684b37c21f.pdf?productCode=C2838502"
+ }
+}

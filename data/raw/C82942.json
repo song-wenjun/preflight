@@ -1,0 +1,90 @@
+{
+ "@context": "http://schema.org",
+ "@type": "Product",
+ "name": "MICRONE ME6211C33M5G-N",
+ "sku": "C82942",
+ "mpn": "ME6211C33M5G-N",
+ "brand": {
+  "@type": "Brand",
+  "name": "MICRONE"
+ },
+ "description": "3.3V Positive Fixed SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators RoHS",
+ "image": [
+  "https://assets.lcsc.com/images/lcsc/900x900/20221231_MICRONE-Nanjing-Micro-One-Elec-ME6211C33M5G-N_C82942_front.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20221231_MICRONE-Nanjing-Micro-One-Elec-ME6211C33M5G-N_C82942_back.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20221231_MICRONE-Nanjing-Micro-One-Elec-ME6211C33M5G-N_C82942_blank.jpg"
+ ],
+ "category": "Power Management (PMIC)/Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
+ "offers": {
+  "@type": "Offer",
+  "url": "https://www.lcsc.com/product-detail/C82942.html",
+  "priceCurrency": "USD",
+  "price": 0.0284,
+  "itemCondition": "http://schema.org/NewCondition",
+  "availability": "http://schema.org/InStock",
+  "inventoryLevel": 133340,
+  "seller": {
+   "@type": "Organization",
+   "name": "LCSC Electronics",
+   "url": "https://www.lcsc.com/"
+  },
+  "description": ""
+ },
+ "additionalProperty": [
+  {
+   "@type": "PropertyValue",
+   "name": "Package",
+   "value": "SOT-23-5"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Output Voltage",
+   "value": "3.3V"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Number of Outputs",
+   "value": "1"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Operating Temperature",
+   "value": "-40℃~+150℃"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Supply Current (Iq)",
+   "value": "60uA"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Output Configuration",
+   "value": "Positive"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Output Current",
+   "value": "500mA"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Operating Voltage",
+   "value": "6V"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Features",
+   "value": "Enable control;Short Circuit Protection;Over Current Protection"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Output Type",
+   "value": "Fixed"
+  }
+ ],
+ "subjectOf": {
+  "@type": "DigitalDocument",
+  "name": "Datasheet",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/d15331d096a848ac81a26b001a32d4e3.pdf?productCode=C82942"
+ }
+}

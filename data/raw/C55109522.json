@@ -1,0 +1,120 @@
+{
+ "@context": "http://schema.org",
+ "@type": "Product",
+ "name": "Worldsemi WS2812C-2020-V6",
+ "sku": "C55109522",
+ "mpn": "WS2812C-2020-V6",
+ "brand": {
+  "@type": "Brand",
+  "name": "Worldsemi"
+ },
+ "description": "矩形灯头 SMD2020-4P LED Indication - Discrete ",
+ "image": [
+  "https://assets.lcsc.com/images/lcsc/900x900/20260622_Worldsemi-WS2812C-2020-V6_C55109522_front.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20260622_Worldsemi-WS2812C-2020-V6_C55109522_back.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20260622_Worldsemi-WS2812C-2020-V6_C55109522_blank.jpg"
+ ],
+ "category": "Optoelectronics/LED Indication - Discrete",
+ "offers": {
+  "@type": "Offer",
+  "url": "https://www.lcsc.com/product-detail/C55109522.html",
+  "priceCurrency": "USD",
+  "price": 0.0524,
+  "itemCondition": "http://schema.org/NewCondition",
+  "availability": "http://schema.org/InStock",
+  "inventoryLevel": 396160,
+  "seller": {
+   "@type": "Organization",
+   "name": "LCSC Electronics",
+   "url": "https://www.lcsc.com/"
+  },
+  "description": ""
+ },
+ "additionalProperty": [
+  {
+   "@type": "PropertyValue",
+   "name": "Package",
+   "value": "SMD2020-4P"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Fall Time",
+   "value": "120us"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Voltage - Supply",
+   "value": "3.3V~5.3V"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Data Transmission Rate",
+   "value": "800Kbit/s"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Operating Temperature",
+   "value": "-40℃~+85℃"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Length",
+   "value": "2.2mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Height",
+   "value": "0.84mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Dominant Wavelength - R",
+   "value": "624nm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Installation method",
+   "value": "Top-mount"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Dominant Wavelength - B",
+   "value": "467nm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Width",
+   "value": "2mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Dominant Wavelength - G",
+   "value": "525nm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Luminous Intensity - R",
+   "value": "130mcd"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Luminous Intensity - B",
+   "value": "60mcd"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Luminous Intensity - G",
+   "value": "320mcd"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Lamp Holder Type",
+   "value": "矩形灯头"
+  }
+ ],
+ "subjectOf": {
+  "@type": "DigitalDocument",
+  "name": "Datasheet",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/8c7f104c99e52e4adb687ae84e594e95.pdf?productCode=C55109522"
+ }
+}

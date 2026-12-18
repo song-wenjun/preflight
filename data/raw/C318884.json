@@ -1,0 +1,115 @@
+{
+ "@context": "http://schema.org",
+ "@type": "Product",
+ "name": "XKB Connection TS-1187A-B-A-B",
+ "sku": "C318884",
+ "mpn": "TS-1187A-B-A-B",
+ "brand": {
+  "@type": "Brand",
+  "name": "XKB Connection"
+ },
+ "description": "Tactile Switch SPST 160gf 1.5mm 5.1mm x 5.1mm Surface Mount",
+ "image": [
+  "https://assets.lcsc.com/images/lcsc/900x900/20181028_XKB-Connection-TS-1187A-B-A-B_C318884_front.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20181028_XKB-Connection-TS-1187A-B-A-B_C318884_back.jpg",
+  "https://assets.lcsc.com/images/lcsc/900x900/20181028_XKB-Connection-TS-1187A-B-A-B_C318884_blank.jpg"
+ ],
+ "category": "Switches/Tactile Switches",
+ "offers": {
+  "@type": "Offer",
+  "url": "https://www.lcsc.com/product-detail/C318884.html",
+  "priceCurrency": "USD",
+  "price": 0.0102,
+  "itemCondition": "http://schema.org/NewCondition",
+  "availability": "http://schema.org/InStock",
+  "inventoryLevel": 109100,
+  "seller": {
+   "@type": "Organization",
+   "name": "LCSC Electronics",
+   "url": "https://www.lcsc.com/"
+  },
+  "description": ""
+ },
+ "additionalProperty": [
+  {
+   "@type": "PropertyValue",
+   "name": "Package",
+   "value": "SMD-4P,5.1x5.1mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "with Bracket",
+   "value": "Without Bracket"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Length",
+   "value": "5.1mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Operating Force",
+   "value": "1.6N"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Height",
+   "value": "1.5mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Voltage Rating",
+   "value": "12V"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Switching Life",
+   "value": "100,000 cycles"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Operating Temperature",
+   "value": "-30℃~+85℃"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Width",
+   "value": "5.1mm"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Actuator Style",
+   "value": "Round Button"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "With Lamp",
+   "value": "No"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Mounting Type",
+   "value": "Surface Mount,Vertical"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Actuator/Cap Color",
+   "value": "Gold"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Circuit",
+   "value": "SPST"
+  },
+  {
+   "@type": "PropertyValue",
+   "name": "Contact Current",
+   "value": "50mA"
+  }
+ ],
+ "subjectOf": {
+  "@type": "DigitalDocument",
+  "name": "Datasheet",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884"
+ }
+}
