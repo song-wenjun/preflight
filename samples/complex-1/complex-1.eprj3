@@ -1,0 +1,96 @@
+{
+  "name": "complex-1",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-17 22:00:23",
+  "updated_at": "2026-12-17 22:00:23",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "USB-C 充电 18650 温湿度 OLED 小夜灯",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "19ab8ac00f0509d4",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "fc05598ea1c8c195": {
+        "uuid": "fc05598ea1c8c195",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "c5881eda9bb16b89": {
+        "uuid": "c5881eda9bb16b89",
+        "name": "Schematic1",
+        "board": "fc05598ea1c8c195",
+        "source": "",
+        "version": "1797597650459",
+        "updateTime": 1797597650459
+      }
+    },
+    "sheets": {
+      "880bd8db16b37e4a": {
+        "uuid": "880bd8db16b37e4a",
+        "title": "P1",
+        "schematic_uuid": "c5881eda9bb16b89",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797597650459",
+        "updateTime": 1797597650459
+      }
+    },
+    "pcbs": {
+      "612f56c23f974625": {
+        "uuid": "612f56c23f974625",
+        "title": "PCB1",
+        "board": "fc05598ea1c8c195",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797598275346",
+        "updateTime": 1797598275346
+      }
+    },
+    "panels": {
+      "115db5dca9ffb8a0": {
+        "uuid": "115db5dca9ffb8a0",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "19ab8ac00f0509d4",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

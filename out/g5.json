@@ -2,10 +2,207 @@
   "gate": "G5",
   "version": "1",
   "batch": "drc+pcb-g51-g54",
-  "generated_at": "2026-12-16T18:19:12+08:00",
+  "generated_at": "2026-12-18T20:53:41+08:00",
   "root": "D:\\preflight-repo",
   "client": "D:\\lceda-pro\\lceda-pro.EXE",
   "samples": [
+    {
+      "sample": "complex-1",
+      "workDir": "samples/complex-1/work",
+      "spec": "spec/complex.yaml",
+      "pcbProject": "samples/complex-1/complex-1.eprj3",
+      "pcbProbe": {
+        "ok": true,
+        "error": null,
+        "sessionId": "f4ed4849-3d4e-4d7d-b1a4-b32ef80aa41e"
+      },
+      "netlist": null,
+      "drcFiles": {
+        "sch": [],
+        "pcb": [],
+        "unclassified": [
+          "samples/complex-1/work/drc-detail.json"
+        ]
+      },
+      "items": [
+        {
+          "id": "G5.1",
+          "title": "DRC 结果采集与归集",
+          "status": "skip",
+          "level": "skip",
+          "detail": "sch: skip（work 下没有 *drc*sch*.json）；pcb: skip（work 下没有 *drc*pcb*.json）；缺失路按 skip 处理，未当作 0",
+          "evidence": {
+            "sample": "complex-1",
+            "routes": {
+              "sch": {
+                "status": "skip",
+                "files": [],
+                "errors": [],
+                "bySeverity": {
+                  "error": 0,
+                  "warning": 0,
+                  "info": 0
+                },
+                "byCode": {
+                  "error": {},
+                  "warning": {},
+                  "info": {}
+                },
+                "objectHits": {},
+                "violations": [],
+                "unknownTypes": [],
+                "reason": "work 下没有 *drc*sch*.json"
+              },
+              "pcb": {
+                "status": "skip",
+                "files": [],
+                "errors": [],
+                "bySeverity": {
+                  "error": 0,
+                  "warning": 0,
+                  "info": 0
+                },
+                "byCode": {
+                  "error": {},
+                  "warning": {},
+                  "info": {}
+                },
+                "objectHits": {},
+                "violations": [],
+                "unknownTypes": [],
+                "reason": "work 下没有 *drc*pcb*.json"
+              }
+            },
+            "totals": {
+              "error": 0,
+              "warning": 0,
+              "info": 0
+            },
+            "collectedRoutes": [],
+            "missingRoutes": [
+              "sch",
+              "pcb"
+            ],
+            "failedRoutes": []
+          },
+          "remedy": "把 DRC 原始 JSON 放到 samples/complex-1/work/ 下：原理图命名含 drc+sch，PCB 命名含 drc+pcb",
+          "code": null
+        },
+        {
+          "id": "G5.2",
+          "title": "DRC 阈值判定",
+          "status": "skip",
+          "level": "skip",
+          "detail": "无可用 DRC 数据，无法判定阈值（sch: skip（work 下没有 *drc*sch*.json）；pcb: skip（work 下没有 *drc*pcb*.json））",
+          "evidence": {
+            "sample": "complex-1",
+            "spec": "spec/complex.yaml",
+            "specLoaded": true,
+            "thresholds": {
+              "max_hard_errors": 1,
+              "allowed_codes": [],
+              "max_warnings": 200
+            },
+            "observed": {
+              "hard_errors": 0,
+              "warnings": 0,
+              "infos": 0,
+              "errors_by_code": {},
+              "routes_used": [],
+              "routes_missing": [
+                "sch",
+                "pcb"
+              ],
+              "routes_failed": []
+            },
+            "allowed_codes": null,
+            "unexpected_codes": []
+          },
+          "remedy": "先补齐 G5.1 所需的 DRC 原始 JSON",
+          "code": null
+        },
+        {
+          "id": "G5.3",
+          "title": "覆铜与板框",
+          "status": "pass",
+          "level": "pass",
+          "detail": "覆铜 2 块，net 均非空；板框 1 条，闭合（容差 0.01mm）",
+          "evidence": {
+            "sample": "complex-1",
+            "toleranceMm": 0.01,
+            "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-90k6rozp\\complex-1\\complex-1.eprj3",
+            "pcbUuid": "612f56c23f974625",
+            "padApiCount": 182,
+            "treeReady": true,
+            "probeRaw": "\r\n{\"ok\":true,\"value\":{\"ok\":true,\"pcbUuid\":\"612f56c23f974625\",\"treeReady\":true,\"pours\":[{\"id\":\"f32cd11201d4ae5a\",\"net\":\"GND\",\"layer\":1,\"name\":\"GND_POUR_1\",\"preserveSilos\":false},{\"id\":\"7fa07d89da4f7a32\",\"net\":\"GND\",\"layer\":2,\"name\":\"GND_POUR_2\",\"preserveSilos\":false}],\"outlines\":[{\"id\":\"de07a46835728494\",\"pointCount\":5,\"first\":[-200,-2800],\"last\":[-200,-2800],\"srcPreview\":\"[-200,-2800,\\\"L\\\",-200,0,3800,0,3800,-2800,-200,-2800]\"}],\"components\":[{\"designator\":\"BT1\",\"pads\":[{\"id\":\"e11\",\"pin\":\"1\",\"net\":\"BAT_N\"},{\"id\":\"e12\",\"pin\":\"2\",\"net\":\"BAT_P\"}]},{\"designator\":\"C1\",\"pads\":[{\"id\":\"e15\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e16\",\"pin\":\"1\",\"net\":\"VBUS\"}]},{\"designator\":\"C2\",\"pads\":[{\"id\":\"e15\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e16\",\"pin\":\"1\",\"net\":\"BAT_P\"}]},{\"designator\":\"C3\",\"pads\":[{\"id\":\"e14\",\"pin\":\"2\",\"net\":\"BAT_N\"},{\"id\":\"e15\",\"pin\":\"1\",\"net\":\"DW_VDD\"}]},{\"designator\":\"C4\",\"pads\":[{\"id\":\"e14\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e15\",\"pin\":\"1\",\"net\":\"BAT_P\"}]},{\"designator\":\"C5\",\"pads\":[{\"id\":\"e14\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e15\",\"pin\":\"1\",\"net\":\"3V3\"}]},{\"designator\":\"C6\",\"pads\":[{\"id\":\"e15\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e16\",\"pin\":\"1\",\"net\":\"3V3\"}]},{\"designator\":\"C7\",\"pads\":[{\"id\":\"e14\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e15\",\"pin\":\"1\",\"net\":\"3V3\"}]},{\"designator\":\"C8\",\"pads\":[{\"id\":\"e14\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e15\",\"pin\":\"1\",\"net\":\"EN\"}]},{\"designator\":\"C9\",\"pads\":[{\"id\":\"e14\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e15\",\"pin\":\"1\",\"net\":\"3V3\"}]},{\"designator\":\"C10\",\"pads\":[{\"id\":\"e14\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e15\",\"pin\":\"1\",\"net\":\"3V3\"}]},{\"designator\":\"C11\",\"pads\":[{\"id\":\"e14\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e15\",\"pin\":\"1\",\"net\":\"3V3\"}]},{\"designator\":\"D1\",\"pads\":[{\"id\":\"e9\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e10\",\"pin\":\"3\",\"net\":\"LED_DIN\"},{\"id\":\"e11\",\"pin\":\"4\",\"net\":\"3V3\"},{\"id\":\"e12\",\"pin\":\"1\",\"net\":\"\"}]},{\"designator\":\"J1\",\"pads\":[{\"id\":\"e27\",\"pin\":\"B8\",\"net\":\"\"},{\"id\":\"e28\",\"pin\":\"A5\",\"net\":\"CC1\"},{\"id\":\"e29\",\"pin\":\"B7\",\"net\":\"\"},{\"id\":\"e30\",\"pin\":\"A6\",\"net\":\"\"},{\"id\":\"e31\",\"pin\":\"A7\",\"net\":\"\"},{\"id\":\"e32\",\"pin\":\"B6\",\"net\":\"\"},{\"id\":\"e33\",\"pin\":\"A8\",\"net\":\"\"},{\"id\":\"e34\",\"pin\":\"B5\",\"net\":\"CC2\"},{\"id\":\"e35\",\"pin\":\"A1B12\",\"net\":\"GND\"},{\"id\":\"e36\",\"pin\":\"B1A12\",\"net\":\"GND\"},{\"id\":\"e37\",\"pin\":\"B4A9\",\"net\":\"VBUS\"},{\"id\":\"e38\",\"pin\":\"A4B9\",\"net\":\"VBUS\"},{\"id\":\"e57\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e58\",\"pin\":\"1\",\"net\":\"GND\"},{\"id\":\"e59\",\"pin\":\"4\",\"net\":\"GND\"},{\"id\":\"e60\",\"pin\":\"3\",\"net\":\"GND\"}]},{\"designator\":\"J2\",\"pads\":[{\"id\":\"e14\",\"pin\":\"1\",\"net\":\"3V3\"},{\"id\":\"e15\",\"pin\":\"2\",\"net\":\"GND\"},{\"id\":\"e16\",\"pin\":\"3\",\"net\":\"UART_TX\"},{\"id\":\"e17\",\"pin\":\"4\",\"net\":\"UART_RX\"},{\"id\":\"e18\",\"pin\":\"5\",\"net\":\"EN\"},{\"id\":\"e19\",\"pin\":\"6\",\"net\":\"BOOT\"}]},{\"designator\":\"Q1\",\"pads\":[{\"id\":\"e11\",\"pin\":\"1\",\"net\":\"N_DRAIN\"},{\"id\":\"e12\",\"pin\":\"2\",\"net\":\"BAT_N\"},{\"id\":\"e13\",\"pin\":\"3\",\"net\":\"BAT_N\"},{\"id\":\"e14\",\"pin\":\"4\",\"net\":\"N_OD\"},{\"id\":\"e15\",\"pin\":\"8\",\"net\":\"N_DRAIN\"},{\"id\":\"e16\",\"pin\":\"7\",\"net\":\"GND\"},{\"id\":\"e17\",\"pin\":\"6\",\"net\":\"GND\"},{\"id\":\"e18\",\"pin\":\"5\",\"net\":\"N_OC\"}]},{\"designator\":\"",
+            "pours": [
+              {
+                "id": "f32cd11201d4ae5a",
+                "net": "GND",
+                "layer": 1,
+                "name": "GND_POUR_1",
+                "preserveSilos": false
+              },
+              {
+                "id": "7fa07d89da4f7a32",
+                "net": "GND",
+                "layer": 2,
+                "name": "GND_POUR_2",
+                "preserveSilos": false
+              }
+            ],
+            "emptyNetPours": [],
+            "outlines": [
+              {
+                "id": "de07a46835728494",
+                "pointCount": 5,
+                "first": [
+                  -200,
+                  -2800
+                ],
+                "last": [
+                  -200,
+                  -2800
+                ],
+                "srcPreview": "[-200,-2800,\"L\",-200,0,3800,0,3800,-2800,-200,-2800]",
+                "gapMil": 0.0,
+                "gapMm": 0.0,
+                "closed": true
+              }
+            ],
+            "outlineCount": 1
+          },
+          "remedy": "",
+          "code": null
+        },
+        {
+          "id": "G5.4",
+          "title": "pad→net 与网表一致",
+          "status": "skip",
+          "level": "skip",
+          "detail": "samples/complex-1/work 下无可用 *.net 网表，skip",
+          "evidence": {
+            "sample": "complex-1",
+            "pcb": {
+              "components": 35,
+              "pads": 182,
+              "padApiCount": 182,
+              "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-90k6rozp\\complex-1\\complex-1.eprj3",
+              "pcbUuid": "612f56c23f974625"
+            },
+            "netlistCandidates": []
+          },
+          "remedy": "把导出的 Protel 网表放到 samples/complex-1/work/ 下",
+          "code": null
+        }
+      ],
+      "summary": {
+        "pass": 1,
+        "fail": 0,
+        "skip": 3,
+        "warn": 0
+      }
+    },
     {
       "sample": "lceda-555-breath",
       "workDir": "samples/lceda-555-breath/work",
@@ -14,7 +211,7 @@
       "pcbProbe": {
         "ok": true,
         "error": null,
-        "sessionId": "44a23dad-6b8f-435e-9325-75097684be58"
+        "sessionId": "8fd2c3db-bfb1-470b-85df-adbe806cd070"
       },
       "netlist": "samples/lceda-555-breath/work/555breath.net",
       "drcFiles": {
@@ -207,7 +404,7 @@
           "evidence": {
             "sample": "lceda-555-breath",
             "toleranceMm": 0.01,
-            "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-klvq7txa\\lceda-555-breath\\lceda-555-breath.eprj3",
+            "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-stfcz1zi\\lceda-555-breath\\lceda-555-breath.eprj3",
             "pcbUuid": "6f05938f8e74597f",
             "padApiCount": 78,
             "treeReady": true,
@@ -264,7 +461,7 @@
               "components": 25,
               "pads": 78,
               "padApiCount": 78,
-              "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-klvq7txa\\lceda-555-breath\\lceda-555-breath.eprj3",
+              "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-stfcz1zi\\lceda-555-breath\\lceda-555-breath.eprj3",
               "pcbUuid": "6f05938f8e74597f"
             },
             "netlist": {
@@ -310,7 +507,7 @@
       "pcbProbe": {
         "ok": true,
         "error": null,
-        "sessionId": "19136a0d-2fe0-4c73-a1ff-e3ea8823bd2d"
+        "sessionId": "b81783cd-c4a1-415b-ab2a-b33bf3814692"
       },
       "netlist": "samples/lceda-555-min/work/netlist/min-555.net",
       "drcFiles": {
@@ -481,11 +678,11 @@
           "evidence": {
             "sample": "lceda-555-min",
             "toleranceMm": 0.01,
-            "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-j9zrmjch\\lceda-555-min\\lceda-555-min.eprj3",
+            "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-w64gfw9e\\lceda-555-min\\lceda-555-min.eprj3",
             "pcbUuid": "22b753b823750af0",
             "padApiCount": 0,
             "treeReady": true,
-            "probeRaw": "\r\n{\"ok\":true,\"value\":{\"ok\":true,\"pcbUuid\":\"22b753b823750af0\",\"treeReady\":true,\"pours\":[],\"outlines\":[],\"components\":[],\"padApiCount\":0},\"logs\":[],\"durationMs\":8170}\n",
+            "probeRaw": "\r\n{\"ok\":true,\"value\":{\"ok\":true,\"pcbUuid\":\"22b753b823750af0\",\"treeReady\":true,\"pours\":[],\"outlines\":[],\"components\":[],\"padApiCount\":0},\"logs\":[],\"durationMs\":9734}\n",
             "pours": [],
             "outlines": []
           },
@@ -504,7 +701,7 @@
               "components": 0,
               "pads": 0,
               "padApiCount": 0,
-              "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-j9zrmjch\\lceda-555-min\\lceda-555-min.eprj3",
+              "projectPath": "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\g5-live-w64gfw9e\\lceda-555-min\\lceda-555-min.eprj3",
               "pcbUuid": "22b753b823750af0"
             }
           },
@@ -521,9 +718,9 @@
     }
   ],
   "summary": {
-    "pass": 6,
+    "pass": 7,
     "fail": 0,
-    "skip": 2,
+    "skip": 5,
     "warn": 0
   },
   "ok": true

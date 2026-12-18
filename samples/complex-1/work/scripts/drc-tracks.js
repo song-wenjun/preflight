@@ -1,0 +1,2 @@
+const ids=['d938918d7dd2b195','05dfb9738c28f932','2505ee3a094cdd52','31e6bab53ca25d43','415253a464da5915','e4639eeb36fcef05','5f3c826cdfc73fe4'];
+const arr=await eda.pcb_PrimitiveLine.get(ids);return (Array.isArray(arr)?arr:[arr]).filter(Boolean).map(l=>({id:l.getState_PrimitiveId(),net:l.getState_Net(),layer:l.getState_Layer(),x1:l.getState_StartX(),y1:l.getState_StartY(),x2:l.getState_EndX(),y2:l.getState_EndY(),w:l.getState_LineWidth()}));
