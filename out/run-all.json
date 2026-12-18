@@ -1,27 +1,27 @@
 {
     "gate":  "RUN-ALL",
     "version":  "1",
-    "generated_at":  "2026-12-18T20:53:46+08:00",
+    "generated_at":  "2026-12-18T21:25:45+08:00",
     "root":  "D:\\preflight-repo",
     "sample":  "complex-1",
     "inputs":  {
                    "spec":  "D:\\preflight-repo\\spec\\complex.yaml",
                    "netlist":  "D:\\preflight-repo\\samples\\complex-1\\netlist-export.json",
-                   "drc":  "D:\\preflight-repo\\samples\\complex-1\\work\\drc-detail.json",
+                   "drc":  "D:\\preflight-repo\\samples\\complex-1\\work\\drc-sch-raw.json",
                    "pinmanifest":  "D:\\preflight-repo\\out\\pin_manifest-complex-1.json",
                    "pinmanifest_exists":  true
                },
     "snapshot":  {
-                     "taken_at":  "2026-12-18T20:52:41+08:00",
+                     "taken_at":  "2026-12-18T21:24:25+08:00",
                      "source":  "D:\\preflight-repo\\samples\\complex-1",
-                     "staged":  "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\run-all-snapshot-14fef1efad6a4f68befffba815a3e55c\\samples\\complex-1",
+                     "staged":  "C:\\Users\\宋文峻\\AppData\\Local\\Temp\\run-all-snapshot-adab5ab27df347438d8692236d660bba\\samples\\complex-1",
                      "verified":  true,
-                     "file_count":  68,
+                     "file_count":  71,
                      "files":  [
                                    {
                                        "path":  "complex-1.eprj3",
                                        "bytes":  2486,
-                                       "sha256":  "B8C3D8FCA5FD6CCBAA6253849AB442999650765F7C600E1317463017666E6EDA"
+                                       "sha256":  "773D1F09483D0EF8A315F339E1D1C1F5A8EB9C9D03E1273938D5733AAEAB0D5C"
                                    },
                                    {
                                        "path":  "netlist-export.json",
@@ -40,8 +40,8 @@
                                    },
                                    {
                                        "path":  "pcb\\PCB1.epcb2",
-                                       "bytes":  1103566,
-                                       "sha256":  "E66FF9FABD25595F03F267F9A8747861DBB2395ED4B64B90127C0625B2F62F80"
+                                       "bytes":  1146095,
+                                       "sha256":  "D01C190565F653AB15F605A98F3C482F6BEF50BA7EFBA53E85D773EF548BC305"
                                    },
                                    {
                                        "path":  "sch\\Schematic1\\P1.esch2",
@@ -54,9 +54,24 @@
                                        "sha256":  "C63D2433542D688A68651D3B84B3C3ECBC4B37D3B89336FB10F020E33EB4AA43"
                                    },
                                    {
+                                       "path":  "work\\complex-1.net",
+                                       "bytes":  1064,
+                                       "sha256":  "4F387C0DE3B0E707A454560FEECEA9EFB4960264204910B12ECE7318CBF274E9"
+                                   },
+                                   {
                                        "path":  "work\\drc-detail.json",
                                        "bytes":  3066,
                                        "sha256":  "2A75B6671D144D6FC0B576E619197434FA66F5E0E1149FD63D4BAF33EBBD7AAE"
+                                   },
+                                   {
+                                       "path":  "work\\drc-pcb-raw.json",
+                                       "bytes":  2,
+                                       "sha256":  "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+                                   },
+                                   {
+                                       "path":  "work\\drc-sch-raw.json",
+                                       "bytes":  25208,
+                                       "sha256":  "935B9D741C492EEEA0F874DD321A454F7C68CEBAF13C85698D092D833FAEAC79"
                                    },
                                    {
                                        "path":  "work\\final-verify.json",
@@ -391,12 +406,12 @@
                   {
                       "Id":  "G5",
                       "Scope":  "sample",
-                      "Pass":  1,
+                      "Pass":  4,
                       "Fail":  0,
-                      "Skip":  3,
+                      "Skip":  0,
                       "Exit":  0,
                       "Ok":  true,
-                      "Metrics":  "G5.1=SKIP G5.2=SKIP G5.3=PASS G5.4=SKIP warn=0 gate_exit=0",
+                      "Metrics":  "G5.1=PASS G5.2=PASS G5.3=PASS G5.4=PASS warn=0 gate_exit=0",
                       "Log":  "out/run-all/g5.log"
                   },
                   {
@@ -407,7 +422,7 @@
                       "Skip":  0,
                       "Exit":  0,
                       "Ok":  true,
-                      "Metrics":  "files=68 bad=0 alive=True snapshot=run-start",
+                      "Metrics":  "files=71 bad=0 alive=True snapshot=run-start",
                       "Log":  "out/run-all/g6.log"
                   }
               ],
@@ -473,10 +488,10 @@
                                                               "fingerprint":  "95ede4e9bcddef1d"
                                                           },
                                               "drc":  {
-                                                          "path":  "D:\\preflight-repo\\samples\\complex-1\\work\\drc-detail.json",
-                                                          "sha256_16":  "2a75b6671d144d6f",
-                                                          "fingerprint":  "e0c5cd7bc1277e32",
-                                                          "parsed":  false,
+                                                          "path":  "D:\\preflight-repo\\samples\\complex-1\\work\\drc-sch-raw.json",
+                                                          "sha256_16":  "935b9d741c492eee",
+                                                          "fingerprint":  "7ec97fa34c9d515e",
+                                                          "parsed":  true,
                                                           "floating_pins":  0
                                                       },
                                               "attrs":  {
@@ -510,16 +525,16 @@
                     "g5":  {
                                "ok":  true,
                                "overall":  {
-                                               "pass":  7,
+                                               "pass":  10,
                                                "fail":  0,
-                                               "skip":  5,
+                                               "skip":  2,
                                                "warn":  0
                                            },
                                "target":  "complex-1",
                                "target_summary":  {
-                                                      "pass":  1,
+                                                      "pass":  4,
                                                       "fail":  0,
-                                                      "skip":  3,
+                                                      "skip":  0,
                                                       "warn":  0
                                                   },
                                "samples":  [
@@ -528,23 +543,23 @@
                                                    "spec":  "spec/complex.yaml",
                                                    "pcbProject":  "samples/complex-1/complex-1.eprj3",
                                                    "summary":  {
-                                                                   "pass":  1,
+                                                                   "pass":  4,
                                                                    "fail":  0,
-                                                                   "skip":  3,
+                                                                   "skip":  0,
                                                                    "warn":  0
                                                                },
                                                    "items":  [
                                                                  {
                                                                      "id":  "G5.1",
-                                                                     "status":  "skip",
+                                                                     "status":  "pass",
                                                                      "title":  "DRC 结果采集与归集",
-                                                                     "detail":  "sch: skip（work 下没有 *drc*sch*.json）；pcb: skip（work 下没有 *drc*pcb*.json）；缺失路按 skip 处理，未当作 0"
+                                                                     "detail":  "sch: 1 文件，error 0 / warning 184 / info 0（ATTRMATCHCODE×1、OBJECTOUTSIDESHEET×183）；pcb: 1 文件，error 0 / warning 0 / info 0"
                                                                  },
                                                                  {
                                                                      "id":  "G5.2",
-                                                                     "status":  "skip",
+                                                                     "status":  "pass",
                                                                      "title":  "DRC 阈值判定",
-                                                                     "detail":  "无可用 DRC 数据，无法判定阈值（sch: skip（work 下没有 *drc*sch*.json）；pcb: skip（work 下没有 *drc*pcb*.json））"
+                                                                     "detail":  "hard_errors 0 / max 1；warnings 184 / max 200；error codes：无；未触发 allowed_codes"
                                                                  },
                                                                  {
                                                                      "id":  "G5.3",
@@ -554,9 +569,9 @@
                                                                  },
                                                                  {
                                                                      "id":  "G5.4",
-                                                                     "status":  "skip",
+                                                                     "status":  "pass",
                                                                      "title":  "pad→net 与网表一致",
-                                                                     "detail":  "samples/complex-1/work 下无可用 *.net 网表，skip"
+                                                                     "detail":  "网表 145 个连接与 PCB 完全一致（36 器件 / 184 焊盘，mapped 176）；PCB 独有非空连接 0"
                                                                  }
                                                              ]
                                                },
@@ -642,8 +657,8 @@
                                "ok":  true,
                                "source":  "snapshot at run start",
                                "snapshot_verified":  true,
-                               "snapshot_file_count":  68,
-                               "copy_files":  68,
+                               "snapshot_file_count":  71,
+                               "copy_files":  71,
                                "copy_bad":  0,
                                "open_alive":  "True",
                                "output":  "out/run-all/g6.log"
